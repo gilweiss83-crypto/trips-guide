@@ -1,0 +1,51 @@
+[
+  {
+    "title": "קרקוב בחג המולד",
+    "details": "בעטיפת הריל מזוהים דוכני חג המולד בכיכר השוק המרכזית ליד אולם הבדים. בכיתוב היוצר ממליץ על שווקים, תאורת חג ויין חם.\nלטיול שלנו: אפשר לשלב סיבוב בכיכר אחרי רדת החשכה ביום העיר העתיקה, לפני ארוחת הערב.",
+    "url": "https://www.instagram.com/reel/DfSE1yORcXl/",
+    "linkLabel": "לריל של @krakowplaces",
+    "sourceNote": "העטיפה והכיתוב זמינים. שלושת השווקים הנוספים לא אומתו מתוך הווידאו.",
+    "places": [
+      {
+        "name": "שוק חג המולד בכיכר Rynek Główny",
+        "query": "Kraków Christmas Market, Rynek Główny, Kraków",
+        "lat": 50.06172,
+        "lng": 19.93734,
+        "category": "attraction",
+        "note": "שוק חג מולד בכיכר המרכזית, עם דוכנים, תאורה חגיגית ואוכל חם."
+      }
+    ]
+  },
+  {
+    "title": "קרקוב ביום גשום",
+    "details": "שלוש עצירות מקורות מתוך הווידאו, כולן במרכז קרקוב.",
+    "url": "https://www.instagram.com/reel/Dc3wxmRI-UE/",
+    "linkLabel": "לריל של @hikrakow_",
+    "places": [
+      {
+        "name": "Galeria Krakowska",
+        "query": "Galeria Krakowska, Kraków",
+        "note": "קניון מקורה צמוד לתחנת הרכבת המרכזית, עם חנויות, בתי קפה ואוכל.",
+        "lat": 50.067861,
+        "lng": 19.947389,
+        "category": "shop"
+      },
+      {
+        "name": "Pasaż 13",
+        "query": "Pasaż 13, Rynek Główny, Kraków",
+        "note": "פסאז׳ מקורה בכיכר השוק עם חנויות, אוכל וברים בתוך מבנה היסטורי.",
+        "lat": 50.060495,
+        "lng": 19.937836,
+        "category": "shop"
+      },
+      {
+        "name": "Café Camelot",
+        "query": "Cafe Camelot, Kraków",
+        "note": "בית קפה בסגנון וינטג׳ ליד הכיכר. יוצר הריל ממליץ על השוקו החם.",
+        "lat": 50.062982,
+        "lng": 19.939023,
+        "category": "restaurant"
+      }
+    ]
+  }
+]
