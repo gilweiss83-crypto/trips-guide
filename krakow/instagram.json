@@ -47,5 +47,85 @@
         "category": "restaurant"
       }
     ]
+  },
+  {
+    "title": "אורות חינמיים בקז׳ימייז׳",
+    "details": "בחצר מוזיאון ההנדסה והטכנולוגיה יש חשמלית מוארת, רדיו וטלפון אינטראקטיביים. עצירה טובה אחרי שמחשיך ב־23.12, לפני Morskie Oko.",
+    "url": "https://www.instagram.com/reel/DgDVjXRNg80/",
+    "linkLabel": "לריל של @krakowplaces",
+    "sourceNote": "המוזיאון מאשר את המיצגים. המוזיאון עצמו סגור ב־24–26.12; עדיף לכוון ל־23.12.",
+    "places": [
+      {
+        "name": "חצר מוזיאון ההנדסה והטכנולוגיה",
+        "query": "Muzeum Inżynierii i Techniki, Wawrzyńca 15, Kraków",
+        "lat": 50.0498,
+        "lng": 19.946775,
+        "category": "attraction"
+      }
+    ]
+  },
+  {
+    "title": "לא רק השוק בכיכר המרכזית",
+    "details": "הפוסט מציע כמה שווקים, אבל חלקם מסתיימים עוד לפני הטיול. שניים ששווה לשמור: Rynek Główny לאוכל ואווירה, ו־Mały Rynek למלאכות יד. לפי העירייה, הכיכר הקטנה פתוחה עד 22:00 ביום ההגעה.",
+    "url": "https://www.instagram.com/p/Df7aIdOETZq/",
+    "linkLabel": "לפוסט של @goodtime.monty",
+    "places": [
+      {
+        "name": "יריד Mały Rynek",
+        "query": "Mały Rynek, Kraków",
+        "lat": 50.06137,
+        "lng": 19.93972,
+        "category": "attraction"
+      }
+    ]
+  },
+  {
+    "title": "פירוגי, קפה ושיטוט בלי למהר",
+    "details": "מדריך העיר של @geek.eat. הבחירות שלנו ממנו: פירוגי מלוחים או מתוקים ב־Mirror Bistro, דוכני אוכל ב־Judah Food Market, וטיול משער פלוריאן דרך Planty ו־Collegium Maius. בדקו שעות עסק בחג.",
+    "url": "https://www.instagram.com/reel/DffuULvoRAY/",
+    "linkLabel": "לריל של @geek.eat",
+    "places": [
+      {
+        "name": "Mirror Bistro",
+        "query": "Mirror Bistro, Brzozowa 8, Kraków",
+        "lat": 50.05396,
+        "lng": 19.94484,
+        "category": "restaurant"
+      },
+      {
+        "name": "Judah Food Market",
+        "query": "Judah Food Market, Kraków"
+      },
+      {
+        "name": "Collegium Maius",
+        "query": "Collegium Maius, Kraków",
+        "lat": 50.06145,
+        "lng": 19.93355,
+        "category": "attraction"
+      }
+    ]
+  },
+  {
+    "title": "מגלשה במכרה מלח: בוכניה",
+    "details": "זה המקום שמופיע בריל של @hungrypursuit: בוכניה, לא וייליצ׳קה. בבוכניה יש רכבת תת־קרקעית ומגלשה באורך 140 מטר. וייליצ׳קה מתאים יותר אם בא לכם על אולמות ופסלים ממלח. בדקו מסלול, כרטיסים והפעלה בפועל לפני נסיעה.",
+    "url": "https://www.instagram.com/reel/DfSBZNNRTJl/",
+    "linkLabel": "לריל של @hungrypursuit",
+    "sourceNote": "המפעיל הרשמי של בוכניה מאשר את קיום המגלשה. לא אומתה זמינות ליום הטיול.",
+    "places": [
+      {
+        "name": "מכרה המלח בבוכניה",
+        "query": "Bochnia Salt Mine, Szyb Campi",
+        "lat": 49.96928,
+        "lng": 20.41796,
+        "category": "attraction"
+      },
+      {
+        "name": "מכרה המלח בווייליצ׳קה",
+        "query": "Wieliczka Salt Mine",
+        "lat": 49.98238,
+        "lng": 20.05567,
+        "category": "attraction"
+      }
+    ]
   }
 ]
