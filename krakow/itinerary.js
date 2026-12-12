@@ -23,6 +23,7 @@ window.itinerary = [
     alternatives: [
       { title: 'וינטג׳ בפודגוז׳ה לפני ההופעה', details: 'אם יש זמן, חצו את גשר Bernatka והמשיכו ל־Bohema Vintage ול־Obcy w mojej szafie.', query: 'Bohema Vintage, Kalwaryjska 32, Kraków' },
       { title: 'בזיליקת מריה או טיול לאורך הנהר', details: 'אפשר להחליף את סיבוב הקניות בביקור בבזיליקה, בפסל הדרקון ליד ואוול או בכנסיית Skałka.', query: 'St. Mary’s Basilica, Kraków' },
+      {"title":"מערת הינשופים ליד כיכר השוק","details":"אופציה מקורה ל־22.12 סביב 14:00, אם פתוח. הדרכה באנגלית, שעה עד שעתיים, 90 זלוטי לאדם. שעות חג לא אומתו.","query":"The Owls’ Cave, Stolarska 11, Kraków"},
       { title: 'חלופות תרבות', details: 'בגשם אפשר לבדוק את המוזיאון התת־קרקעי בכיכר לפני קונצרט Queen.', query: 'Rynek Underground Museum, Kraków' }
     ]
   },
@@ -78,6 +79,7 @@ window.travelPlans = {
     { title: 'Queen Classic Concert By Candle Glow', details: '22 בדצמבר · 19:00. Royal Chopin Hall במתחם מנזר הברנרדינים, Bernardyńska 2.', query: 'Royal Chopin Hall, Bernardyńska 2, Kraków', image: 'assets/bernardines.webp', imageCaption: 'חזית כנסיית הברנרדינים במתחם שבו נמצא האולם' }
   ],
   discoveries: [
+    {"title":"מערת הינשופים · The Owls’ Cave","details":"מרכז היכרות עם ינשופים ועופות דורסים, ב־Stolarska 11, כמה דקות מכיכר השוק. מצגת מודרכת באנגלית של כשעה עד שעתיים, עם אפשרות להחזיק ציפור בהשגחת הצוות ולהצטלם. 90 זלוטי לאדם (180 לזוג), או 330 לשני מבוגרים ושני ילדים. אין צורך בהזמנה מראש לפי המפעיל. שעות רגילות: א׳ ושבת 12:00–18:00; ב׳–ג׳ וה׳–ו׳ 10:00–17:00; ד׳ 10:00–14:30. שעות חג המולד לא אומתו.","query":"The Owls’ Cave, Stolarska 11, Kraków","url":"https://www.owlscave.com/","linkLabel":"לאתר הרשמי ולשעות הפתיחה"},
     { title: 'מכרות המלח בווייליצ׳קה', details: 'סיור תת־קרקעי, אופציה ל־23.12. המכרה סגור ב־24–25.12.', query: 'Wieliczka Salt Mine', places: [{ name: 'Wieliczka Salt Mine', query: 'Wieliczka Salt Mine', lat: 49.98238, lng: 20.05567, category: 'attraction' }] },
     { title: 'Chochołowskie Termy', details: 'מרחצאות חמים באזור ההרים. בדקו שעות חג וזמן נסיעה.', query: 'Chochołowskie Termy', places: [{ name: 'Chochołowskie Termy', query: 'Chochołowskie Termy', lat: 49.34523, lng: 19.81248, category: 'attraction' }] },
     { title: 'Terma Bania', details: 'מגלשות מים ואזור רגיעה. 24.12: 09:00–14:00, לפי המפעיל. הגעה בכפוף לתחבורה.', query: 'Terma Bania, Białka Tatrzańska', url: 'https://www.termabania.pl/wydarzenia/szczegoly-wydarzenia?NewsID=101898', linkLabel: 'שעות החג באתר הרשמי' },
