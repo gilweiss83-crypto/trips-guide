@@ -668,9 +668,9 @@ dialog::backdrop {
 }
 .garland-wire { fill: none; stroke: rgba(64, 104, 78, .9); stroke-width: 2.5; }
 .garland .bulb { stroke: none; animation: bulb-twinkle 2.9s ease-in-out infinite alternate; }
-.garland .bulb-a { fill: var(--amber-300); filter: drop-shadow(0 0 6px rgba(240, 196, 106, .95)); }
+.garland .bulb-a { fill: var(--amber-300, #f0c46a); filter: drop-shadow(0 0 6px rgba(240, 196, 106, .95)); }
 .garland .bulb-b { fill: #d96a5a; filter: drop-shadow(0 0 6px rgba(217, 106, 90, .9)); animation-delay: .9s; }
-.garland .bulb-c { fill: var(--cream-50); filter: drop-shadow(0 0 5px rgba(243, 239, 230, .85)); animation-delay: 1.8s; }
+.garland .bulb-c { fill: var(--cream-50, #f3efe6); filter: drop-shadow(0 0 5px rgba(243, 239, 230, .85)); animation-delay: 1.8s; }
 @keyframes bulb-twinkle { from { opacity: .5; } to { opacity: 1; } }
 .brand span { display: inline-block; animation: bulb-twinkle 3.4s ease-in-out infinite alternate; }
 .hero .eyebrow span:first-child { color: var(--accent-bright); }
@@ -743,3 +743,11 @@ body:has(dialog[open]) .snowfall span,
 @media print {
   .garland, .snowfall, .ornament-divider, .next-up .pine-accent { display: none !important; }
 }
+
+/* ---------- defensive SVG sizing (cache-mismatch proofing) ---------- */
+svg { max-width: 100%; }
+.garland { max-height: 64px; }
+.ornament-divider svg { max-width: 27px; max-height: 27px; }
+.plan-icon svg { max-width: 27px; max-height: 27px; }
+.bottom-nav-icon svg { max-width: 22px; max-height: 22px; }
+.next-up .pine-accent svg { width: 100%; height: auto; display: block; max-width: 132px; }

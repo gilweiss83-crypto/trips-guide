@@ -351,7 +351,7 @@ function renderNextUp() {
   banner.classList.toggle('is-booking', Boolean(content.isBooking));
   const pine = node('div', 'pine-accent');
   pine.setAttribute('aria-hidden', 'true');
-  pine.innerHTML = `<svg viewBox="0 0 140 90" focusable="false">
+  pine.innerHTML = `<svg width="132" height="85" viewBox="0 0 140 90" focusable="false">
     <g fill="none" stroke="#4a7a5c" stroke-width="2.4" stroke-linecap="round">
       <path d="M138 4C104 14 74 34 52 62"/>
       <path d="M122 10l-4 16M106 18l-2 17M90 28l0 17M76 40l3 16M64 52l6 14"/>
@@ -393,7 +393,7 @@ const PLAN_ICONS = {
 function svgIcon(paths) {
   const span = node('span', 'plan-icon');
   span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${paths}</svg>`;
+  span.innerHTML = `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">${paths}</svg>`;
   return span;
 }
 
