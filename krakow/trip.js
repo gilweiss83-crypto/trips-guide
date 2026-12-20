@@ -149,6 +149,28 @@ window.trip = {
     url: 'https://www.instagram.com/reel/DhF-mGLI1iR/',
     linkLabel: 'לריל על המסעדה',
     places: [{ name: 'Pod Aniołami', category: 'restaurant', note: 'אוכל פולני במרתף גותי ב־Grodzka 35.', query: 'Pod Aniołami, Grodzka 35, Kraków', lat: 50.05829, lng: 19.93774 }]
+  }, {
+    title: 'שווקים ואוכל רחוב · Plac Nowy ו־Hala Targowa',
+    details: 'Plac Nowy בקז׳ימייז׳: שוק סביב הבניין העגול וזפיקנקה מהחלונות, ב׳–שבת בערך 07:00–20:00. Hala Targowa ב־Grzegórzecka היא שוק אוכל מקומי פחות תיירותי (בערך 06:00–18:00), ובערב עומד לידה הוואן הכחול המפורסם של נקניקיות על האש (מ־19:00, סגור בראשון לפי הרישום). שעות חג לא אומתו; מזומן בזלוטי עוזר.',
+    places: [
+      { name: 'Plac Nowy · זפיקנקה', category: 'restaurant', note: 'חלונות זפיקנקה בבניין העגול ושוק סביבו בקז׳ימייז׳.', query: 'Plac Nowy, Kraków', lat: 50.05158, lng: 19.94475 },
+      { name: 'Hala Targowa', category: 'shop', note: 'שוק אוכל מקומי ב־Grzegórzecka, ובלילה נקניקיות מהוואן הכחול.', query: 'Hala Targowa, Grzegórzecka 3, Kraków', lat: 50.05832, lng: 19.94914 }
+    ]
+  }, {
+    title: 'שוטטות בקז׳ימייז׳ ופודגוז׳ה',
+    details: 'המסלול האהוב עליכם: Józefa ו־Miodowa עם וינטג׳ ובתי קפה, Szeroka הרחבה, חצייה בגשר Bernatka לפודגוז׳ה, Rynek Podgórski וחנויות Kalwaryjska. בלי כרטיסים ובלי שעות — פשוט ללכת, לעצור לאוכל ולקניות עד 23.12.',
+    places: [
+      { name: 'רחוב Szeroka', category: 'attraction', note: 'הרחוב הרחב של קז׳ימייז׳, בתי קפה ומסעדות.', query: 'Szeroka, Kraków', lat: 50.05273, lng: 19.94823 },
+      { name: 'גשר Bernatka', category: 'attraction', note: 'גשר הולכי רגל מעל הוויסלה לקז׳ימייז׳–פודגוז׳ה.', query: 'Father Bernatek Footbridge, Kraków', lat: 50.04681, lng: 19.94785 },
+      { name: 'Rynek Podgórski', category: 'attraction', note: 'הכיכר המרכזית של פודגוז׳ה, נקודת מוצא לשוטטות בשכונה.', query: 'Rynek Podgórski, Kraków', lat: 50.04460, lng: 19.94900 }
+    ]
+  }, {
+    title: 'טיילת הוויסלה ופארק פלנטי',
+    details: 'הליכה רגועה לאורך הנהר מתחת לואוול (פסל הדרקון בדרך) או סיבוב בפארק פלנטי שמקיף את העיר העתיקה — טוב בין קניות לארוחה, ובערב כשהאורות נדלקים.',
+    places: [
+      { name: 'טיילת הוויסלה · פסל הדרקון', category: 'attraction', note: 'גדת הנהר מתחת לואוול, עם פסל הדרקון יורק האש.', query: 'Wawel Dragon, Kraków', lat: 50.05325, lng: 19.93248 },
+      { name: 'פארק פלנטי', category: 'attraction', note: 'טבעת ירוקה סביב העיר העתיקה לשיטוט רגוע.', query: 'Planty Park, Kraków', lat: 50.05873, lng: 19.93549 }
+    ]
   }],
   plans: [
     { id: 'restaurants', title: 'מסעדות שהוזמנו', icon: '♧', empty: 'טרם נוספו הזמנות למסעדות.', items: [] },
