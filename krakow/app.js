@@ -733,3 +733,175 @@ dialog.addEventListener('close', () => {
   document.addEventListener('visibilitychange', () =>
     layer.classList.toggle('is-paused', document.hidden));
 })();
+
+/* ---------- PWA: offline shell, install card, update toast ---------- */
+(function pwa() {
+  const DISMISS_KEY = 'krakow-install-dismissed';
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  function showUpdateToast() {
+    if (document.querySelector('.update-toast')) return;
+    const toast = document.createElement('div');
+    toast.className = 'update-toast';
+    toast.setAttribute('role', 'status');
+    const text = document.createElement('p');
+    text.textContent = 'גרסה חדשה של יומן המסע זמינה.';
+    const reload = document.createElement('button');
+    reload.type = 'button';
+    reload.className = 'button primary';
+    reload.textContent = 'רענון';
+    reload.addEventListener('click', () => window.location.reload());
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.className = 'install-dismiss';
+    dismiss.setAttribute('aria-label', 'סגירת הודעת העדכון');
+    dismiss.textContent = '×';
+    dismiss.style.position = 'static';
+    dismiss.addEventListener('click', () => toast.remove());
+    toast.append(text, reload, dismiss);
+    document.body.append(toast);
+  }
+
+  if ('serviceWorker' in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.register('sw.js').then(registration => {
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          /* Only announce updates, not the very first install. */
+          if (worker.state === 'installed' && hadController) showUpdateToast();
+        });
+      });
+    }).catch(() => { /* Offline support is a bonus; the page still works. */ });
+  }
+
+  /* Install card: never when already installed or previously dismissed. */
+  if (isStandalone) return;
+  try {
+    if (window.localStorage.getItem(DISMISS_KEY)) return;
+  } catch (error) { /* storage unavailable: still offer install */ }
+
+  const ua = window.navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSSafari = isIOS && /Version\/[\d.]+.*Safari/.test(ua) &&
+    !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  const isAndroid = /Android/.test(ua);
+  const isAndroidChrome = isAndroid && /Chrome\/[\d.]+/.test(ua) && !/; wv\)/.test(ua);
+
+  let deferredPrompt = null;
+  let card = null;
+
+  function buildCard({ steps, actionLabel, onAction }) {
+    if (card) {
+      /* Chrome offered installation after the instructions card was shown:
+         upgrade it with a real install button. */
+      if (actionLabel && onAction && !card.querySelector('.install-action')) {
+        card.querySelector('.install-steps')?.remove();
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'button install-action';
+        action.textContent = actionLabel;
+        action.addEventListener('click', onAction);
+        card.insertBefore(action, card.querySelector('.install-dismiss'));
+      }
+      return card;
+    }
+    card = document.createElement('section');
+    card.className = 'install-card';
+    card.setAttribute('aria-labelledby', 'install-title');
+
+    const icon = document.createElement('img');
+    icon.className = 'install-icon';
+    icon.src = 'icon.svg';
+    icon.alt = '';
+    icon.width = 56;
+    icon.height = 56;
+
+    const text = document.createElement('div');
+    text.className = 'install-text';
+    const title = document.createElement('h2');
+    title.id = 'install-title';
+    title.textContent = 'קרקוב במסך הבית';
+    const body = document.createElement('p');
+    body.textContent = 'התקינו את יומן המסע כאפליקציה — נפתח במסך מלא ועובד גם בלי אינטרנט, בטיסה ובקרקוב.';
+    text.append(title, body);
+    if (steps) {
+      const stepsLine = document.createElement('p');
+      stepsLine.className = 'install-steps';
+      stepsLine.textContent = steps;
+      text.append(stepsLine);
+    }
+
+    card.append(icon, text);
+
+    if (actionLabel && onAction) {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button install-action';
+      action.textContent = actionLabel;
+      action.addEventListener('click', onAction);
+      card.append(action);
+    }
+
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.className = 'install-dismiss';
+    dismiss.setAttribute('aria-label', 'סגירת הצעת ההתקנה');
+    dismiss.textContent = '×';
+    dismiss.addEventListener('click', () => {
+      try { window.localStorage.setItem(DISMISS_KEY, '1'); } catch (error) {}
+      card.remove();
+      card = null;
+    });
+    card.append(dismiss);
+
+    const anchor = document.querySelector('#next-up');
+    if (anchor) anchor.after(card);
+    else document.querySelector('main')?.prepend(card);
+    return card;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    buildCard({
+      actionLabel: 'התקנת האפליקציה',
+      onAction: async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice.catch(() => null);
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted' && card) {
+          card.remove();
+          card = null;
+        }
+      }
+    });
+  });
+
+  window.addEventListener('appinstalled', () => {
+    if (card) { card.remove(); card = null; }
+  });
+
+  if (isIOSSafari) {
+    buildCard({ steps: 'ב־Safari: כפתור השיתוף ← ״הוסף למסך הבית״ ← הוספה.' });
+  } else if (isIOS) {
+    buildCard({ steps: 'פתחו את הקישור ב־Safari, ואז: שיתוף ← ״הוסף למסך הבית״.' });
+  } else if (isAndroidChrome) {
+    /* Give Chrome a moment to offer its own prompt first; if it does not
+       (already installed, or prompt previously dismissed), fall back to
+       menu instructions. The card stays dismissible either way. */
+    window.setTimeout(() => {
+      if (!deferredPrompt && !card) {
+        buildCard({ steps: 'ב־Chrome: תפריט ⋮ ← ״התקנת אפליקציה״.' });
+      }
+    }, 2500);
+  } else if (isAndroid) {
+    buildCard({ steps: 'פתחו את הקישור ב־Chrome, ואז: תפריט ⋮ ← ״התקנת אפליקציה״.' });
+  }
+  /* Desktop: the card appears only if the browser offers installation. */
+})();

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="קרקוב בליל חג המולד">
+  <title>קרקוב · יומן מסע</title>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#1d2f23"/>
+      <stop offset="55%" stop-color="#122019"/>
+      <stop offset="100%" stop-color="#0c100e"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0c46a" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f0c46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3e9d2"/>
+      <stop offset="100%" stop-color="#ddc9a0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background: the OS applies its own mask (circle, squircle),
+       so all important artwork stays inside the central 80% safe zone. -->
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <g transform="translate(0 26)">
+
+  <!-- snow / stars -->
+  <g fill="#f3efe6">
+    <circle cx="92" cy="96" r="4" opacity=".75"/>
+    <circle cx="140" cy="64" r="3" opacity=".5"/>
+    <circle cx="420" cy="88" r="4" opacity=".7"/>
+    <circle cx="452" cy="150" r="3" opacity=".45"/>
+    <circle cx="70" cy="190" r="3.5" opacity=".55"/>
+    <circle cx="392" cy="52" r="3" opacity=".5"/>
+    <circle cx="256" cy="70" r="3.5" opacity=".6"/>
+    <circle cx="448" cy="250" r="3" opacity=".4"/>
+    <circle cx="64" cy="300" r="3" opacity=".4"/>
+  </g>
+
+  <!-- warm glow behind the tree star -->
+  <circle cx="340" cy="142" r="62" fill="url(#glow)"/>
+
+  <!-- St Mary's towers: tall spire + shorter baroque helmet -->
+  <g>
+    <!-- connecting gable -->
+    <path d="M184 400 L184 316 L208 282 L232 316 L232 400 Z" fill="#e2d0aa"/>
+    <path d="M178 320 L208 276 L238 320 L226 320 L208 294 L190 320 Z" fill="#9c4230"/>
+
+    <!-- tall tower -->
+    <rect x="132" y="196" width="64" height="204" fill="url(#tower)"/>
+    <path d="M122 200 L164 92 L206 200 Z" fill="#9c4230"/>
+    <path d="M164 92 L206 200 L188 200 L164 122 Z" fill="#b5502f"/>
+    <circle cx="164" cy="84" r="8" fill="#f0c46a"/>
+    <rect x="161" y="52" width="6" height="26" rx="3" fill="#f0c46a"/>
+    <!-- clock -->
+    <circle cx="164" cy="228" r="15" fill="#f3efe6"/>
+    <circle cx="164" cy="228" r="15" fill="none" stroke="#9c4230" stroke-width="4"/>
+    <path d="M164 228 L164 218 M164 228 L171 232" stroke="#3a2c1c" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- glowing arched window -->
+    <path d="M148 330 L148 272 Q148 254 164 254 Q180 254 180 272 L180 330 Z" fill="#f0c46a"/>
+    <path d="M164 256 L164 330 M149 292 L179 292" stroke="#8a5a1e" stroke-width="4"/>
+    <rect x="124" y="196" width="80" height="10" rx="4" fill="#f3efe6"/>
+
+    <!-- short tower -->
+    <rect x="210" y="240" width="52" height="160" fill="url(#tower)"/>
+    <path d="M204 244 Q204 196 228 182 Q232 166 236 152 Q240 166 244 182 Q268 196 268 244 Z" fill="#9c4230"/>
+    <circle cx="236" cy="142" r="7" fill="#f0c46a"/>
+    <path d="M224 336 L224 288 Q224 272 236 272 Q248 272 248 288 L248 336 Z" fill="#f0c46a"/>
+    <path d="M236 274 L236 336" stroke="#8a5a1e" stroke-width="4"/>
+    <rect x="202" y="240" width="68" height="9" rx="4" fill="#f3efe6"/>
+
+    <!-- arched doorway -->
+    <path d="M196 400 L196 362 Q196 346 208 346 Q220 346 220 362 L220 400 Z" fill="#5a3a22"/>
+  </g>
+
+
+  <!-- Christmas tree -->
+  <g>
+    <rect x="330" y="384" width="20" height="22" rx="4" fill="#5a3a22"/>
+    <path d="M340 272 L410 390 L270 390 Z" fill="#2c5f43"/>
+    <path d="M340 214 L396 322 L284 322 Z" fill="#35704f"/>
+    <path d="M340 162 L384 258 L296 258 Z" fill="#3f8260"/>
+    <!-- garlands -->
+    <path d="M306 238 Q340 256 374 238" fill="none" stroke="#f0c46a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M296 300 Q340 322 384 300" fill="none" stroke="#f0c46a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M288 362 Q340 386 392 362" fill="none" stroke="#f0c46a" stroke-width="4" stroke-linecap="round"/>
+    <!-- ornaments -->
+    <circle cx="340" cy="216" r="7" fill="#d96a4a"/>
+    <circle cx="318" cy="282" r="7" fill="#f3efe6"/>
+    <circle cx="362" cy="282" r="7" fill="#d96a4a"/>
+    <circle cx="306" cy="344" r="7" fill="#f0c46a"/>
+    <circle cx="340" cy="338" r="7" fill="#d96a4a"/>
+    <circle cx="374" cy="344" r="7" fill="#f3efe6"/>
+    <!-- star -->
+    <path d="M340 112 L349 133 L371 134 L354 148 L360 170 L340 157 L320 170 L326 148 L309 134 L331 133 Z" fill="#f0c46a"/>
+  </g>
+
+  <!-- string lights from the short tower to the tree -->
+  <path d="M262 252 Q296 284 332 248" fill="none" stroke="#40684e" stroke-width="3.5"/>
+  <g>
+    <circle cx="276" cy="264" r="6" fill="#f0c46a"/>
+    <circle cx="292" cy="270" r="6" fill="#d96a4a"/>
+    <circle cx="308" cy="268" r="6" fill="#f3efe6"/>
+    <circle cx="322" cy="260" r="6" fill="#f0c46a"/>
+  </g>
+
+  <!-- snow ground -->
+  <path d="M0 424 Q130 396 262 406 Q390 416 512 398 L512 512 L0 512 Z" fill="#f3efe6"/>
+  <path d="M0 424 Q130 396 262 406 Q390 416 512 398 L512 426 Q390 444 262 434 Q130 424 0 448 Z" fill="#e6ddc8"/>
+  <g fill="#ffffff">
+    <circle cx="150" cy="446" r="4" opacity=".8"/>
+    <circle cx="300" cy="458" r="4" opacity=".7"/>
+    <circle cx="398" cy="440" r="4" opacity=".8"/>
+  </g>
+  </g>
+</svg>

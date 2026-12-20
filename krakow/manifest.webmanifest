@@ -1,0 +1,21 @@
+{
+  "background_color": "#0c100e",
+  "description": "יומן מסע לקרקוב, 21–25 בדצמבר 2026: מסלולים יומיים, מפות, הזמנות והמלצות. עובד גם בלי חיבור לאינטרנט.",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "lang": "he",
+  "name": "קרקוב · יומן מסע",
+  "scope": "./",
+  "short_name": "קרקוב",
+  "start_url": "./",
+  "theme_color": "#0c100e"
+}
