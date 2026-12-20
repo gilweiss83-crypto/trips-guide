@@ -80,35 +80,35 @@ window.trip = {
     },
     {
       title: 'Vitkac / Pasaż 13 · AllSaints ומותגים דומים',
-      details: 'Rynek Główny 13 · כ־13 דקות הליכה מהמלון. החנות הרשמית של AllSaints נמצאת כאן. באותו מתחם שווה לבדוק גם את Diesel לדנים וסטייל אורבני ואת Dsquared2 לפריטים בולטים יותר.',
+      details: 'Rynek Główny 13 · כ־15 דקות הליכה מהמלון (הערכה). החנות הרשמית של AllSaints נמצאת כאן. באותו מתחם שווה לבדוק גם את Diesel לדנים וסטייל אורבני ואת Dsquared2 לפריטים בולטים יותר.',
       url: 'https://www.vitkac.com/pl/butiki/krakow',
       linkLabel: 'לרשימת הבוטיקים של Vitkac',
       places: [{ name: 'Pasaż 13 · AllSaints ומעדניית Delikatesy 13', category: 'shop', note: 'פסאז׳ מקורה בכיכר השוק עם AllSaints, Diesel ומעדנייה לשימורים ונקניקים.', query: 'Pasaż 13, Rynek Główny, Kraków', lat: 50.060495, lng: 19.937836 }]
     },
     {
       title: 'IDEA FIX / Pavilon Vintage Classics',
-      details: 'Stradomska 11, בחצר הפנימית · כ־2 דקות הליכה מהמלון. חנות קונספט עם מעצבים פולנים עצמאיים, אופנה אורבנית ואביזרים, לצד וינטג׳ שנבחר בקפידה.',
+      details: 'Stradomska 11, בחצר הפנימית · כ־3 דקות הליכה מהמלון (הערכה). חנות קונספט עם מעצבים פולנים עצמאיים, אופנה אורבנית ואביזרים, לצד וינטג׳ שנבחר בקפידה.',
       url: 'https://www.inyourpocket.com/poland/krakow/venues/idea-fix-concept-store',
       linkLabel: 'לפרטי החנות',
       places: [{ name: 'IDEA FIX / Pavilon Vintage Classics', category: 'shop', note: 'חנות קונספט עם מעצבים פולנים עצמאיים ווינטג׳ בחצר סמוך למלון.', query: 'IDEA FIX, Stradomska 11, Kraków', lat: 50.053302, lng: 19.939770 }]
     },
     {
       title: 'Delikatesy 13 · שימורי דגים ומוצרים לקחת',
-      details: 'Rynek Główny 13 · כ־13 דקות הליכה מהמלון, באותו מתחם של AllSaints. הבחירה המומלצת לשימורים איכותיים: סרדינים פורטוגליים וטונה ספרדית. במעדנייה יש גם גבינות ונקניקים. לקנות עד 23.12 — ב־24–27.12 החנויות סגורות.',
+      details: 'Rynek Główny 13 · כ־15 דקות הליכה מהמלון (הערכה), באותו מתחם של AllSaints. הבחירה המומלצת לשימורים איכותיים: סרדינים פורטוגליים וטונה ספרדית. במעדנייה יש גם גבינות ונקניקים. לקנות עד 23.12 — ב־24–27.12 החנויות סגורות.',
       query: 'Delikatesy 13, Rynek Główny 13, Kraków',
       url: 'https://www.vitkac.com/pl/delikatesy-13',
       linkLabel: 'לאתר המעדנייה'
     },
     {
       title: 'Enoteka Pergamin · נקניקים וגבינות',
-      details: 'Grodzka 39 · כ־11 דקות הליכה מהמלון, בדרך לכיכר השוק. מסעדה ומעדנייה שמציעה לקנייה נקניקים, גבינות ומאכלים מיצרנים מקומיים.',
+      details: 'Grodzka 39 · כ־12 דקות הליכה מהמלון (הערכה), בדרך לכיכר השוק. מסעדה ומעדנייה שמציעה לקנייה נקניקים, גבינות ומאכלים מיצרנים מקומיים.',
       url: 'https://enotekapergamin.pl/en/category/delikatesy/',
       linkLabel: 'לאתר המעדנייה',
       places: [{ name: 'Enoteka Pergamin', category: 'shop', note: 'מעדנייה בתוך מסעדה, עם נקניקים וגבינות לקנייה מיצרנים מקומיים.', query: 'Enoteka Pergamin, Grodzka 39, Kraków', lat: 50.0584789, lng: 19.9387161 }]
     },
     {
       title: 'Stary Kleparz · שוק אוכל מקומי',
-      details: 'Rynek Kleparski · כ־26 דקות הליכה מהמלון. מתאים לשיטוט בין דוכני גבינות, דגים ונקניקים מקומיים. לקנייה קלה לארוז אפשר לשאול על קבנוס או קיילבסה יבשה.',
+      details: 'Rynek Kleparski · כ־28 דקות הליכה מהמלון (הערכה). מתאים לשיטוט בין דוכני גבינות, דגים ונקניקים מקומיים. לקנייה קלה לארוז אפשר לשאול על קבנוס או קיילבסה יבשה.',
       url: 'https://www.starykleparz.com/o-nas.html',
       linkLabel: 'לאתר השוק',
       places: [{ name: 'Stary Kleparz', category: 'shop', note: 'שוק אוכל מקומי עם דוכני נקניקים, גבינות ודגים.', query: 'Stary Kleparz, Kraków', lat: 50.068, lng: 19.9435 }]

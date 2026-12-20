@@ -1,5 +1,6 @@
 const { plans, recommendations, shopping } = window.trip;
 const days = window.itinerary;
+const hotel = window.hotel;
 const planGrid = document.querySelector('#plan-grid');
 
 /* Confirmed bookings, keyed by itinerary date. Used for card badges,
@@ -13,6 +14,44 @@ const BOOKINGS = {
 
 function mapsSearch(query) {
   return 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query });
+}
+
+/* Walking estimate from the hotel: straight-line distance x1.3 street
+   factor at ~5 km/h. Always labelled as an estimate in the UI. */
+function hotelDistanceMeters(place) {
+  const rad = degrees => degrees * Math.PI / 180;
+  const dLat = rad(place.lat - hotel.lat);
+  const dLng = rad(place.lng - hotel.lng);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(hotel.lat)) * Math.cos(rad(place.lat)) * Math.sin(dLng / 2) ** 2;
+  return 6371000 * 2 * Math.asin(Math.sqrt(a));
+}
+
+function hotelWalkLabel(place) {
+  const meters = hotelDistanceMeters(place);
+  if (meters > 6000) {
+    return 'כ־' + (meters / 1000).toLocaleString('he-IL', { maximumFractionDigits: 0 }) +
+      ' ק״מ מהמלון';
+  }
+  const minutes = Math.max(1, Math.round(meters * 1.3 / 5000 * 60));
+  return 'כ־' + minutes + ' דקות הליכה מהמלון (הערכה)';
+}
+
+function hotelMarker() {
+  const label = 'המלון · נקודת יציאה';
+  const icon = L.divIcon({
+    className: 'map-pin hotel-pin', html: '<span aria-hidden="true">⌂</span>',
+    iconSize: [38, 38], iconAnchor: [19, 19]
+  });
+  const popup = node('div', 'place-summary');
+  popup.dir = 'rtl';
+  popup.append(node('strong', '', label),
+    node('p', 'place-description', hotel.name + ' · ' + hotel.address));
+  popup.append(externalLink('המלון ב־Google Maps', mapsSearch(hotel.query), 'place-google'));
+  const marker = L.marker([hotel.lat, hotel.lng],
+    { icon, title: label, alt: label, zIndexOffset: 1000 }).bindPopup(popup);
+  marker.on('add', () => marker.getElement()?.setAttribute('aria-label', label));
+  return marker;
 }
 
 async function readJson(path) {
@@ -151,18 +190,34 @@ function mountMap(element) {
 
 function renderMap(element, day) {
   if (!mountMap(element)) return;
-  const points = day.stops.map(stop => [stop.lat, stop.lng]);
-  L.polyline(day.geometry || points, {
+  const hotelPoint = [hotel.lat, hotel.lng];
+  const stops = day.stops.filter(stop => !stop.hotel);
+  const points = stops.map(stop => [stop.lat, stop.lng]);
+  const route = day.geometry || points;
+  L.polyline(route, {
     color: '#e8b34b', weight: 4, opacity: .92, dashArray: day.geometry ? null : '5 8'
   }).addTo(map);
-  points.forEach((point, index) => {
+  /* Dashed connector from the hotel to the route start (and back to the
+     hotel when the day ends there, e.g. Zakopane return). */
+  const connector = { color: '#f2a58c', weight: 3, opacity: .85, dashArray: '2 7' };
+  L.polyline([hotelPoint, route[0]], connector).addTo(map);
+  if (day.stops.at(-1)?.hotel) {
+    L.polyline([route.at(-1), hotelPoint], connector).addTo(map);
+  }
+  stops.forEach((stop, index) => {
     const icon = L.divIcon({
       className: 'map-pin', html: String(index + 1), iconSize: [30, 30], iconAnchor: [15, 15]
     });
-    L.marker(point, { icon, title: day.stops[index].name, alt: day.stops[index].name })
-      .bindPopup(node('span', '', day.stops[index].name)).addTo(map);
+    const popup = node('div', 'place-summary');
+    popup.dir = 'rtl';
+    popup.append(node('strong', '', (index + 1) + '. ' + stop.name),
+      node('p', 'place-description', hotelWalkLabel(stop)));
+    L.marker(points[index], { icon, title: stop.name, alt: stop.name })
+      .bindPopup(popup).addTo(map);
   });
-  map.fitBounds(L.latLngBounds(day.geometry || points), { padding: [27, 27], maxZoom: 16 });
+  hotelMarker().addTo(map);
+  map.fitBounds(L.latLngBounds([hotelPoint, ...route, ...points]),
+    { padding: [27, 27], maxZoom: 16 });
 }
 
 function openDay(day, trigger) {
@@ -171,15 +226,17 @@ function openDay(day, trigger) {
   const mapElement = node('div', 'map');
   mapElement.dir = 'ltr';
   mapElement.setAttribute('aria-label', 'מפת ' + day.title);
-  const mapCaption = node('p', 'map-caption', day.geometry
-    ? 'מסלול מוצע לפי סדר התחנות'
-    : 'הקו המקווקו מחבר בין התחנות לפי הסדר');
+  const mapCaption = node('p', 'map-caption',
+    '⌂ המלון (Hotel Indigo, Stradomska 25) הוא נקודת היציאה · ' + (day.geometry
+      ? 'מסלול מוצע לפי סדר התחנות'
+      : 'הקו המקווקו מחבר בין התחנות לפי הסדר'));
   const stops = node('ol', 'stops timeline');
   for (const stop of day.stops) {
     const booking = bookingFor(day, stop);
-    const item = node('li', booking ? 'is-booked' : '');
+    const item = node('li', booking ? 'is-booked' : stop.hotel ? 'is-hotel' : '');
     const head = node('div', 'stop-head');
     head.append(node('span', 'stop-time', stop.time), node('strong', '', stop.name));
+    if (stop.hotel) head.append(node('span', 'badge hotel-badge', '⌂ נקודת יציאה'));
     if (booking) head.append(node('span', 'badge', '✦ ' + booking.label));
     const link = externalLink('Google Maps ↗', mapsSearch(stop.query), 'maps-link');
     link.setAttribute('aria-label', 'מפת ' + stop.name + ' ב־Google Maps');
@@ -436,6 +493,7 @@ function placeSummary(place, title) {
   summary.append(title);
   const category = placeCategories[place.category];
   if (category) summary.append(node('span', 'place-category', category));
+  summary.append(node('span', 'hotel-walk', '⌂ ' + hotelWalkLabel(place)));
   if (place.note) summary.append(node('p', 'place-description', place.note));
   return summary;
 }
@@ -445,7 +503,7 @@ function openRecommendationMap(places, trigger) {
   const locate = node('button', 'button route', 'מה קרוב אליי?');
   locate.type = 'button';
   const toolbar = node('div', 'map-toolbar');
-  const status = node('p', 'section-note nearby-status', 'אפשר לבחור נקודה במפה או לנווט מהרשימה.');
+  const status = node('p', 'section-note nearby-status', '⌂ סיכת המלון (Hotel Indigo) תמיד במפה. אפשר לבחור נקודה במפה או לנווט מהרשימה.');
   status.setAttribute('role', 'status');
   toolbar.append(status, locate);
   const chips = node('div', 'chips');
@@ -461,8 +519,12 @@ function openRecommendationMap(places, trigger) {
   if (currentMap) {
     const cityPlaces = places.filter(place => currentMap.distance([50.0617, 19.9373], [place.lat, place.lng]) < 6000);
     const initialPlaces = cityPlaces.length ? cityPlaces : places;
-    currentMap.fitBounds(initialPlaces.map(place => [place.lat, place.lng]), { padding: [28, 28], maxZoom: 16 });
+    currentMap.fitBounds([[hotel.lat, hotel.lng],
+      ...initialPlaces.map(place => [place.lat, place.lng])], { padding: [28, 28], maxZoom: 16 });
   }
+
+  /* Hotel pin: separate from the filtered markers, always visible. */
+  if (currentMap) hotelMarker().addTo(currentMap);
 
   const markers = new Map();
   for (const [index, place] of places.entries()) {
