@@ -3,19 +3,19 @@ window.itinerary = [
   {
     date: '2026-12-21', title: 'אורות העיר', image: 'square',
     alt: 'כיכר השוק המרכזית של קרקוב',
-    subtitle: 'שיטוט אחרי ההגעה: העיר העתיקה ויריד חג המולד בכיכר הקטנה.',
+    subtitle: 'שיטוט רגוע אחרי ההגעה, בלי לחץ זמן: העיר העתיקה ויריד חג המולד בכיכר הקטנה.',
     stops: [
-      { time: 'בערב', name: 'Rynek Główny', query: 'Rynek Główny, Kraków', lat: 50.06172, lng: 19.93734, note: 'סיבוב קצר בכיכר המרכזית אחרי ההגעה.' },
+      { time: 'בערב', name: 'Rynek Główny', query: 'Rynek Główny, Kraków', lat: 50.06172, lng: 19.93734, note: 'סיבוב קצר בכיכר המרכזית אחרי ההגעה. שוק חג המולד פעיל עד 1.1, הדוכנים בערך 09:00/10:00–22:00; את הסיבוב העיקרי כדאי לעשות עד 23.12, כי ב־24–25.12 השעות מצומצמות ולא פורסמו.' },
       { time: 'בערב', name: 'יריד Mały Rynek', query: 'Mały Rynek, Kraków', lat: 50.06137, lng: 19.93972, note: 'יריד מלאכות יד וקישוטים בכיכר הקטנה; פתוח ביום שני עד 22:00 לפי עיריית קרקוב.' }
     ],
-    alternatives: [{ title: 'וינטג׳ בקז׳ימייז׳ ביום אחר', details: 'את Józefa ו־Wolnica כדאי לשמור לשעות היום: Inspiro Vintage ו־None Concept.', query: 'Inspiro Vintage Shop, Józefa 12, Kraków' }]
+    alternatives: [{ title: 'הגעה בלי לחץ', details: 'לאחרונה דווח על תורים ארוכים בביקורת הדרכונים בקרקוב, חלקם בקור — שכבה חמה בתיק היד, ואל תתכננו משהו צמוד לשעת הנחיתה.', query: 'Kraków Airport, Balice' }, { title: 'וינטג׳ בקז׳ימייז׳ ביום אחר', details: 'את Józefa ו־Wolnica כדאי לשמור לשעות היום: Inspiro Vintage ו־None Concept.', query: 'Inspiro Vintage Shop, Józefa 12, Kraków' }]
   },
   {
     date: '2026-12-22', title: 'ואוול ומוזיקה', image: 'wawel',
     alt: 'טירת ואוול ונהר הוויסלה',
     subtitle: 'טירת המלוכה, גדת הנהר וקונצרט Queen לאור נרות.',
     stops: [
-      { time: '09:00', name: 'טירת ואוול', query: 'Wawel Royal Castle, Kraków', lat: 50.05414, lng: 19.93534, note: 'הטירה ותצפית על הוויסלה.' },
+      { time: '09:00', name: 'טירת ואוול', query: 'Wawel Royal Castle, Kraków', lat: 50.05414, lng: 19.93534, note: 'הטירה ותצפית על הוויסלה. הכניסה לפי שעות ומוגבלת — כדאי להזמין כרטיסים מראש. הטירה והקתדרלה סגורות ב־24–25.12.' },
       { time: '11:30', name: 'רחוב Grodzka', query: 'Grodzka 61, Kraków', lat: 50.05608, lng: 19.93811, note: 'הליכה לאורך הרחוב ההיסטורי, עם אפשרות לעצור ב־Flyin’ Vintage.' },
       { time: '13:00', name: 'כיכר השוק', query: 'Rynek Główny, Kraków', lat: 50.06172, lng: 19.93734, note: 'צהריים ושוק חג המולד. בזיליקת מריה הקדושה היא עצירה קרובה.' },
       { time: '19:00', name: 'Royal Chopin Hall', query: 'Royal Chopin Hall, Bernardyńska 2, Kraków', lat: 50.05296, lng: 19.93689, note: 'Queen Classic Concert By Candle Glow, במתחם מנזר הברנרדינים.' }
@@ -24,33 +24,34 @@ window.itinerary = [
       { title: 'וינטג׳ בפודגוז׳ה לפני ההופעה', details: 'אם יש זמן, חצו את גשר Bernatka והמשיכו ל־Bohema Vintage ול־Obcy w mojej szafie.', query: 'Bohema Vintage, Kalwaryjska 32, Kraków' },
       { title: 'בזיליקת מריה או טיול לאורך הנהר', details: 'אפשר להחליף את סיבוב הקניות בביקור בבזיליקה, בפסל הדרקון ליד ואוול או בכנסיית Skałka.', query: 'St. Mary’s Basilica, Kraków' },
       {"title":"מערת הינשופים ליד כיכר השוק","details":"אופציה מקורה ל־22.12 סביב 14:00, אם פתוח. הדרכה באנגלית, שעה עד שעתיים, 90 זלוטי לאדם. שעות חג לא אומתו.","query":"The Owls’ Cave, Stolarska 11, Kraków"},
-      { title: 'חלופות תרבות', details: 'בגשם אפשר לבדוק את המוזיאון התת־קרקעי בכיכר לפני קונצרט Queen.', query: 'Rynek Underground Museum, Kraków' }
+      { title: 'תערוכת השופקי בארמון Krzysztofory', details: 'תערוכת דגמי חג המולד המסורתיים ב־Rynek Główny 35, עד 28.2. סגור ב־24–25.12, אז זה היום (או 23.12) לראות אותה מבפנים; ב־24.12 נשאר המסלול החיצוני המואר.', query: 'Krzysztofory Palace, Rynek Główny 35, Kraków' },
+      { title: 'חלופות תרבות', details: 'בגשם אפשר לבדוק את המוזיאון התת־קרקעי בכיכר לפני קונצרט Queen — הוא סגור ב־24–25.12, אז 22.12 הוא חלון טוב.', query: 'Rynek Underground Museum, Kraków' }
     ]
   },
   {
     date: '2026-12-23', title: 'קז׳ימייז׳ וטעמים מקומיים', image: 'kazimierz',
     alt: 'רחוב שרוקה ברובע קז׳ימייז׳',
-    subtitle: 'מורשת יהודית, קניות בעיר העתיקה וארוחת ערב פולנית.',
+    subtitle: 'מורשת יהודית, קניות בעיר העתיקה וארוחת ערב פולנית. זהו היום האחרון לקניות לפני סגירת החג.',
     stops: [
       { time: '09:30', name: 'Plac Nowy', query: 'Plac Nowy, Kraków', lat: 50.05158, lng: 19.94475, note: 'קפה ושיטוט בקז׳ימייז׳.' },
-      { time: '11:00', name: 'בית הכנסת הישן', query: 'Old Synagogue, Kraków', lat: 50.05124, lng: 19.94877, note: 'היסטוריה יהודית ברחוב שרוקה.' },
-      { time: '13:00', name: 'מוזיאון מפעל שינדלר', query: 'Oskar Schindler’s Enamel Factory, Kraków', lat: 50.04745, lng: 19.96170, note: 'ביקור בכפוף לכרטיסים. אפשר להמשיך דרך כיכר גיבורי הגטו.' },
-      { time: 'אחר הצהריים', name: 'Pasaż 13', query: 'Pasaż 13, Rynek Główny 13, Kraków', lat: 50.060495, lng: 19.937836, note: 'AllSaints, Diesel ומעדניית Delikatesy 13. אפשר להמשיך ברחוב Floriańska.' },
+      { time: '11:00', name: 'בית הכנסת הישן', query: 'Old Synagogue, Kraków', lat: 50.05124, lng: 19.94877, note: 'היסטוריה יהודית ברחוב שרוקה. סגור ב־24–25.12 כמו כל סניפי מוזיאון קרקוב.' },
+      { time: '13:00', name: 'מוזיאון מפעל שינדלר', query: 'Oskar Schindler’s Enamel Factory, Kraków', lat: 50.04745, lng: 19.96170, note: 'כרטיסים לפי שעה — להזמין אונליין מראש, ולהביא תעודה מזהה מקורית לכרטיסים על שם. פתוח 09:00–20:00, כניסה אחרונה 18:30; סגור ב־24–25.12. אפשר להמשיך דרך כיכר גיבורי הגטו.' },
+      { time: 'אחר הצהריים', name: 'Pasaż 13', query: 'Pasaż 13, Rynek Główny 13, Kraków', lat: 50.060495, lng: 19.937836, note: 'AllSaints, Diesel ומעדניית Delikatesy 13. היום האחרון לקניות: ב־24–27.12 חל איסור מסחר והחנויות והקניונים סגורים. אפשר להמשיך ברחוב Floriańska.' },
       { time: '18:00', name: 'Morskie Oko', query: 'Morskie Oko, plac Szczepański 8, Kraków', lat: 50.06403, lng: 19.93458, note: 'ארוחת ערב פולנית בכיכר Szczepański.' }
     ],
-    alternatives: [{ title: 'מכרות המלח בווייליצ׳קה בבוקר', details: 'ב־23.12 אפשר להחליף את סיבוב הבוקר בסיור במכרה ולהמשיך לקז׳ימייז׳ אחר הצהריים. המכרה סגור ב־24–25.12; כדאי להזמין סיור מראש.', query: 'Wieliczka Salt Mine' }, { title: 'עוד זמן בעיר העתיקה', details: 'פארק פלנטי, קולגיום מאיוס או קניות מקורות ביום גשום.', query: 'Planty Park, Kraków' }]
+    alternatives: [{ title: 'מכרות המלח בווייליצ׳קה בבוקר', details: 'ב־23.12 אפשר להחליף את סיבוב הבוקר בסיור במכרה ולהמשיך לקז׳ימייז׳ אחר הצהריים. המכרה פתוח ב־23.12 וסגור ב־24–25.12; הסיורים לפי שעה ונגמרים — להזמין מראש.', query: 'Wieliczka Salt Mine' }, { title: 'עוד זמן בעיר העתיקה', details: 'פארק פלנטי, קולגיום מאיוס או קניות מקורות ביום גשום.', query: 'Planty Park, Kraków' }]
   },
   {
     date: '2026-12-24', title: 'ערב חג: קרקוב ברגל או זאקופנה', image: 'zakopane',
     alt: 'זאקופנה בחורף, חלופה למסלול העירוני',
-    subtitle: 'מסלול הליכה בין ארבע תצוגות חג מוארות, עד ארוחת הערב ב־Cyrano. זאקופנה נשארת אופציה אם התחבורה ושעות החג מסתדרות.',
+    subtitle: 'ערב חג: החנויות, הקניונים והמוזיאונים סגורים. מסלול הליכה בין ארבע תצוגות חג מוארות החל מ־16:00 (שקיעה כ־15:40), עד ארוחת הערב ב־Cyrano.',
     mode: 'walking',
     stops: [
-      { time: 'לקראת החשכה', name: 'כיכר Studzińskiego, למרגלות ואוול', query: 'Plac Ojca Adama Studzińskiego, Kraków', lat: 50.05422, lng: 19.93773, note: 'תצוגה מס׳ 4: דגם חג מואר עם דמויות נעות, בכיכר מחוץ לטירה.' },
+      { time: '16:00', name: 'כיכר Studzińskiego, למרגלות ואוול', query: 'Plac Ojca Adama Studzińskiego, Kraków', lat: 50.05422, lng: 19.93773, note: 'תצוגה מס׳ 4: דגם חג מואר עם דמויות נעות, בכיכר מחוץ לטירה.' },
       { time: 'בדרך', name: 'פלנטי ליד Collegium Novum', query: 'Collegium Novum, Gołębia 24, Kraków', lat: 50.06010, lng: 19.93378, note: 'תצוגה מס׳ 7: בצד של פארק פלנטי, ליד Gołębia 24.' },
       { time: 'בדרך', name: 'מגדל בית העירייה בכיכר השוק', query: 'Town Hall Tower, Rynek Główny, Kraków', lat: 50.06154, lng: 19.93654, note: 'תצוגה מס׳ 8: דגם דו־צדדי עם תאורה ומנגנון, בצד של מגדל העירייה.' },
       { time: 'לפני הארוחה', name: 'פלנטי בקצה Sławkowska', query: 'Sławkowska 32, Kraków', lat: 50.06573, lng: 19.93772, note: 'תצוגה מס׳ 25: חפשו את הוויטרינה המוארת בפארק בקצה הרחוב; סיכת המפה מסמנת את הכניסה לפארק.' },
-      { time: '19:30', name: 'Cyrano Wine Bar', query: 'Cyrano Wine Bar, Sławkowska 26, Kraków', lat: 50.06500, lng: 19.93777, note: 'ארוחת ערב מוזמנת, במרחק הליכה קצר מהתצוגה האחרונה.' }
+      { time: '19:30', name: 'Cyrano Wine Bar', query: 'Cyrano Wine Bar, Sławkowska 26, Kraków', lat: 50.06500, lng: 19.93777, note: 'ארוחת ערב מוזמנת, במרחק הליכה קצר מהתצוגה האחרונה. המקום רשום כפתוח בערב חג 17:00–22:00, אבל כדאי לאשר את ההזמנה ישירות. החשמליות והאוטובוסים מצטמצמים מ־16:30–17:00 בערך — המסלול כולו ברגל.' }
     ],
     alternatives: [
       { title: 'זאקופנה, בכפוף לתחבורה ולשעות החג', details: 'אפשר לצאת בבוקר ל־Krupówki ולשוק בכיכר Niepodległości, ולהמשיך ל־Termy Zakopiańskie אם פתוח. איסוף רכב ב־SIXT ושעות השוק והמרחצאות ב־24.12 לא אומתו; השאירו מרווח לחזרה לפני 19:30.', query: 'Plac Niepodległości, Zakopane' },
@@ -61,10 +62,10 @@ window.itinerary = [
   {
     date: '2026-12-25', title: 'ישר לשדה התעופה', image: 'old-town',
     alt: 'רחוב פלוריאנסקה בעיר העתיקה',
-    subtitle: 'יציאה מוקדמת לשדה, בלי עצירות מתוכננות בעיר.',
+    subtitle: 'יום חג שקט וסגור בעיר — יוצאים ישר לשדה התעופה. רכבת SKA1 מ־Kraków Główny ב־03:06, 04:36, 05:36 ואז כל שעה ב־:36 (17 דקות).',
     mode: 'driving',
     stops: [
-      { time: 'מוקדם בבוקר', name: 'יציאה ממרכז קרקוב', query: 'Kraków Old Town, Kraków', lat: 50.06140, lng: 19.93577, note: 'כדאי לתאם תחבורה מראש בבוקר החג.' },
+      { time: 'מוקדם בבוקר', name: 'יציאה ממרכז קרקוב', query: 'Kraków Old Town, Kraków', lat: 50.06140, lng: 19.93577, note: 'בבוקר החג יש פערים של שעה בין רכבות — לתכנן לפי שעת הטיסה ולהשאיר Bolt/מונית כגיבוי. אוטובוס 300 יוצא כל 30 דקות.' },
       { time: 'לפי שעת הטיסה', name: 'נמל התעופה קרקוב', query: 'Kraków Airport, Balice', lat: 50.07195, lng: 19.80166, note: 'להקדים בהתאם לתנועה ולתנאי הדרך, ולבדוק מראש את נקודת החזרת הרכב אם נדרש.' }
     ]
   }
@@ -73,19 +74,23 @@ window.itinerary = [
 window.travelPlans = {
   restaurants: [
     { title: 'Morskie Oko', details: '23 בדצמבר · 18:00 (שעון קרקוב). ההזמנה מאושרת. אוכל פולני ב־plac Szczepański 8.', query: 'Morskie Oko, plac Szczepański 8, Kraków', rating: 4.6, ratingSource: 'https://www.google.com/maps/place/?q=place_id%3AChIJ39HZXuVbFkcRFRXjXZ4YujE', url: 'https://www.morskieoko.krakow.pl/', linkLabel: 'לאתר המסעדה' },
-    { title: 'Cyrano Wine Bar', details: '24 בדצמבר · 19:30 (שעון קרקוב). ההזמנה מאושרת. Sławkowska 26.', query: 'Cyrano Wine Bar, Sławkowska 26, Kraków', rating: 4.7, ratingSource: 'https://restauracjewpolsce.pl/krakow/lokale/cyrano-wine-bar/', url: 'https://cyranokrakow.pl/', linkLabel: 'לאתר המסעדה' }
+    { title: 'Cyrano Wine Bar', details: '24 בדצמבר · 19:30 (שעון קרקוב). ההזמנה מאושרת; המקום רשום כפתוח בערב חג 17:00–22:00, ובכל זאת כדאי לאשר מולם ישירות. Sławkowska 26.', query: 'Cyrano Wine Bar, Sławkowska 26, Kraków', rating: 4.7, ratingSource: 'https://restauracjewpolsce.pl/krakow/lokale/cyrano-wine-bar/', url: 'https://cyranokrakow.pl/', linkLabel: 'לאתר המסעדה' }
   ],
   show: [
     { title: 'Queen Classic Concert By Candle Glow', details: '22 בדצמבר · 19:00. Royal Chopin Hall במתחם מנזר הברנרדינים, Bernardyńska 2.', query: 'Royal Chopin Hall, Bernardyńska 2, Kraków', image: 'assets/bernardines.webp', imageCaption: 'חזית כנסיית הברנרדינים במתחם שבו נמצא האולם' }
   ],
   discoveries: [
+    { title: 'סגירות חג ומה להזמין עכשיו', details: 'ב־24–27.12 חל איסור מסחר: חנויות וקניונים סגורים, ו־23.12 הוא יום הקניות האחרון — וינטג׳ ומעדניות עד אז. כל סניפי מוזיאון קרקוב (מפעל שינדלר, בית הכנסת הישן, המוזיאון התת־קרקעי, תערוכת השופקי), ואוול ומכרות וייליצ׳קה סגורים ב־24–25.12. מסעדות, בתי קפה ומאפיות עשויים לפתוח. להזמין מראש: שינדלר, ואוול, וייליצ׳קה ומסעדות מבוקשות.', url: 'https://www.muzeumkrakowa.pl/en/news/modified-opening-hours-for-the-museum-of-krakow-during-the-christmas-season-new-years-eve-new-years-day-and-epiphany', linkLabel: 'שעות החג של מוזיאון קרקוב' },
+    { title: 'מזג אוויר ואריזה · 21–25.12', details: 'תחזית מתונה ורטובה, בלי שלג: ביום 6–10 מעלות, בלילה 2–5, גשם קל ברוב הימים. נעליים ומעיל נגד מים, ובערב 24.12 מרגיש כמו 0 מעלות — שכבות חמות למסלול ההליכה. סוללה ניידת: הקור מרוקן סוללות מהר.' },
+    { title: 'כסף ותחבורה בעיר', details: 'לשלם תמיד בזלוטי ולא בשקלים, ולהימנע מכספומטי Euronet. Bolt או Uber במקום מוניות רחוב. חנויות Żabka פתוחות מאוחר לצידה בסיסית גם בחג.' },
+    { title: 'לשדה התעופה ב־25.12', details: 'רכבת SKA1 מ־Kraków Główny לשדה: 03:06, 04:36, 05:36, ואז כל שעה ב־:36; הנסיעה כ־17 דקות. בגלל הפערים של שעה, להשאיר Bolt/מונית כגיבוי. אוטובוס 300 כל 30 דקות.', query: 'Kraków Główny railway station' },
     {"title":"מערת הינשופים · The Owls’ Cave","details":"מרכז היכרות עם ינשופים ועופות דורסים, ב־Stolarska 11, כמה דקות מכיכר השוק. מצגת מודרכת באנגלית של כשעה עד שעתיים, עם אפשרות להחזיק ציפור בהשגחת הצוות ולהצטלם. 90 זלוטי לאדם (180 לזוג), או 330 לשני מבוגרים ושני ילדים. אין צורך בהזמנה מראש לפי המפעיל. שעות רגילות: א׳ ושבת 12:00–18:00; ב׳–ג׳ וה׳–ו׳ 10:00–17:00; ד׳ 10:00–14:30. שעות חג המולד לא אומתו.","query":"The Owls’ Cave, Stolarska 11, Kraków","url":"https://www.owlscave.com/","linkLabel":"לאתר הרשמי ולשעות הפתיחה"},
-    { title: 'מכרות המלח בווייליצ׳קה', details: 'סיור תת־קרקעי, אופציה ל־23.12. המכרה סגור ב־24–25.12.', query: 'Wieliczka Salt Mine', places: [{ name: 'Wieliczka Salt Mine', query: 'Wieliczka Salt Mine', lat: 49.98238, lng: 20.05567, category: 'attraction' }] },
+    { title: 'מכרות המלח בווייליצ׳קה', details: 'סיור תת־קרקעי, אופציה ל־23.12 בלבד — המכרה סגור ב־24–25.12 והסיורים לפי שעה, להזמין מראש.', query: 'Wieliczka Salt Mine', places: [{ name: 'Wieliczka Salt Mine', query: 'Wieliczka Salt Mine', lat: 49.98238, lng: 20.05567, category: 'attraction' }] },
     { title: 'Chochołowskie Termy', details: 'מרחצאות חמים באזור ההרים. בדקו שעות חג וזמן נסיעה.', query: 'Chochołowskie Termy', places: [{ name: 'Chochołowskie Termy', query: 'Chochołowskie Termy', lat: 49.34523, lng: 19.81248, category: 'attraction' }] },
     { title: 'Terma Bania', details: 'מגלשות מים ואזור רגיעה. 24.12: 09:00–14:00, לפי המפעיל. הגעה בכפוף לתחבורה.', query: 'Terma Bania, Białka Tatrzańska', url: 'https://www.termabania.pl/wydarzenia/szczegoly-wydarzenia?NewsID=101898', linkLabel: 'שעות החג באתר הרשמי' },
     { title: 'יריד Mały Rynek', details: 'היריד בכיכר הקטנה פתוח ביום ההגעה עד 22:00, לפי העירייה.', query: 'Mały Rynek, Kraków', url: 'https://turystykakrakow.pl/kalendarium/276421%2Cobject%2C0%2C40153%2C2026-12-01%2Ckiermasz-bozonarodzeniowy-na-malym-rynku--christmas-market-in-small-market-square.html', linkLabel: 'לשעות באתר העירייה' },
     { title: 'Wokół Szopki: תצוגות חג ברחבי קרקוב', details: 'המדריך הרשמי של העיר לתצוגות, למפה ולהקלטות באנגלית. ארבע תחנות חיצוניות מסומנות במסלול ל־24.12.', query: 'Plac Ojca Adama Studzińskiego, Kraków', url: 'https://krakow.pl/aktualnosci/348670,33,komunikat,_wokol_szopki____czyli_najbardziej_barwna_i_efektowna_tradycja_krakowa.html', linkLabel: 'למדריך העירייה' },
-    { title: 'Galeria Krakowska', details: 'מרכז קניות מקורה ליד תחנת הרכבת. בדקו שעות בחג.', query: 'Galeria Krakowska, Kraków' }
+    { title: 'Galeria Krakowska', details: 'מרכז קניות מקורה ליד תחנת הרכבת. סגור ב־24–27.12 בשל איסור המסחר — רק עד 23.12.', query: 'Galeria Krakowska, Kraków' }
   ]
 };
 

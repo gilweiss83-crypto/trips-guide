@@ -2,6 +2,14 @@ const { plans, recommendations, shopping } = window.trip;
 const days = window.itinerary;
 const planGrid = document.querySelector('#plan-grid');
 
+/* Confirmed bookings, keyed by itinerary date. Used for card badges,
+   timeline markers and the "next up" banner. */
+const BOOKINGS = {
+  '2026-12-22': [{ time: '19:00', label: 'הופעה מוזמנת', name: 'Queen Classic Concert By Candle Glow' }],
+  '2026-12-23': [{ time: '18:00', label: 'ארוחה מוזמנת', name: 'Morskie Oko' }],
+  '2026-12-24': [{ time: '19:30', label: 'ארוחה מוזמנת', name: 'Cyrano Wine Bar' }]
+};
+
 function mapsSearch(query) {
   return 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query });
 }
@@ -46,6 +54,66 @@ function googleRoute(stops, mode = 'walking') {
   return 'https://www.google.com/maps/dir/?' + params;
 }
 
+/* ---------- dates in Europe/Warsaw ---------- */
+
+/* Current date + minutes-since-midnight in Kraków time, wherever the
+   phone happens to be. A ?now=2026-12-23T17:00 query overrides it,
+   which makes the banner easy to preview before the trip. */
+function warsawNow() {
+  const override = new URLSearchParams(location.search).get('now');
+  const match = override && override.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
+  if (match) {
+    return { date: match[1], minutes: Number(match[2]) * 60 + Number(match[3]) };
+  }
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const get = type => parts.find(part => part.type === type)?.value;
+    return {
+      date: `${get('year')}-${get('month')}-${get('day')}`,
+      minutes: Number(get('hour')) * 60 + Number(get('minute'))
+    };
+  } catch {
+    const now = new Date();
+    const pad = value => String(value).padStart(2, '0');
+    return {
+      date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+      minutes: now.getHours() * 60 + now.getMinutes()
+    };
+  }
+}
+
+function daysBetween(fromDate, toDate) {
+  const toUtc = date => Date.parse(date + 'T00:00:00Z');
+  return Math.round((toUtc(toDate) - toUtc(fromDate)) / 86400000);
+}
+
+function timeToMinutes(time) {
+  const match = /^(\d{2}):(\d{2})$/.exec(time || '');
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
+
+const dateFormat = new Intl.DateTimeFormat('he-IL', {
+  weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'
+});
+const weekdayFormat = new Intl.DateTimeFormat('he-IL', { weekday: 'long', timeZone: 'UTC' });
+
+function shortDate(date) {
+  const [, month, day] = date.split('-');
+  return `${Number(day)}.${Number(month)}`;
+}
+
+function bookingFor(day, stop) {
+  /* One booking per day, so the start time identifies it even when the
+     stop is named after the venue (Royal Chopin Hall) rather than the
+     event (Queen concert). */
+  return (BOOKINGS[day.date] || []).find(booking => booking.time === stop.time);
+}
+
+/* ---------- dialog ---------- */
+
 function showDetail(title, label, trigger) {
   opener = trigger;
   document.querySelector('#detail-title').textContent = title;
@@ -84,7 +152,7 @@ function renderMap(element, day) {
   if (!mountMap(element)) return;
   const points = day.stops.map(stop => [stop.lat, stop.lng]);
   L.polyline(day.geometry || points, {
-    color: '#28664f', weight: 4, dashArray: day.geometry ? null : '5 8'
+    color: '#e8b34b', weight: 4, opacity: .92, dashArray: day.geometry ? null : '5 8'
   }).addTo(map);
   points.forEach((point, index) => {
     const icon = L.divIcon({
@@ -107,21 +175,26 @@ function openDay(day, trigger) {
     : 'הקו המקווקו מחבר בין התחנות לפי הסדר');
   const stops = node('ol', 'stops timeline');
   for (const stop of day.stops) {
-    const item = node('li');
-    const url = mapsSearch(stop.query);
-    const link = externalLink(' Google Maps', url);
+    const booking = bookingFor(day, stop);
+    const item = node('li', booking ? 'is-booked' : '');
+    const head = node('div', 'stop-head');
+    head.append(node('span', 'stop-time', stop.time), node('strong', '', stop.name));
+    if (booking) head.append(node('span', 'badge', '✦ ' + booking.label));
+    const link = externalLink('Google Maps ↗', mapsSearch(stop.query), 'maps-link');
     link.setAttribute('aria-label', 'מפת ' + stop.name + ' ב־Google Maps');
-    item.append(node('span', 'stop-time', stop.time), node('strong', '', stop.name), link,
-      node('p', '', stop.note));
+    item.append(head, node('p', '', stop.note), link);
     stops.append(item);
   }
   detailBody.append(intro, mapElement, mapCaption, node('h3', 'timeline-title', 'לוח זמנים'),
     stops, externalLink('פתיחת המסלול ב־Google Maps', googleRoute(day.stops, day.mode), 'button route'));
-  for (const option of day.alternatives ?? []) {
-    const article = node('article', 'day-alternative');
-    article.append(node('h3', '', option.title), node('p', '', option.details));
-    if (option.query) article.append(externalLink('Google Maps', mapsSearch(option.query)));
-    detailBody.append(article);
+  if (day.alternatives?.length) {
+    detailBody.append(node('h3', 'alternatives-title', 'אפשרויות נוספות, אם יישאר זמן'));
+    for (const option of day.alternatives) {
+      const article = node('article', 'day-alternative');
+      article.append(node('h3', '', option.title), node('p', '', option.details));
+      if (option.query) article.append(externalLink('Google Maps ↗', mapsSearch(option.query), 'maps-link'));
+      detailBody.append(article);
+    }
   }
   renderMap(mapElement, day);
 }
@@ -162,43 +235,181 @@ function openPlan(plan, trigger) {
   }
 }
 
-const dateFormat = new Intl.DateTimeFormat('he-IL', {
-  weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'
-});
+/* ---------- day cards + next-up banner ---------- */
 
-days.forEach((day, index) => {
-  const card = node('article', 'day');
-  card.id = 'day' + index;
-  const media = node('div', 'day-media');
-  const image = node('img');
-  image.src = 'assets/' + day.image + '.webp';
-  image.alt = day.alt;
-  image.loading = 'lazy';
-  image.decoding = 'async';
-  const date = node('time', 'day-tag', dateFormat.format(new Date(day.date)));
-  date.dateTime = day.date;
-  media.append(image, date);
-  const copy = node('div', 'day-copy');
-  const button = node('button', 'day-link', 'פתיחת המסלול');
-  button.type = 'button';
-  button.append(node('span', 'arrow', '←'));
-  button.lastChild.setAttribute('aria-hidden', 'true');
-  button.setAttribute('aria-label', 'פתיחת המסלול: ' + day.title);
-  button.addEventListener('click', () => openDay(day, button));
-  copy.append(node('h3', '', day.title), node('p', '', day.subtitle), button);
-  card.append(media, copy);
-  document.querySelector('#day-grid').append(card);
-});
+const dayButtons = [];
+
+function renderDays() {
+  const { date: today } = warsawNow();
+  const nextIndex = days.findIndex(day => day.date >= today);
+  days.forEach((day, index) => {
+    const isToday = day.date === today;
+    const isNext = index === nextIndex && !isToday;
+    const card = node('article', 'day' + (isToday ? ' is-today' : isNext ? ' is-next' : ''));
+    card.id = 'day' + index;
+    const media = node('div', 'day-media');
+    const image = node('img');
+    image.src = 'assets/' + day.image + '.webp';
+    image.alt = day.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const date = node('time', 'day-tag',
+      `${weekdayFormat.format(new Date(day.date))} · ${shortDate(day.date)}`);
+    date.dateTime = day.date;
+    media.append(image, date);
+    if (isToday || isNext) {
+      media.append(node('span', 'day-status', isToday ? 'היום' : 'הבא בתור'));
+    }
+    const copy = node('div', 'day-copy');
+    copy.append(node('p', 'day-meta',
+      `${dateFormat.format(new Date(day.date))} · ${day.stops.length} תחנות`));
+    copy.append(node('h3', '', day.title), node('p', '', day.subtitle));
+    const bookings = BOOKINGS[day.date] || [];
+    if (bookings.length) {
+      const badges = node('div', 'badges');
+      for (const booking of bookings) {
+        badges.append(node('span', 'badge', `✦ ${booking.label} · ${booking.time}`));
+      }
+      copy.append(badges);
+    }
+    const button = node('button', 'day-link', 'פתיחת המסלול');
+    button.type = 'button';
+    button.append(node('span', 'arrow', '←'));
+    button.lastChild.setAttribute('aria-hidden', 'true');
+    button.setAttribute('aria-label', 'פתיחת המסלול: ' + day.title);
+    button.addEventListener('click', () => openDay(day, button));
+    dayButtons[index] = button;
+    copy.append(button);
+    card.append(media, copy);
+    document.querySelector('#day-grid').append(card);
+  });
+}
+
+function nextUpContent() {
+  if (!days.length) return null;
+  const now = warsawNow();
+  const first = days[0];
+  const last = days.at(-1);
+
+  if (now.date < first.date) {
+    const diff = daysBetween(now.date, first.date);
+    const when = diff === 1 ? 'מחר יוצאים לקרקוב' : `עוד ${diff} ימים לקרקוב`;
+    return {
+      eyebrow: 'הבא בתור', title: when,
+      detail: `${dateFormat.format(new Date(first.date))} · ${first.title}: ${first.subtitle}`,
+      dayIndex: 0
+    };
+  }
+
+  if (now.date > last.date) {
+    return {
+      eyebrow: 'יומן המסע', title: 'הטיול לקרקוב הסתיים',
+      detail: 'המסלולים, ההמלצות והמפות נשארים כאן למזכרת — ולטיול הבא.',
+      dayIndex: null
+    };
+  }
+
+  const todayIndex = days.findIndex(day => day.date === now.date);
+  const today = days[todayIndex];
+  const upcoming = today.stops
+    .map(stop => ({ stop, minutes: timeToMinutes(stop.time) }))
+    .filter(entry => entry.minutes !== null && entry.minutes > now.minutes)
+    .sort((a, b) => a.minutes - b.minutes)[0];
+
+  if (upcoming) {
+    const booking = bookingFor(today, upcoming.stop);
+    return {
+      eyebrow: booking ? 'היום · ' + booking.label : 'היום · הבא בתור',
+      title: `${upcoming.stop.time} · ${upcoming.stop.name}`,
+      detail: upcoming.stop.note,
+      dayIndex: todayIndex, isBooking: Boolean(booking)
+    };
+  }
+
+  const tomorrow = days[todayIndex + 1];
+  if (tomorrow) {
+    const firstTimed = tomorrow.stops.find(stop => timeToMinutes(stop.time) !== null);
+    return {
+      eyebrow: 'מחר', title: tomorrow.title,
+      detail: firstTimed
+        ? `מתחילים ב־${firstTimed.time} ב־${firstTimed.name}. ${tomorrow.subtitle}`
+        : tomorrow.subtitle,
+      dayIndex: todayIndex + 1
+    };
+  }
+
+  return {
+    eyebrow: 'היום', title: today.title, detail: today.subtitle, dayIndex: todayIndex
+  };
+}
+
+function renderNextUp() {
+  const banner = document.querySelector('#next-up');
+  const content = nextUpContent();
+  if (!banner || !content) return;
+  banner.replaceChildren();
+  banner.classList.toggle('is-booking', Boolean(content.isBooking));
+  const pine = node('div', 'pine-accent');
+  pine.setAttribute('aria-hidden', 'true');
+  pine.innerHTML = `<svg viewBox="0 0 140 90" focusable="false">
+    <g fill="none" stroke="#4a7a5c" stroke-width="2.4" stroke-linecap="round">
+      <path d="M138 4C104 14 74 34 52 62"/>
+      <path d="M122 10l-4 16M106 18l-2 17M90 28l0 17M76 40l3 16M64 52l6 14"/>
+      <path d="M126 6l-15 5M110 14l-16 3M95 24l-16 1M82 36l-15-2M70 49l-14-4"/>
+    </g>
+    <g fill="#c8503f"><circle cx="118" cy="20" r="4.6"/><circle cx="102" cy="32" r="4.2"/><circle cx="86" cy="44" r="4.6"/><circle cx="70" cy="58" r="4"/></g>
+    <g fill="#f0c46a"><circle cx="110" cy="26" r="2.4"/><circle cx="93" cy="39" r="2.4"/><circle cx="77" cy="52" r="2.4"/></g>
+  </svg>`;
+  banner.append(pine);
+  const text = node('div');
+  text.append(node('p', 'eyebrow', content.eyebrow),
+    node('h2', '', content.title), node('p', '', content.detail));
+  banner.append(text);
+  if (content.dayIndex !== null) {
+    const button = node('button', 'button', 'לפתיחת המסלול ←');
+    button.type = 'button';
+    button.addEventListener('click', () =>
+      openDay(days[content.dayIndex], dayButtons[content.dayIndex] || button));
+    banner.append(button);
+  }
+  banner.hidden = false;
+}
+
+renderDays();
+renderNextUp();
+setInterval(renderNextUp, 60000);
+
+/* ---------- plan cards ---------- */
+
+/* Small inline-SVG Christmas icons, one consistent stroke style. */
+const PLAN_ICONS = {
+  restaurants: '<path d="M4 17.5h16"/><path d="M5.5 17.5a6.5 6.5 0 0 1 13 0"/><path d="M12 11V9.5"/><circle cx="12" cy="8" r="1.1"/><path d="M3 20.5h18"/>',
+  show: '<path d="M9.5 21v-8.5A2.5 2.5 0 0 1 12 10a2.5 2.5 0 0 1 2.5 2.5V21"/><path d="M9.5 21h5"/><path d="M12 10V8.2"/><path d="M12 3.2c1.1 1.4 1.7 2.4 1.7 3.4a1.7 1.7 0 1 1-3.4 0c0-1 .6-2 1.7-3.4z"/>',
+  instagram: '<path d="M12 3l4.5 6h-2.6L18 14.5h-3.4L18.5 20h-13L9.4 14.5H6L10.1 9H7.5z"/><path d="M12 20v1.5"/><circle cx="10.2" cy="12.6" r=".4" fill="currentColor"/><circle cx="13.8" cy="15.8" r=".4" fill="currentColor"/><circle cx="12.4" cy="8.6" r=".4" fill="currentColor"/>',
+  shopping: '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10"/><path d="M3.5 6.5h17V10h-17z"/><path d="M12 6.5C10 6.5 8.2 5.4 8.2 4.1 8.2 2.9 9.4 2.2 10.5 2.8c1 .6 1.5 2 1.5 3.7zm0 0c2 0 3.8-1.1 3.8-2.4 0-1.2-1.2-1.9-2.3-1.3-1 .6-1.5 2-1.5 3.7z"/>',
+  discoveries: '<path d="M12 3.5l2.1 5.1 5.5.5-4.2 3.7 1.3 5.4L12 15.3l-4.7 2.9 1.3-5.4L4.4 9.1l5.5-.5z"/>'
+};
+
+function svgIcon(paths) {
+  const span = node('span', 'plan-icon');
+  span.setAttribute('aria-hidden', 'true');
+  span.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${paths}</svg>`;
+  return span;
+}
 
 function renderPlan(plan) {
   const button = node('button', 'plan');
   button.type = 'button';
-  const icon = node('span', 'plan-icon', plan.icon);
+  const icon = PLAN_ICONS[plan.iconKey || plan.id]
+    ? svgIcon(PLAN_ICONS[plan.iconKey || plan.id])
+    : node('span', 'plan-icon', plan.icon);
   icon.setAttribute('aria-hidden', 'true');
   const copy = node('span', 'plan-copy');
   copy.append(node('strong', '', plan.title),
     node('span', '', plan.items.length ? plan.items.length + ' פריטים' : plan.empty));
-  button.append(icon, copy);
+  const arrow = node('span', 'plan-arrow', '←');
+  arrow.setAttribute('aria-hidden', 'true');
+  button.append(icon, copy, arrow);
   button.addEventListener('click', () => openPlan(plan, button));
   planGrid.append(button);
 }
@@ -208,6 +419,8 @@ function instagramItem(item) {
     typeof item?.url === 'string' &&
     /^https:\/\/www\.instagram\.com\/(?:reel|reels|p)\/[A-Za-z0-9_-]+\/$/.test(item.url);
 }
+
+/* ---------- recommendation map ---------- */
 
 const placeCategories = {
   attraction: 'אטרקציה',
@@ -222,7 +435,7 @@ function placeSummary(place, title) {
   summary.append(title);
   const category = placeCategories[place.category];
   if (category) summary.append(node('span', 'place-category', category));
-  summary.append(node('p', 'place-description', place.note));
+  if (place.note) summary.append(node('p', 'place-description', place.note));
   return summary;
 }
 
@@ -230,19 +443,26 @@ function openRecommendationMap(places, trigger) {
   showDetail('מפת המלצות', 'קרקוב', trigger);
   const locate = node('button', 'button route', 'מה קרוב אליי?');
   locate.type = 'button';
+  const toolbar = node('div', 'map-toolbar');
   const status = node('p', 'section-note nearby-status', 'אפשר לבחור נקודה במפה או לנווט מהרשימה.');
   status.setAttribute('role', 'status');
+  toolbar.append(status, locate);
+  const chips = node('div', 'chips');
+  chips.setAttribute('role', 'group');
+  chips.setAttribute('aria-label', 'סינון לפי קטגוריה');
   const element = node('div', 'map recommendation-map');
   element.dir = 'ltr';
   element.setAttribute('aria-label', 'מפת מקומות מומלצים בקרקוב');
   const list = node('ol', 'stops recommendation-list');
-  detailBody.append(locate, status, element, list);
+  detailBody.append(toolbar, chips, element, list);
+
   const currentMap = mountMap(element);
   if (currentMap) {
     const cityPlaces = places.filter(place => currentMap.distance([50.0617, 19.9373], [place.lat, place.lng]) < 6000);
     const initialPlaces = cityPlaces.length ? cityPlaces : places;
     currentMap.fitBounds(initialPlaces.map(place => [place.lat, place.lng]), { padding: [28, 28], maxZoom: 16 });
   }
+
   const markers = new Map();
   for (const [index, place] of places.entries()) {
     if (!currentMap) break;
@@ -254,13 +474,25 @@ function openRecommendationMap(places, trigger) {
     popup.append(externalLink('דף המקום ב־Google Maps', mapsSearch(place.query), 'place-google'));
     const marker = L.marker([place.lat, place.lng], { icon, title: label, alt: label })
       .bindPopup(popup).addTo(currentMap);
-    marker.getElement().setAttribute('aria-label', label);
+    marker.getElement()?.setAttribute('aria-label', label);
     markers.set(place, marker);
   }
 
-  function renderList(entries) {
+  let entries = places.map(place => ({ place }));
+  let activeCategory = 'all';
+
+  function matches(place) {
+    return activeCategory === 'all' || place.category === activeCategory;
+  }
+
+  function renderList() {
+    const visible = entries.filter(({ place }) => matches(place));
     list.replaceChildren();
-    for (const { place, distance } of entries) {
+    if (!visible.length) {
+      list.append(node('li', 'list-empty', 'אין מקומות בקטגוריה הזו.'));
+      return;
+    }
+    for (const { place, distance } of visible) {
       const row = node('li');
       const label = (places.indexOf(place) + 1) + '. ' + place.name;
       const pick = node('button', 'map-place', label);
@@ -272,7 +504,7 @@ function openRecommendationMap(places, trigger) {
         marker.openPopup();
       });
       const summary = placeSummary(place, pick);
-      row.append(summary, externalLink('דף המקום ב־Google Maps', mapsSearch(place.query), 'place-google'));
+      row.append(summary, externalLink('Google Maps ↗', mapsSearch(place.query), 'place-google'));
       if (distance !== undefined) {
         const measurement = distance < 1000
           ? Math.round(distance) + ' מ׳'
@@ -283,7 +515,48 @@ function openRecommendationMap(places, trigger) {
     }
   }
 
-  renderList(places.map(place => ({ place })));
+  function applyFilter() {
+    for (const chip of chips.children) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.category === activeCategory));
+    }
+    if (currentMap) {
+      for (const [place, marker] of markers) {
+        if (matches(place)) {
+          if (!currentMap.hasLayer(marker)) marker.addTo(currentMap);
+        } else {
+          marker.remove();
+        }
+      }
+    }
+    renderList();
+  }
+
+  const filterOptions = [
+    { category: 'all', label: 'הכול' },
+    { category: 'restaurant', label: 'מסעדות' },
+    { category: 'shop', label: 'חנויות' },
+    { category: 'attraction', label: 'אטרקציות' },
+    ...(places.some(place => place.category === 'transport')
+      ? [{ category: 'transport', label: 'תחבורה' }] : [])
+  ];
+  for (const option of filterOptions) {
+    const count = option.category === 'all'
+      ? places.length
+      : places.filter(place => place.category === option.category).length;
+    const chip = node('button', 'chip', option.label);
+    chip.type = 'button';
+    chip.dataset.category = option.category;
+    chip.setAttribute('aria-pressed', String(option.category === activeCategory));
+    chip.append(node('span', 'chip-count', String(count)));
+    chip.addEventListener('click', () => {
+      activeCategory = option.category;
+      applyFilter();
+    });
+    chips.append(chip);
+  }
+
+  renderList();
+
   let positionMarker;
   locate.addEventListener('click', () => {
     if (!navigator.geolocation || !currentMap) {
@@ -295,21 +568,22 @@ function openRecommendationMap(places, trigger) {
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       if (!detailBody.contains(list) || !dialog.open) return;
       const location = L.latLng(coords.latitude, coords.longitude);
-      const nearby = places.map(place => ({
+      entries = places.map(place => ({
         place, distance: location.distanceTo([place.lat, place.lng])
       })).sort((a, b) => a.distance - b.distance);
       positionMarker?.remove();
       positionMarker = L.circleMarker(location, {
-        radius: 9, color: 'white', weight: 3, fillColor: '#145ba3', fillOpacity: 1
+        radius: 9, color: '#0c100e', weight: 3, fillColor: '#6db3f2', fillOpacity: 1
       }).bindTooltip('המיקום שלי').addTo(currentMap);
-      if (nearby[0].distance <= 12000) {
-        const {lat, lng} = nearby[0].place;
-        currentMap.fitBounds([location, [lat, lng]], { padding: [34, 34], maxZoom: 16 });
+      const nearest = entries.find(({ place }) => matches(place));
+      if (nearest && nearest.distance <= 12000) {
+        currentMap.fitBounds([location, [nearest.place.lat, nearest.place.lng]],
+          { padding: [34, 34], maxZoom: 16 });
         status.textContent = 'המיקום שלך מסומן בכחול. ההמלצות מסודרות לפי מרחק בקו אווירי.';
       } else {
         status.textContent = 'אתה כרגע מרוחק מקרקוב. הרשימה מסודרת לפי מרחק בקו אווירי.';
       }
-      renderList(nearby);
+      renderList();
       locate.disabled = false;
     }, () => {
       if (!detailBody.contains(list) || !dialog.open) return;
@@ -338,11 +612,27 @@ async function loadPlans() {
     const items = plan.id === 'instagram' ? social : window.travelPlans[plan.id];
     renderPlan({ ...plan, items });
   }
-  renderPlan({ title: 'קניות ומעדניות', icon: '◇', items: shopping });
-  renderPlan({ title: 'חלופות ואטרקציות', icon: '✦', items: discoveries });
+  renderPlan({ title: 'קניות ומעדניות', icon: '◇', iconKey: 'shopping', items: shopping });
+  renderPlan({ title: 'חלופות ואטרקציות', icon: '✦', iconKey: 'discoveries', items: discoveries });
 }
 
 loadPlans();
+
+/* Highlight the current section in the mobile bottom nav. */
+if ('IntersectionObserver' in window) {
+  const navLinks = document.querySelectorAll('.bottom-nav a[data-nav]');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      navLinks.forEach(link =>
+        link.classList.toggle('is-active', link.dataset.nav === entry.target.id));
+    }
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  for (const id of ['days', 'discover']) {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  }
+}
 
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
@@ -357,3 +647,26 @@ dialog.addEventListener('close', () => {
   detailBody.replaceChildren();
   opener?.focus();
 });
+
+/* Gentle falling snow. Transform/opacity only, modest count, off for
+   reduced-motion, paused while a dialog is open or the tab is hidden. */
+(function snowfall() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = node('div', 'snowfall');
+  layer.setAttribute('aria-hidden', 'true');
+  const count = window.innerWidth < 700 ? 34 : 48;
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    const size = 2 + Math.random() * 3.4;
+    flake.style.left = (Math.random() * 100) + 'vw';
+    flake.style.width = flake.style.height = size.toFixed(1) + 'px';
+    flake.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    flake.style.setProperty('--sway', ((Math.random() * 70) - 35).toFixed(0) + 'px');
+    flake.style.animationDuration = (11 + Math.random() * 13).toFixed(1) + 's';
+    flake.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
+    layer.append(flake);
+  }
+  document.body.append(layer);
+  document.addEventListener('visibilitychange', () =>
+    layer.classList.toggle('is-paused', document.hidden));
+})();

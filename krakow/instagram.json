@@ -127,5 +127,61 @@
         "category": "attraction"
       }
     ]
+  },
+  {
+    "title": "וינטג׳ בקז׳ימייז׳ · Turnusy",
+    "details": "בוטיק וינטג׳ ב־Krakowska 26 בקז׳ימייז׳ (יש גם סניף ב־Smoleńsk 15). לטיול שלנו: לשלב ביום קז׳ימייז׳, 23.12, לפני סגירת החנויות ב־24–27.12. שעות החג לא אומתו.",
+    "url": "https://www.instagram.com/reel/DhDYNxho4Bs/",
+    "linkLabel": "לריל של @owchar.story",
+    "places": [
+      {
+        "name": "Turnusy",
+        "query": "Turnusy, Krakowska 26, Kraków",
+        "lat": 50.04977,
+        "lng": 19.94302,
+        "category": "shop",
+        "note": "בוטיק וינטג׳ בקז׳ימייז׳, Krakowska 26."
+      }
+    ]
+  },
+  {
+    "title": "סיבוב מאפיות: קרמובקה ועוגות",
+    "details": "שתי קונדיטוריות ותיקות: Cukiernia Cichowscy ב־Starowiślna 21 לקרמובקה, ו־Cukiernia Pod Arkadami ב־Krakowska 5 בקז׳ימייז׳. לטיול שלנו: עצירת מתוק ב־21–23.12; שעות החג לא אומתו.",
+    "url": "https://www.instagram.com/reel/Dgx2xw4hldv/",
+    "linkLabel": "לריל באינסטגרם",
+    "places": [
+      {
+        "name": "Cukiernia Cichowscy",
+        "query": "Cukiernia Cichowscy, Starowiślna 21, Kraków",
+        "lat": 50.05723,
+        "lng": 19.94425,
+        "category": "restaurant",
+        "note": "קונדיטוריה ותיקה, מומלצת לקרמובקה."
+      },
+      {
+        "name": "Cukiernia Pod Arkadami",
+        "query": "Cukiernia Pod Arkadami, Krakowska 5, Kraków",
+        "lat": 50.05099,
+        "lng": 19.94211,
+        "category": "restaurant",
+        "note": "קונדיטוריה בקז׳ימייז׳, Krakowska 5."
+      }
+    ]
+  },
+  {
+    "title": "Noel · בית קפה של ג׳ינג׳רברד",
+    "details": "בית קפה שמתמחה בעוגיות ג׳ינג׳רברד, ב־Kazimierza Wyki 10 — מרוחק מהמרכז, אז רק אם עוברים באזור. שעות החג לא אומתו; עדיף ב־21–23.12.",
+    "url": "https://www.instagram.com/reel/DR7myPOCImA/",
+    "linkLabel": "לריל באינסטגרם",
+    "places": [
+      {
+        "name": "Noel Ciacho i Kawa",
+        "query": "Noel Ciacho i Kawa, Kazimierza Wyki 10, Kraków",
+        "lat": 50.09301,
+        "lng": 19.92302,
+        "category": "restaurant",
+        "note": "בית קפה של ג׳ינג׳רברד בצפון העיר, מרוחק מהמרכז."
+      }
+    ]
   }
 ]

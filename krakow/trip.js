@@ -47,7 +47,7 @@ window.trip = {
     {
       id: 'vintage-kazimierz',
       title: 'קז׳ימייז׳ · רחוב Józefa וכיכר Wolnica',
-      details: 'אזור נעים לשיטוט בין חנויות וינטג׳, גלריות קטנות ובתי קפה. התחילו ברחוב Józefa וסיימו בכיכר Wolnica. ב־Inspiro יש פריטי וינטג׳ מעובדים מחדש; ב־None Concept יש וינטג׳ צרפתי, כולל מעילי עור.',
+      details: 'אזור נעים לשיטוט בין חנויות וינטג׳, גלריות קטנות ובתי קפה. התחילו ברחוב Józefa וסיימו בכיכר Wolnica. ב־Inspiro יש פריטי וינטג׳ מעובדים מחדש; ב־None Concept יש וינטג׳ צרפתי, כולל מעילי עור. שימו לב: החנויות סגורות ב־24–27.12, אז וינטג׳ רק עד 23.12.',
       url: 'https://www.corner.inc/place/pBJLzUQRe11L',
       linkLabel: 'לפרטי None Concept Store',
       places: [
@@ -94,7 +94,7 @@ window.trip = {
     },
     {
       title: 'Delikatesy 13 · שימורי דגים ומוצרים לקחת',
-      details: 'Rynek Główny 13 · כ־13 דקות הליכה מהמלון, באותו מתחם של AllSaints. הבחירה המומלצת לשימורים איכותיים: סרדינים פורטוגליים וטונה ספרדית. במעדנייה יש גם גבינות ונקניקים.',
+      details: 'Rynek Główny 13 · כ־13 דקות הליכה מהמלון, באותו מתחם של AllSaints. הבחירה המומלצת לשימורים איכותיים: סרדינים פורטוגליים וטונה ספרדית. במעדנייה יש גם גבינות ונקניקים. לקנות עד 23.12 — ב־24–27.12 החנויות סגורות.',
       query: 'Delikatesy 13, Rynek Główny 13, Kraków',
       url: 'https://www.vitkac.com/pl/delikatesy-13',
       linkLabel: 'לאתר המעדנייה'
@@ -112,6 +112,16 @@ window.trip = {
       url: 'https://www.starykleparz.com/o-nas.html',
       linkLabel: 'לאתר השוק',
       places: [{ name: 'Stary Kleparz', category: 'shop', note: 'שוק אוכל מקומי עם דוכני נקניקים, גבינות ודגים.', query: 'Stary Kleparz, Kraków', lat: 50.068, lng: 19.9435 }]
+    },
+    {
+      title: 'עוד וינטג׳ · Turnusy ו־Second Hand Second Life',
+      details: 'Turnusy הוא בוטיק וינטג׳ ב־Krakowska 26 בקז׳ימייז׳ (יש גם סניף ב־Smoleńsk 15), ו־Second Hand Second Life ב־Karmelicka 43. שעות החג לא אומתו — לכוון ל־21–23.12, לפני סגירת החנויות ב־24–27.12.',
+      url: 'https://www.instagram.com/reel/DhDYNxho4Bs/',
+      linkLabel: 'לריל על Turnusy',
+      places: [
+        { name: 'Turnusy', category: 'shop', note: 'בוטיק וינטג׳ בקז׳ימייז׳, Krakowska 26.', query: 'Turnusy, Krakowska 26, Kraków', lat: 50.04977, lng: 19.94302 },
+        { name: 'Second Hand Second Life', category: 'shop', note: 'חנות יד שנייה ב־Karmelicka 43.', query: 'Second Hand Second Life, Karmelicka 43, Kraków', lat: 50.06764, lng: 19.92854 }
+      ]
     }
   ],
   recommendations: [{
@@ -125,6 +135,20 @@ window.trip = {
       lat: 50.0536197,
       lng: 19.9554304
     }]
+  }, {
+    title: 'Starka · קז׳ימייז׳',
+    details: 'אוכל פולני וודקות ביתיות ברחוב Józefa 14, בחירה אהובה על מטיילים ישראלים בקבוצת קרקוב. מתאים לצהריים או ערב ב־23.12 סביב סיבוב קז׳ימייז׳; בדצמבר כדאי להזמין מקום, ושעות החג לא אומתו.',
+    places: [{ name: 'Starka', category: 'restaurant', note: 'מסעדה פולנית עם וודקות ביתיות בקז׳ימייז׳.', query: 'Starka, Józefa 14, Kraków', lat: 50.05068, lng: 19.94427 }]
+  }, {
+    title: 'Kuchnia u Doroty',
+    details: 'מטבח פולני ביתי ב־Augustiańska 4 בקז׳ימייז׳, מהמומלצות החוזרות בקבוצת קרקוב — לצפות לתור. עדיף ב־21–23.12; שעות החג לא אומתו.',
+    places: [{ name: 'Kuchnia u Doroty', category: 'restaurant', note: 'אוכל פולני ביתי, פופולרי — ייתכן תור.', query: 'Kuchnia u Doroty, Augustiańska 4, Kraków', lat: 50.05058, lng: 19.94117 }]
+  }, {
+    title: 'Pod Aniołami · Grodzka 35',
+    details: 'מסעדה פולנית במרתף גותי על רחוב Grodzka, גיבוי טוב לצהריים ביום ואוול (22.12) בדרך לכיכר. שעות החג לא אומתו.',
+    url: 'https://www.instagram.com/reel/DhF-mGLI1iR/',
+    linkLabel: 'לריל על המסעדה',
+    places: [{ name: 'Pod Aniołami', category: 'restaurant', note: 'אוכל פולני במרתף גותי ב־Grodzka 35.', query: 'Pod Aniołami, Grodzka 35, Kraków', lat: 50.05829, lng: 19.93774 }]
   }],
   plans: [
     { id: 'restaurants', title: 'מסעדות שהוזמנו', icon: '♧', empty: 'טרם נוספו הזמנות למסעדות.', items: [] },
