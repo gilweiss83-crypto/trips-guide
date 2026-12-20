@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#4f46e5" />
   <title>המסע של נעמה למבחן במתמטיקה</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
   <style>
     :root{
       --ink:#16213f;--muted:#68708a;--bg:#f5f7ff;--paper:#fff;--primary:#5b4df1;
@@ -70,6 +71,68 @@
     .toast{position:fixed;z-index:100;top:88px;left:50%;transform:translate(-50%,-20px);opacity:0;background:#182443;color:white;border-radius:14px;padding:12px 17px;font-weight:700;box-shadow:var(--shadow);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.countdown{display:none}.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr}.lesson-layout{grid-template-columns:1fr}.lesson-menu{position:static;display:flex;overflow:auto;gap:5px}.lesson-btn{width:auto;white-space:nowrap}.today-card{grid-template-columns:auto 1fr}.today-card>.btn{grid-column:1/-1}.sim-card{grid-template-columns:1fr}.sim-icon{display:none}}
     @media(max-width:560px){.topbar-inner{padding:10px 14px}.brand-mark{width:40px;height:40px}.brand p{display:none}.top-stats .stat-pill:nth-child(2){display:none}.shell{width:min(100% - 20px,1180px)}.screen{padding-top:15px}.hero{padding:25px 20px;border-radius:24px}.hero h2{font-size:2.2rem}.hero-copy{font-size:.95rem}.grid-4{grid-template-columns:1fr}.today-card{padding:16px}.day-icon{width:52px;height:52px}.plan-day{grid-template-columns:60px 1fr auto;padding:11px 10px}.example-grid,.answers{grid-template-columns:1fr}.game-board{min-height:430px;padding:22px 14px}.question{margin:22px 0 18px}.bottom-nav{bottom:8px;width:calc(100% - 18px);justify-content:space-around}.nav-btn{width:auto;flex:1;padding:8px 3px;font-size:.7rem}.section-head{align-items:start}.hide-mobile{display:none}}
+
+    /* ===== UX/animation layer + bidi math fixes (2026-12-20) ===== */
+    .math{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+    .question{direction:rtl}
+    .btn{min-height:44px}.check{width:44px;height:44px;flex:none}
+    .lesson-btn{min-height:44px}.nav-btn{min-height:56px}
+    button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+    .hero .countdown{animation:countPulse 3.2s ease-in-out infinite}
+    @keyframes countPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+    .hero:before{animation:floaty 7s ease-in-out infinite}.hero:after{animation:floaty 9s ease-in-out infinite reverse}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    .screen.active>*{animation:rise .35s cubic-bezier(.22,1,.36,1) both}
+    .screen.active>*:nth-child(2){animation-delay:.05s}.screen.active>*:nth-child(3){animation-delay:.1s}
+    .screen.active>*:nth-child(4){animation-delay:.15s}.screen.active>*:nth-child(5){animation-delay:.2s}
+    .plan-day{animation:rise .35s cubic-bezier(.22,1,.36,1) both}
+    .game-card{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+    .game-card:hover,.game-card:focus-within{transform:translateY(-5px);box-shadow:0 20px 42px rgba(52,58,104,.22)}
+    .game-card .game-emoji{display:inline-block;animation:bob 2.8s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+    .sim-cta{font-size:1.05rem;padding:15px 26px}
+    .game-board{animation:boardIn .35s cubic-bezier(.22,1,.36,1) both}
+    @keyframes boardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+    .answer{position:relative;animation:ansIn .3s cubic-bezier(.22,1,.36,1) both;transition:transform .15s,border-color .15s,background .15s}
+    .answer:nth-child(2){animation-delay:.05s}.answer:nth-child(3){animation-delay:.1s}.answer:nth-child(4){animation-delay:.15s}
+    @keyframes ansIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .answer:active{transform:scale(.98)}
+    .answer.correct{animation:pop .45s cubic-bezier(.22,1.4,.36,1) both}
+    .answer.wrong{animation:shake .4s ease both}
+    @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+    .ans-badge{position:absolute;top:-11px;inset-inline-end:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;animation:pop .45s cubic-bezier(.22,1.4,.36,1) both;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+    .ans-badge.ok{background:var(--green)}.ans-badge.no{background:var(--red)}
+    .feedback.show{animation:rise .3s cubic-bezier(.22,1,.36,1) both}
+    .dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px auto 0;max-width:520px}
+    .dot{width:11px;height:11px;border-radius:50%;background:#dde2f2;transition:transform .25s,background .25s}
+    .dot.ok{background:var(--yellow);transform:scale(1.15)}.dot.no{background:#f3a7b1}
+    .dot.now{background:var(--cyan);transform:scale(1.35);box-shadow:0 0 0 4px rgba(36,200,213,.2)}
+    .streak-badge{display:none;margin:12px auto 0;width:fit-content;background:linear-gradient(135deg,#ff8a3d,#ff5f6d);color:#fff;font-weight:900;border-radius:99px;padding:7px 15px;box-shadow:0 8px 20px rgba(255,110,80,.35)}
+    .streak-badge.show{display:block;animation:pop .45s cubic-bezier(.22,1.4,.36,1) both}
+    .burst{position:absolute;inset:0;pointer-events:none;overflow:visible}
+    .burst i{position:absolute;left:50%;top:38%;font-style:normal;animation:burstFly .85s cubic-bezier(.22,1,.36,1) both}
+    @keyframes burstFly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
+    .game-board{position:relative;overflow:hidden}
+    .result-emoji{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+    .result-stars{font-size:2rem;letter-spacing:8px;margin:6px 0 2px}
+    .result-stars span{opacity:.22;display:inline-block}
+    .result-stars span.lit{opacity:1;animation:starLit .55s cubic-bezier(.22,1.4,.36,1) both}
+    .result-stars span.lit:nth-child(2){animation-delay:.22s}.result-stars span.lit:nth-child(3){animation-delay:.44s}
+    @keyframes starLit{from{transform:scale(.3) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+    .review{text-align:start;margin-top:22px;display:grid;gap:11px}
+    .review h3{text-align:center;margin:0 0 2px}
+    .review-item{border:1px solid var(--line);border-radius:15px;padding:14px 16px;background:#fbfcff;line-height:1.55}
+    .review-item .rq{font-weight:850;margin-bottom:7px}
+    .review-item .mine{color:#a72d3b}.review-item .right{color:#13744a;font-weight:800}
+    .review-item .why{color:var(--muted);margin-top:5px}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+    .confetti i{position:absolute;top:-4vh;font-style:normal;animation:fall linear both}
+    @keyframes fall{to{transform:translateY(112vh) rotate(640deg)}}
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+      html{scroll-behavior:auto}
+    }
   </style>
 </head>
 <body>
@@ -85,7 +148,7 @@
       <section id="home" class="screen active">
         <div class="hero">
           <div class="hero-grid">
-            <div><div class="eyebrow">🚀 משימה חדשה מחכה לך</div><h2>נעמה, מוכנה להפוך את המתמטיקה למשחק?</h2><p class="hero-copy">בכל יום מתקדמים קצת: מבינים רעיון אחד, פותרים מהספר ומסיימים במשחק קצר. בלי מרתון ובלי לחץ.</p><div class="hero-actions"><button class="btn btn-light" id="startToday">התחילי את המשימה היומית</button><button class="btn btn-ghost" style="color:white;border-color:rgba(255,255,255,.38)" data-nav="games">בחרי משחק</button></div></div>
+            <div><div class="eyebrow">🚀 משימה חדשה מחכה לך</div><h2>נעמה, מוכנה להפוך את המתמטיקה למשחק?</h2><p class="hero-copy">בכל יום מתקדמים קצת: מבינים רעיון אחד, פותרים מהספר ומסיימים במשחק קצר. בלי מרתון ובלי לחץ.</p><div class="hero-actions"><button class="btn btn-light" id="startToday">התחילי את המשימה היומית</button><button class="btn btn-ghost" style="color:white;border-color:rgba(255,255,255,.38)" data-nav="games">בחרי משחק</button><button class="btn btn-light" data-nav="simulation">🎓 סימולציית מבחן</button></div></div>
             <div class="countdown"><div><strong id="daysLeft">14</strong><span>ימים למבחן</span><small>רביעי · 23.12</small></div></div>
           </div>
         </div>
@@ -130,7 +193,7 @@
         <div class="section-head"><div><h2>סימולציית מבחן</h2><p>כדאי לבצע פעם ראשונה ב־20.12 ופעם נוספת ב־22.12</p></div></div>
         <div class="card sim-card"><div><h2>מבחן חזרה מלא</h2><p>25 שאלות לפי חלוקת הנושאים הרשמית. הפעילי טיימר של 45 דקות, הכיני עט, סרגל ומד זווית — ועני ברצף כמו במבחן אמיתי.</p><div class="sim-meta"><span>⏱️ 45 דקות</span><span>📝 25 שאלות</span><span>🎯 יעד: 80% ומעלה</span></div></div><div class="sim-icon">🎓</div></div>
         <div class="grid grid-3" style="margin-top:15px"><div class="card"><h3>לפני שמתחילים</h3><p style="color:var(--muted);line-height:1.6">שולחן נקי, טלפון בצד, כל הציוד לידך. לא נעזרים במחברת בזמן הסימולציה.</p></div><div class="card"><h3>בזמן המבחן</h3><p style="color:var(--muted);line-height:1.6">מסמנים שאלות קשות וממשיכים. בסוף חוזרים אליהן ובודקים סימנים ויחידות.</p></div><div class="card"><h3>אחרי המבחן</h3><p style="color:var(--muted);line-height:1.6">בודקים למה טעית — חוסר הבנה, סימן, חישוב או קריאה — ומתרגלים רק את הסיבה.</p></div></div>
-        <div style="text-align:center;margin-top:18px"><button class="btn btn-primary" data-game="exam">התחילי סימולציה</button></div>
+        <div id="simIntro" style="text-align:center;margin-top:18px"><button class="btn btn-primary sim-cta" data-game="exam">🎓 התחילי סימולציית מבחן חזרה</button></div><div id="examStageWrap" style="margin-top:18px"></div>
       </section>
     </main>
 
@@ -173,6 +236,18 @@
     };
 
     const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    // Bidi-safe math: wrap every math fragment in an LTR isolate so ordered
+    // pairs stay (1, −3) on one line and the minus sits left of its number.
+    function fmtMath(t){const s=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      const unit=String.raw`(?:\([-−+]?\d+(?:\.\d+)?\)|[-−]?\d+(?:\.\d+)?°?)`;
+      const re=new RegExp(
+        String.raw`\([^()]*[\dxy+\-−][^()]*\)`+          // ordered pair / parenthesised
+        String.raw`|[xyαβ]\s*=\s*[-−]?\d+°?`+              // x = -3
+        '|'+unit+String.raw`(?:\s*[+\-−×÷=<>≠]\s*`+unit+')+'+ // expression chain
+        String.raw`|[-−]\d+(?:\.\d+)?°?`+                  // lone negative
+        String.raw`|\d+°`+                                  // lone angle
+        String.raw`|[αβ]`,'g');
+      return s.replace(re,m=>'<span class="math" dir="ltr">'+m.replace(/-(\d)/g,'−$1').replace(/ - /g,' − ')+'</span>')}
     function nav(id){$$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$$('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.nav===id));scrollTo({top:0,behavior:'smooth'});}
     function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
     function dateInIsrael(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}))}
@@ -188,7 +263,7 @@
       $$('.plan-day .check').forEach(b=>b.onclick=()=>toggleDay(b.closest('.plan-day').dataset.day));
     }
     function toggleDay(d){const i=state.done.indexOf(d);if(i>=0){state.done.splice(i,1)}else{state.done.push(d);state.stars+=5;toast('המשימה הושלמה! קיבלת 5 כוכבים ⭐')}save();refresh()}
-    function renderLesson(key){const l=lessons[key]||lessons.commute;$$('.lesson-btn').forEach(b=>b.classList.toggle('active',b.dataset.lesson===key));$('#lessonPanel').innerHTML=`<div class="lesson-title"><div class="big-icon">${l.icon}</div><div><h2>${l.title}</h2><p>${l.sub}</p></div></div><div class="rule"><b>הכלל החשוב:</b> ${l.rule}</div><div class="example-grid">${l.examples.map(e=>`<div class="example"><b>${e[0]}</b>${e[1]}</div>`).join('')}</div><div class="tip"><span>💡</span><div><b>טריק לזכור:</b> ${l.tip}</div></div><div style="margin-top:18px"><button class="btn btn-primary" data-practice="${lessonGame(key)}">לתרגול קצר</button></div>`;$('#lessonPanel [data-practice]').onclick=e=>startGame(e.currentTarget.dataset.practice)}
+    function renderLesson(key){const l=lessons[key]||lessons.commute;$$('.lesson-btn').forEach(b=>b.classList.toggle('active',b.dataset.lesson===key));$('#lessonPanel').innerHTML=`<div class="lesson-title"><div class="big-icon">${l.icon}</div><div><h2>${l.title}</h2><p>${l.sub}</p></div></div><div class="rule"><b>הכלל החשוב:</b> ${fmtMath(l.rule)}</div><div class="example-grid">${l.examples.map(e=>`<div class="example"><b>${e[0]}</b>${e[1].includes('class="math"')?e[1]:fmtMath(e[1])}</div>`).join('')}</div><div class="tip"><span>💡</span><div><b>טריק לזכור:</b> ${fmtMath(l.tip)}</div></div><div style="margin-top:18px"><button class="btn btn-primary" data-practice="${lessonGame(key)}">לתרגול קצר</button></div>`;$('#lessonPanel [data-practice]').onclick=e=>startGame(e.currentTarget.dataset.practice)}
     function lessonGame(k){if(k==='coords')return'coords';if(['angleSum','adjacent','vertical'].includes(k))return'angles';if(k==='triangle')return'triangle';if(k==='summary')return'boss';return'signs'}
     $('#lessonMenu').innerHTML=Object.entries(lessons).map(([k,l])=>`<button class="lesson-btn" data-lesson="${k}">${l.icon} ${l.title}</button>`).join('');$$('.lesson-btn').forEach(b=>b.onclick=()=>renderLesson(b.dataset.lesson));renderLesson('commute');
 
@@ -199,16 +274,69 @@
       if(type===3){const a=rnd(6,14),b=20-a,c=rnd(1,9);const ans=a+b+c;return{topic:'חילוף וקיבוץ',q:`מה הדרך הנוחה לחשב ${a} + ${c} + ${b}?`,a:`(${a} + ${b}) + ${c}`,choices:shuffle([`(${a} + ${b}) + ${c}`,`(${a} + ${c}) − ${b}`,`${a} − (${b} + ${c})`,`${b} − ${a} + ${c}`]),why:`${a} ו־${b} יוצרים 20, ולכן כדאי לקבץ אותם.`}}
       const negs=rnd(1,4),ans=negs%2===0?'חיובית':'שלילית';return{topic:'סימן בתרגיל ארוך',q:`במכפלה יש ${negs} מספרים שליליים. מה סימן התוצאה?`,a:ans,choices:['חיובית','שלילית','אפס','אי אפשר לדעת'],why:`${negs} הוא מספר ${negs%2===0?'זוגי':'אי־זוגי'} של סימני מינוס, לכן התוצאה ${ans}.`}}
     function quadrant(x,y){if(x>0&&y>0)return'רבע ראשון';if(x<0&&y>0)return'רבע שני';if(x<0&&y<0)return'רבע שלישי';if(x>0&&y<0)return'רבע רביעי';return'על אחד הצירים'}
-    function qCoords(){const x=pick([-4,-3,-2,-1,1,2,3,4]),y=pick([-4,-3,-2,-1,1,2,3,4]);if(Math.random()>.45){const ans=quadrant(x,y);return{topic:'מערכת הצירים',q:`באיזה רבע נמצאת הנקודה (${x}, ${y})?`,a:ans,choices:shuffle(['רבע ראשון','רבע שני','רבע שלישי','רבע רביעי']),why:`x הוא ${x>0?'חיובי':'שלילי'} ו־y הוא ${y>0?'חיובי':'שלילי'}, לכן הנקודה ב${ans}.`}}return{topic:'מערכת הצירים',q:`מהו סדר הכתיבה הנכון של נקודה?`,a:'קודם x ואז y',choices:shuffle(['קודם x ואז y','קודם y ואז x','הסדר לא משנה','קודם הרבע ואז x']),why:'נקודה תמיד נכתבת (x,y): תנועה אופקית ואז אנכית.'}}
+    function qCoords(){const x=pick([-4,-3,-2,-1,1,2,3,4]),y=pick([-4,-3,-2,-1,1,2,3,4]);const r=Math.random();
+      if(r>.72){const ans=`(${x}, ${y})`;const others=[`(${y}, ${x})`,`(${-x}, ${y})`,`(${x}, ${-y})`].filter(o=>o!==ans);
+        return{topic:'מערכת הצירים',q:`מהו הזוג הסדור של הנקודה שבה x = ${x} ו־y = ${y}?`,a:ans,choices:shuffle([ans,...others].slice(0,4)),why:`קודם x ואז y, ולכן כותבים ${ans} — בדיוק בסדר הזה, בשורה אחת.`}}
+      if(r>.45){const ans=quadrant(x,y);return{topic:'מערכת הצירים',q:`באיזה רבע נמצאת הנקודה (${x}, ${y})?`,a:ans,choices:shuffle(['רבע ראשון','רבע שני','רבע שלישי','רבע רביעי']),why:`x הוא ${x>0?'חיובי':'שלילי'} ו־y הוא ${y>0?'חיובי':'שלילי'}, לכן הנקודה ב${ans}.`}}
+      return{topic:'מערכת הצירים',q:`מהו סדר הכתיבה הנכון של נקודה?`,a:'קודם x ואז y',choices:shuffle(['קודם x ואז y','קודם y ואז x','הסדר לא משנה','קודם הרבע ואז x']),why:'נקודה תמיד נכתבת (x, y): תנועה אופקית ואז אנכית.'}}
     function qAngles(){const type=rnd(1,4),a=rnd(25,150);if(type===1){const ans=180-a;return{topic:'זוויות צמודות',q:`זווית אחת היא ${a}°. מה גודל הזווית הצמודה לה?`,a:String(ans)+'°',choices:opts(ans+'°',[a+'°',(90-a)+'°',(360-a)+'°']),why:`זוויות צמודות על קו ישר משלימות ל־180°: 180 − ${a} = ${ans}.`,diagram:'line'}}if(type===2){return{topic:'זוויות קודקודיות',q:`זווית אחת היא ${a}°. מה גודל הזווית הקודקודית לה?`,a:a+'°',choices:opts(a+'°',[(180-a)+'°',(90-a)+'°','90°']),why:'זוויות קודקודיות נמצאות זו מול זו והן שוות.',diagram:'cross'}}if(type===3){const b=rnd(10,70),whole=Math.max(a,b)+Math.min(a,b);return{topic:'סכום זוויות',q:`זווית מורכבת משתי זוויות: ${a}° ו־${b}°. מה גודלה?`,a:(a+b)+'°',choices:opts((a+b)+'°',[Math.abs(a-b)+'°','90°','180°']),why:`מחברים את שני החלקים: ${a} + ${b} = ${a+b}.`,diagram:'split'}}return{topic:'ישרים מאונכים',q:'שני ישרים מאונכים זה לזה. איזו זווית הם יוצרים?',a:'90°',choices:['90°','180°','60°','45°'],why:'הגדרה: ישרים מאונכים יוצרים זווית ישרה של 90°.',diagram:'perp'}}
     function qTriangle(){const type=rnd(1,4);if(type===1)return{topic:'משולש שווה צלעות',q:'מה גודל כל זווית במשולש שווה צלעות?',a:'60°',choices:['60°','90°','45°','120°'],why:'סכום זוויות במשולש הוא 180°, ושלוש הזוויות שוות: 180÷3=60.'};if(type===2){const s=rnd(3,14);return{topic:'היקף משולש שווה צלעות',q:`אורך צלע במשולש שווה צלעות הוא ${s} ס״מ. מה ההיקף?`,a:(s*3)+' ס״מ',choices:opts((s*3)+' ס״מ',[(s+3)+' ס״מ',(s*2)+' ס״מ',(s*s)+' ס״מ']),why:`שלוש הצלעות שוות, לכן ${s} × 3 = ${s*3}.`}}if(type===3)return{topic:'משולש שווה צלעות',q:'איזה משפט נכון תמיד?',a:'כל שלוש הצלעות שוות',choices:shuffle(['כל שלוש הצלעות שוות','יש רק שתי צלעות שוות','יש זווית של 90°','כל הצלעות שונות']),why:'זה בדיוק פירוש השם “שווה צלעות”.'};return{topic:'משולש שווה צלעות',q:'למשולש יש שלוש זוויות של 60°. מה אפשר להסיק?',a:'הוא שווה צלעות',choices:shuffle(['הוא שווה צלעות','הוא ישר זווית','אין מספיק מידע','יש לו רק שתי צלעות שוות']),why:'אם כל הזוויות שוות, גם הצלעות שמולן שוות — ולכן המשולש שווה צלעות.'}}
     function angleSvg(kind){return `<svg class="angle-diagram" viewBox="0 0 360 190" aria-hidden="true">${kind==='cross'?'<line x1="55" y1="25" x2="305" y2="165"/><line x1="305" y1="25" x2="55" y2="165"/><text x="186" y="48">α</text><text x="155" y="160">?</text>':kind==='perp'?'<line x1="55" y1="145" x2="305" y2="145"/><line x1="180" y1="145" x2="180" y2="25"/><path d="M180 120 L205 120 L205 145"/><text x="211" y="117">?</text>':kind==='split'?'<line x1="45" y1="150" x2="315" y2="150"/><line x1="180" y1="150" x2="265" y2="35"/><line x1="180" y1="150" x2="110" y2="40"/><text x="108" y="115">α</text><text x="238" y="115">β</text>':'<line x1="45" y1="135" x2="315" y2="135"/><line x1="180" y1="135" x2="255" y2="35"/><text x="107" y="118">α</text><text x="225" y="118">?</text>'}</svg>`}
     function makeQuestions(mode,n){const gens=mode==='signs'?[qSigns]:mode==='coords'?[qCoords]:mode==='angles'?[qAngles]:mode==='triangle'?[qTriangle]:[qSigns,qCoords,qAngles,qTriangle];return Array.from({length:n},()=>pick(gens)())}
     let game=null;
-    function startGame(mode){nav(mode==='exam'?'simulation':'games');$('#gameLobby').style.display='none';const n=mode==='boss'?18:mode==='exam'?25:8;game={mode,qs:makeQuestions(mode,n),i:0,correct:0,locked:false,start:Date.now()};$('#gameStage').classList.add('active');renderQ()}
-    function renderQ(){const q=game.qs[game.i],pct=game.i/game.qs.length*100;$('#gameStage').innerHTML=`<div class="game-top"><button class="btn btn-ghost" id="quitGame">סיום</button><div class="bar"><i style="width:${pct}%"></i></div><div class="score-badge">⭐ ${game.correct}</div></div><div class="card game-board"><div class="game-label">${q.topic}</div>${q.diagram?angleSvg(q.diagram):''}<div class="question"><span class="math">${q.q}</span></div><div class="answers">${q.choices.map(c=>`<button class="answer" data-answer="${String(c).replace(/"/g,'&quot;')}">${c}</button>`).join('')}</div><div id="feedback" class="feedback"></div><div class="game-actions"><button class="btn btn-primary" id="nextQ" style="display:none">לשאלה הבאה</button></div></div>`;$('#quitGame').onclick=endGame;$$('.answer').forEach(b=>b.onclick=()=>answer(b));$('#nextQ').onclick=()=>{game.i++;game.locked=false;game.i>=game.qs.length?endGame():renderQ()}}
-    function answer(btn){if(game.locked)return;game.locked=true;const q=game.qs[game.i],ok=btn.dataset.answer===q.a;if(ok){game.correct++;state.stars+=2;btn.classList.add('correct')}else{btn.classList.add('wrong');$$('.answer').find(b=>b.dataset.answer===q.a)?.classList.add('correct')}const fb=$('#feedback');fb.className='feedback show '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'מצוין!':'כמעט — בואי נבין:'}</b><br>${q.why}`;$('#nextQ').style.display='inline-flex';$('#nextQ').textContent=game.i===game.qs.length-1?'לתוצאה':'לשאלה הבאה';save();refresh()}
-    function endGame(){if(!game)return;const pct=Math.round(game.correct/game.qs.length*100),mode=game.mode;state.scores[mode]=Math.max(state.scores[mode]||0,pct);const day=todayKey();if(state.lastPlay!==day){const yesterday=new Date(dateInIsrael());yesterday.setDate(yesterday.getDate()-1);const y=new Intl.DateTimeFormat('en-CA').format(yesterday);state.streak=state.lastPlay===y?state.streak+1:1;state.lastPlay=day}state.stars+=Math.round(pct/10);save();refresh();$('#gameStage').innerHTML=`<div class="card result"><div class="result-emoji">${pct>=90?'🏆':pct>=70?'🌟':'💪'}</div><h2>${pct>=90?'אלופה!':pct>=70?'עבודה מצוינת!':'זה בדיוק מה שתרגול עושה'}</h2><p>${pct>=80?'החומר יושב טוב. שווה לחזור רק על הטעויות.':'עברי על ההסברים ונסי שוב — בכל סיבוב המוח מתחזק.'}</p><div class="result-score">${pct}%</div><p>${game.correct} תשובות נכונות מתוך ${game.qs.length}</p><div class="result-actions"><button class="btn btn-primary" id="again">שוב</button><button class="btn btn-soft" id="backLobby">לכל המשחקים</button></div></div>`;$('#again').onclick=()=>startGame(mode);$('#backLobby').onclick=()=>{$('#gameStage').classList.remove('active');$('#gameLobby').style.display='block';game=null};}
+    function startGame(mode){const exam=mode==='exam';nav(exam?'simulation':'games');
+      const stage=$('#gameStage');
+      if(exam){$('#examStageWrap').appendChild(stage);$('#simIntro').style.display='none'}
+      else{$('#games').appendChild(stage);$('#gameLobby').style.display='none'}
+      const n=mode==='boss'?18:exam?25:8;
+      game={mode,qs:makeQuestions(mode,n),i:0,correct:0,locked:false,start:Date.now(),run:0,results:[],mistakes:[]};
+      stage.classList.add('active');renderQ();stage.scrollIntoView({behavior:'smooth',block:'start'})}
+    function renderQ(){const q=game.qs[game.i],pct=game.i/game.qs.length*100;
+      const dots=game.qs.map((_,k)=>`<span class="dot ${game.results[k]===true?'ok':game.results[k]===false?'no':k===game.i?'now':''}"></span>`).join('');
+      $('#gameStage').innerHTML=`<div class="game-top"><button class="btn btn-ghost" id="quitGame">סיום</button><div class="bar"><i style="width:${pct}%"></i></div><div class="score-badge">⭐ ${game.correct}</div></div><div class="card game-board"><div class="game-label">${game.mode==='exam'?'🎓 סימולציית מבחן · ':''}${q.topic} · שאלה ${game.i+1} מתוך ${game.qs.length}</div>${q.diagram?angleSvg(q.diagram):''}<div class="question">${fmtMath(q.q)}</div><div class="answers">${q.choices.map(c=>`<button class="answer" data-answer="${String(c).replace(/"/g,'&quot;')}">${fmtMath(c)}</button>`).join('')}</div><div class="streak-badge" id="streakBadge">🔥 רצף של ${game.run}!</div><div class="dots" aria-hidden="true">${dots}</div><div id="feedback" class="feedback" role="status"></div><div class="game-actions"><button class="btn btn-primary" id="nextQ" style="display:none">לשאלה הבאה</button></div></div>`;
+      if(game.run>=2)$('#streakBadge').classList.add('show');
+      $('#quitGame').onclick=endGame;$$('.answer').forEach(b=>b.onclick=()=>answer(b));
+      $('#nextQ').onclick=()=>{game.i++;game.locked=false;game.i>=game.qs.length?endGame():renderQ()}}
+    const PRAISE=['מצוין!','בדיוק! אלופה!','מעולה, נעמה!','יש! ככה עושים את זה!'];
+    function burst(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const b=document.createElement('div');b.className='burst';b.setAttribute('aria-hidden','true');
+      b.innerHTML=['⭐','✨','🎉','⭐','✨','💜','⭐','✨'].map((e,k)=>{const a=k/8*Math.PI*2;
+        return `<i style="--dx:${Math.round(Math.cos(a)*130)}px;--dy:${Math.round(Math.sin(a)*95)}px;--rot:${k*45}deg">${e}</i>`}).join('');
+      host.appendChild(b);setTimeout(()=>b.remove(),900)}
+    function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+      c.innerHTML=Array.from({length:42},(_,k)=>`<i style="left:${(k*37)%100}%;animation-duration:${2.2+(k%5)*.35}s;animation-delay:${(k%9)*.12}s;font-size:${15+(k%4)*6}px">${['🎉','⭐','✨','💜','🎓'][k%5]}</i>`).join('');
+      document.body.appendChild(c);setTimeout(()=>c.remove(),4600)}
+    function answer(btn){if(game.locked)return;game.locked=true;const q=game.qs[game.i],ok=btn.dataset.answer===q.a;
+      game.results[game.i]=ok;
+      if(ok){game.correct++;game.run++;state.stars+=2;btn.classList.add('correct');
+        btn.insertAdjacentHTML('beforeend','<span class="ans-badge ok" aria-hidden="true">✓</span>');
+        burst(btn.closest('.game-board'))}
+      else{game.run=0;game.mistakes.push({q,chosen:btn.dataset.answer});btn.classList.add('wrong');
+        btn.insertAdjacentHTML('beforeend','<span class="ans-badge no" aria-hidden="true">✕</span>');
+        const right=$$('.answer').find(b=>b.dataset.answer===q.a);
+        if(right){right.classList.add('correct');right.insertAdjacentHTML('beforeend','<span class="ans-badge ok" aria-hidden="true">✓</span>')}}
+      const sb=$('#streakBadge');if(sb&&game.run>=2){sb.textContent=`🔥 רצף של ${game.run}!`;sb.classList.add('show')}
+      const fb=$('#feedback');fb.className='feedback show '+(ok?'good':'bad');
+      fb.innerHTML=`<b>${ok?PRAISE[game.correct%PRAISE.length]:'כמעט — בואי נבין:'}</b><br>${fmtMath(q.why)}`;
+      $('#nextQ').style.display='inline-flex';$('#nextQ').textContent=game.i===game.qs.length-1?'לתוצאה':'לשאלה הבאה';save();refresh()}
+    function endGame(){if(!game)return;const pct=Math.round(game.correct/game.qs.length*100),mode=game.mode;
+      state.scores[mode]=Math.max(state.scores[mode]||0,pct);const day=todayKey();
+      if(state.lastPlay!==day){const yesterday=new Date(dateInIsrael());yesterday.setDate(yesterday.getDate()-1);
+        const y=new Intl.DateTimeFormat('en-CA').format(yesterday);
+        state.streak=state.lastPlay===y?state.streak+1:1;state.lastPlay=day}
+      state.stars+=Math.round(pct/10);save();refresh();
+      const lit=pct>=90?3:pct>=70?2:pct>=50?1:0;
+      const review=game.mistakes.length?`<div class="review"><h3>🔍 חזרה על הטעויות (${game.mistakes.length})</h3>${game.mistakes.map(m=>`<div class="review-item"><div class="rq">${fmtMath(m.q.q)}</div><div class="mine">✕ ענית: ${fmtMath(m.chosen)}</div><div class="right">✓ התשובה הנכונה: ${fmtMath(m.q.a)}</div><div class="why">${fmtMath(m.q.why)}</div></div>`).join('')}</div>`
+        :'<p style="font-weight:850;color:#13744a">🎯 בלי אף טעות — מושלם!</p>';
+      $('#gameStage').innerHTML=`<div class="card result"><div class="result-emoji">${pct>=90?'🏆':pct>=70?'🌟':'💪'}</div><div class="result-stars" aria-label="${lit} מתוך 3 כוכבים">${[1,2,3].map(k=>`<span class="${k<=lit?'lit':''}">⭐</span>`).join('')}</div><h2>${mode==='exam'?'הסימולציה הסתיימה! ':''}${pct>=90?'אלופה!':pct>=70?'עבודה מצוינת!':'זה בדיוק מה שתרגול עושה'}</h2><p>${pct>=80?'החומר יושב טוב. שווה לחזור רק על הטעויות.':'עברי על ההסברים ונסי שוב — בכל סיבוב המוח מתחזק.'}</p><div class="result-score" id="scoreCount">0%</div><p>${game.correct} תשובות נכונות מתוך ${game.qs.length}</p>${review}<div class="result-actions" style="margin-top:20px"><button class="btn btn-primary" id="again">${mode==='exam'?'סימולציה נוספת':'שוב'}</button><button class="btn btn-soft" id="backLobby">${mode==='exam'?'חזרה למסע':'לכל המשחקים'}</button></div></div>`;
+      if(pct>=70)confetti();
+      const el=$('#scoreCount'),t0=performance.now();
+      (function tick(t){const k=Math.min(1,(t-t0)/800);el.textContent=Math.round(pct*k)+'%';if(k<1)requestAnimationFrame(tick)})(t0);
+      $('#again').onclick=()=>startGame(mode);
+      $('#backLobby').onclick=()=>{$('#gameStage').classList.remove('active');$('#gameStage').innerHTML='';
+        if(mode==='exam'){$('#simIntro').style.display='block';nav('home')}
+        else{$('#gameLobby').style.display='block'}game=null}}
 
     $$('[data-nav]').forEach(b=>b.onclick=()=>nav(b.dataset.nav));$$('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));
     function doToday(){const p=currentPlan();nav('learn');renderLesson(p.lesson)}
