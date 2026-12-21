@@ -1,4 +1,4 @@
-const { plans, recommendations, shopping } = window.trip;
+const { plans, recommendations, shopping, categorized = [] } = window.trip;
 const days = window.itinerary;
 const hotel = window.hotel;
 const planGrid = document.querySelector('#plan-grid');
@@ -29,7 +29,7 @@ function hotelDistanceMeters(place) {
 
 function hotelWalkLabel(place) {
   const meters = hotelDistanceMeters(place);
-  if (meters > 6000) {
+  if (meters > 3500) {
     return 'כ־' + (meters / 1000).toLocaleString('he-IL', { maximumFractionDigits: 0 }) +
       ' ק״מ מהמלון';
   }
@@ -262,7 +262,15 @@ function openPlan(plan, trigger) {
   if (!plan.items.length) detailBody.append(node('p', 'detail-intro', plan.empty));
   for (const item of plan.items) {
     const article = node('article', 'plan-entry');
-    article.append(node('h3', '', item.title), node('p', '', item.details));
+    article.append(node('h3', '', item.title));
+    if (item.day || item.places?.[0]) {
+      const meta = node('div', 'rec-meta');
+      if (item.day) meta.append(node('span', 'badge day-badge', '🗓 ' + item.day));
+      if (item.places?.[0]) meta.append(node('span', 'badge hotel-badge',
+        '⌂ ' + hotelWalkLabel(item.places[0])));
+      article.append(meta);
+    }
+    article.append(node('p', '', item.details));
     if (item.image) {
       const figure = node('figure', 'venue-photo');
       const image = node('img');
@@ -271,7 +279,7 @@ function openPlan(plan, trigger) {
       figure.append(image, node('figcaption', '', item.imageCaption));
       article.append(figure);
     }
-    if (Array.isArray(item.places)) {
+    if (Array.isArray(item.places) && !item.day) {
       const places = node('ul', 'reel-places');
       for (const place of item.places) {
         const entry = node('li');
@@ -284,7 +292,7 @@ function openPlan(plan, trigger) {
     if (item.sourceNote) article.append(node('p', 'section-note', item.sourceNote));
     const links = node('div', 'plan-links');
     if (item.rating) links.append(externalLink('★ ' + item.rating.toFixed(1) + ' / 5 ב־Google', item.ratingSource, 'rating'));
-    if (item.query) links.append(externalLink('פתיחה ב־Google Maps', mapsSearch(item.query)));
+    if (item.query) links.append(externalLink('📍 פרטים וניווט ב־Google Maps', mapsSearch(item.query), 'google-button'));
     if (item.routeUrl) links.append(externalLink('מסלול נסיעה לזאקופנה', item.routeUrl));
     if (item.walkUrl) links.append(externalLink('הליכה מהמלון', item.walkUrl));
     if (item.url) links.append(externalLink(item.linkLabel || 'פתיחת הקישור', item.url));
@@ -481,10 +489,28 @@ function instagramItem(item) {
 /* ---------- recommendation map ---------- */
 
 const placeCategories = {
-  attraction: 'אטרקציה',
-  restaurant: 'מסעדה',
-  shop: 'חנות',
-  transport: 'תחבורה'
+  attraction: 'כיף ואטרקציות',
+  restaurant: 'אוכל',
+  shop: 'קניות',
+  transport: 'תחבורה',
+  fun: 'כיף ואטרקציות',
+  markets: 'שווקים ותאורת חג',
+  food: 'אוכל',
+  sweets: 'מתוקים וקפה',
+  shopping: 'קניות',
+  bars: 'ברים וחיי לילה',
+  backup: 'גיבוי לחמישי'
+};
+/* Filter chips group new categories with the legacy place categories. */
+const categoryGroups = {
+  fun: ['fun', 'attraction'],
+  markets: ['markets'],
+  food: ['food', 'restaurant'],
+  sweets: ['sweets'],
+  shopping: ['shopping', 'shop'],
+  bars: ['bars'],
+  backup: ['backup'],
+  transport: ['transport']
 };
 
 function placeSummary(place, title) {
@@ -545,7 +571,8 @@ function openRecommendationMap(places, trigger) {
   let activeCategory = 'all';
 
   function matches(place) {
-    return activeCategory === 'all' || place.category === activeCategory;
+    return activeCategory === 'all' ||
+      (categoryGroups[activeCategory] || [activeCategory]).includes(place.category);
   }
 
   function renderList() {
@@ -596,16 +623,22 @@ function openRecommendationMap(places, trigger) {
 
   const filterOptions = [
     { category: 'all', label: 'הכול' },
-    { category: 'restaurant', label: 'מסעדות' },
-    { category: 'shop', label: 'חנויות' },
-    { category: 'attraction', label: 'אטרקציות' },
+    { category: 'fun', label: 'כיף ואטרקציות' },
+    { category: 'markets', label: 'שווקים ותאורת חג' },
+    { category: 'food', label: 'אוכל' },
+    { category: 'sweets', label: 'מתוקים וקפה' },
+    { category: 'shopping', label: 'קניות' },
+    { category: 'bars', label: 'ברים וחיי לילה' },
+    { category: 'backup', label: 'גיבוי לחמישי' },
     ...(places.some(place => place.category === 'transport')
       ? [{ category: 'transport', label: 'תחבורה' }] : [])
-  ];
+  ].filter(option => option.category === 'all' ||
+    places.some(place => (categoryGroups[option.category] || []).includes(place.category)));
   for (const option of filterOptions) {
     const count = option.category === 'all'
       ? places.length
-      : places.filter(place => place.category === option.category).length;
+      : places.filter(place =>
+          (categoryGroups[option.category] || []).includes(place.category)).length;
     const chip = node('button', 'chip', option.label);
     chip.type = 'button';
     chip.dataset.category = option.category;
@@ -660,7 +693,7 @@ async function loadPlans() {
   const instagram = await readJson('instagram.json');
   const discoveries = window.travelPlans.discoveries;
   const social = [...(Array.isArray(instagram) ? instagram.filter(instagramItem) : []), ...recommendations];
-  const places = [...shopping, ...social, ...discoveries]
+  const places = [...categorized.flatMap(category => category.items), ...shopping, ...social, ...discoveries]
     .flatMap(item => Array.isArray(item.places)
       ? item.places.map(place => ({ ...place, note: place?.note || item.details }))
       : [])
@@ -675,6 +708,7 @@ async function loadPlans() {
     const items = plan.id === 'instagram' ? social : window.travelPlans[plan.id];
     renderPlan({ ...plan, items });
   }
+  for (const category of categorized) renderPlan(category);
   renderPlan({ title: 'קניות ומעדניות', icon: '◇', iconKey: 'shopping', items: shopping });
   renderPlan({ title: 'חלופות ואטרקציות', icon: '✦', iconKey: 'discoveries', items: discoveries });
 }

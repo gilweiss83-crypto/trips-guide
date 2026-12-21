@@ -172,6 +172,743 @@ window.trip = {
       { name: 'פארק פלנטי', category: 'attraction', note: 'טבעת ירוקה סביב העיר העתיקה לשיטוט רגוע.', query: 'Planty Park, Kraków', lat: 50.05873, lng: 19.93549 }
     ]
   }],
+  categorized: [
+  {
+    "id": "fun",
+    "title": "כיף ואטרקציות",
+    "iconKey": "discoveries",
+    "items": [
+      {
+        "title": "Krakow Pinball Museum",
+        "day": "שני · גשם",
+        "details": "מרתף עם מכונות פינבול וארקייד וינטג׳ ומשחק חופשי ללא הגבלה — כיף מקורה בדיוק ליום הגשום, וכ־2 דקות מהמלון. Stradomska 15. ב׳–ה׳ 14:00–21:00 (24.12 לא אומת), 50 זלוטי לשעה / 70 ליום.",
+        "query": "Krakow Pinball Museum, Stradomska 15, Kraków",
+        "places": [
+          {
+            "name": "Krakow Pinball Museum",
+            "category": "fun",
+            "note": "מרתף עם מכונות פינבול וארקייד וינטג׳ ומשחק חופשי ללא הגבלה — כיף מקורה בדיוק ליום הגשום, וכ־2 דקות מהמלון. Stradomska 15. ב׳–ה׳ 14:00–21:00 (24.12 לא אומת), 50 זלוטי לשעה / 70 ליום.",
+            "query": "Krakow Pinball Museum, Stradomska 15, Kraków",
+            "lat": 50.052767,
+            "lng": 19.940105
+          }
+        ],
+        "url": "https://krakpin.com/",
+        "linkLabel": "לאתר הרשמי"
+      },
+      {
+        "title": "Garden of Lights · פארק מיליון האורות",
+        "day": "שני / רביעי בערב",
+        "details": "מיצגי אור ענקיים בחוץ בגן הניסויים, סיבוב של 60–90 דקות אחרי החשכה. al. Pokoju 68, מונית/חשמלית. ב׳–ו׳ 17:00–20:00, סגור 24.12, 47.50 זלוטי אונליין. לא שלישי — קונצרט.",
+        "query": "Garden of Lights, al. Pokoju 68, Kraków",
+        "places": [
+          {
+            "name": "Garden of Lights",
+            "category": "fun",
+            "note": "מיצגי אור ענקיים בחוץ בגן הניסויים, סיבוב של 60–90 דקות אחרי החשכה. al. Pokoju 68, מונית/חשמלית. ב׳–ו׳ 17:00–20:00, סגור 24.12, 47.50 זלוטי אונליין. לא שלישי — קונצרט.",
+            "query": "Garden of Lights, al. Pokoju 68, Kraków",
+            "lat": 50.066497,
+            "lng": 19.997003
+          }
+        ],
+        "url": "https://gardenoflights.com/pl/krakow",
+        "linkLabel": "לאתר ולכרטיסים"
+      },
+      {
+        "title": "Ice Park · Park Jordana",
+        "day": "רביעי / חמישי בבוקר",
+        "details": "משטח החלקה גדול ושביל קרח של 360 מטר בין עצים. א׳–ה׳ 09:00–21:00, ב־24.12 עד 13:00 (מאומת), כ־35 זלוטי ל־90 דקות (לאמת). 30–35 דקות הליכה — חשמלית/מונית, ורק אם יבש.",
+        "query": "Ice Park, Park Jordana, Kraków",
+        "places": [
+          {
+            "name": "Ice Park",
+            "category": "fun",
+            "note": "משטח החלקה גדול ושביל קרח של 360 מטר בין עצים. א׳–ה׳ 09:00–21:00, ב־24.12 עד 13:00 (מאומת), כ־35 זלוטי ל־90 דקות (לאמת). 30–35 דקות הליכה — חשמלית/מונית, ורק אם יבש.",
+            "query": "Ice Park, Park Jordana, Kraków",
+            "lat": 50.060304,
+            "lng": 19.917852
+          }
+        ]
+      },
+      {
+        "title": "סדנת פירוגי · Delicious Poland",
+        "day": "שלישי / רביעי",
+        "details": "סדנת בישול של שעתיים: מכינים פירוגי בעצמכם ואוכלים אותם — חוויה טעימה במקום עוד מסעדה. Czapskich 1, כ־15 דקות מהמלון. בערך 11:00 ו־17:00, כ־285 זלוטי לאדם, ביטול חינם עד 24 שעות. להזמין מראש; שעות חג לא אומתו.",
+        "query": "Delicious Poland pierogi workshop, Czapskich 1, Kraków",
+        "places": [
+          {
+            "name": "סדנת פירוגי",
+            "category": "fun",
+            "note": "סדנת בישול של שעתיים: מכינים פירוגי בעצמכם ואוכלים אותם — חוויה טעימה במקום עוד מסעדה. Czapskich 1, כ־15 דקות מהמלון. בערך 11:00 ו־17:00, כ־285 זלוטי לאדם, ביטול חינם עד 24 שעות. להזמין מראש; שעות חג לא אומתו.",
+            "query": "Delicious Poland pierogi workshop, Czapskich 1, Kraków",
+            "lat": 50.060798,
+            "lng": 19.929914
+          }
+        ]
+      },
+      {
+        "title": "Kraina Światła · גובלובקה",
+        "day": "חמישי · זקופנה",
+        "details": "מיצג אור ענק בתחנה העליונה של גובלובקה מ־16:00, כלול בכרטיס הרכבל. לתזמן את העלייה אחר הצהריים לתוך החושך, לא רק בבוקר.",
+        "query": "Kraina Światła, Gubałówka, Zakopane",
+        "places": [
+          {
+            "name": "Kraina Światła",
+            "category": "fun",
+            "note": "מיצג אור ענק בתחנה העליונה של גובלובקה מ־16:00, כלול בכרטיס הרכבל. לתזמן את העלייה אחר הצהריים לתוך החושך, לא רק בבוקר.",
+            "query": "Kraina Światła, Gubałówka, Zakopane",
+            "lat": 49.306804,
+            "lng": 19.932926
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "markets",
+    "title": "שווקים ותאורת חג",
+    "iconKey": "instagram",
+    "items": [
+      {
+        "title": "שוק חג חדש · Plac św. Marii Magdaleny",
+        "day": "שני–רביעי",
+        "details": "שוק חג חדש ב־2026 בכיכר קטנה על Grodzka, בין כיכר השוק לוואוול וכ־7 דקות מהמלון — בדרך שלכם ממילא. דוכנים 10:00–22:00 עד 3.1; ב־24.12 כנראה מצומצם/סגור.",
+        "query": "Plac św. Marii Magdaleny, Kraków",
+        "places": [
+          {
+            "name": "שוק חג חדש",
+            "category": "markets",
+            "note": "שוק חג חדש ב־2026 בכיכר קטנה על Grodzka, בין כיכר השוק לוואוול וכ־7 דקות מהמלון — בדרך שלכם ממילא. דוכנים 10:00–22:00 עד 3.1; ב־24.12 כנראה מצומצם/סגור.",
+            "query": "Plac św. Marii Magdaleny, Kraków",
+            "lat": 50.056802,
+            "lng": 19.937959
+          }
+        ],
+        "url": "https://www.instagram.com/reel/DfSE1yORcXl/",
+        "linkLabel": "לריל על השוק"
+      },
+      {
+        "title": "מסלול תאורת החג",
+        "day": "כל ערב",
+        "details": "שוטטות חינמית באורות: Grodzka ← Rynek ← Floriańska והסמטאות Bracka, Sienna, Szewska, Sławkowska, בעיצוב גותי זהב־כחול ועץ של 15 מטר בכיכר. מחשיך סביב 15:40, אז זה הסיבוב של הערב.",
+        "query": "Rynek Główny, Kraków",
+        "places": [
+          {
+            "name": "מסלול תאורת החג",
+            "category": "markets",
+            "note": "שוטטות חינמית באורות: Grodzka ← Rynek ← Floriańska והסמטאות Bracka, Sienna, Szewska, Sławkowska, בעיצוב גותי זהב־כחול ועץ של 15 מטר בכיכר. מחשיך סביב 15:40, אז זה הסיבוב של הערב.",
+            "query": "Rynek Główny, Kraków",
+            "lat": 50.06172,
+            "lng": 19.93734
+          }
+        ],
+        "url": "https://krakow.net.pl/en/tourism/krakow-christmas-illuminations-gothic-inspired/",
+        "linkLabel": "למדריך התאורה"
+      },
+      {
+        "title": "⚠️ מחירי שוק החג",
+        "day": "שני–רביעי",
+        "details": "אזהרה מהריל הכי ויראלי ומתגובות מקומיים: יין חם 20–27 זלוטי + פיקדון כוס, נקניקיות 45–90, שוקו כ־30. לאכול ארוחה אמיתית קודם; בשוק רק אווירה, אושציפק או צ׳ורוס. בכרטיס לבחור PLN, וטיפ לפעמים כבר בחשבון.",
+        "query": "Kraków Christmas Market, Rynek Główny, Kraków",
+        "places": [
+          {
+            "name": "⚠️ מחירי שוק החג",
+            "category": "markets",
+            "note": "אזהרה מהריל הכי ויראלי ומתגובות מקומיים: יין חם 20–27 זלוטי + פיקדון כוס, נקניקיות 45–90, שוקו כ־30. לאכול ארוחה אמיתית קודם; בשוק רק אווירה, אושציפק או צ׳ורוס. בכרטיס לבחור PLN, וטיפ לפעמים כבר בחשבון.",
+            "query": "Kraków Christmas Market, Rynek Główny, Kraków",
+            "lat": 50.06172,
+            "lng": 19.93734
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "title": "אוכל",
+    "iconKey": "restaurants",
+    "items": [
+      {
+        "title": "Trattoria La Campana",
+        "day": "שלישי",
+        "details": "איטלקית ב־Kanonicza 7 למרגלות ואוול, הומלצה פעמיים בקבוצת קרקוב ומטיילים חזרו אליה פעם שלישית. צהריים טוב ביום ואוול. שעות חג לא אומתו.",
+        "query": "Trattoria La Campana, Kanonicza 7, Kraków",
+        "places": [
+          {
+            "name": "Trattoria La Campana",
+            "category": "food",
+            "note": "איטלקית ב־Kanonicza 7 למרגלות ואוול, הומלצה פעמיים בקבוצת קרקוב ומטיילים חזרו אליה פעם שלישית. צהריים טוב ביום ואוול. שעות חג לא אומתו.",
+            "query": "Trattoria La Campana, Kanonicza 7, Kraków",
+            "lat": 50.05698,
+            "lng": 19.937415
+          }
+        ]
+      },
+      {
+        "title": "U Babci Maliny",
+        "day": "שלישי / רביעי",
+        "details": "אוכל פולני ביתי: מרקים בלחם ופירוגי, ב־Sławkowska 19 בעיר העתיקה. מהמומלצות החוזרות למטיילים. שעות חג לא אומתו.",
+        "query": "U Babci Maliny, Sławkowska 19, Kraków",
+        "places": [
+          {
+            "name": "U Babci Maliny",
+            "category": "food",
+            "note": "אוכל פולני ביתי: מרקים בלחם ופירוגי, ב־Sławkowska 19 בעיר העתיקה. מהמומלצות החוזרות למטיילים. שעות חג לא אומתו.",
+            "query": "U Babci Maliny, Sławkowska 19, Kraków",
+            "lat": 50.0646,
+            "lng": 19.938313
+          }
+        ]
+      },
+      {
+        "title": "Black Duck · Czarna Kaczka",
+        "day": "שלישי / רביעי",
+        "details": "מסעדת ברווז ב־Poselska 22, בין ואוול לכיכר. בדצמבר כדאי להזמין מקום. שעות חג לא אומתו.",
+        "query": "Black Duck, Poselska 22, Kraków",
+        "places": [
+          {
+            "name": "Black Duck",
+            "category": "food",
+            "note": "מסעדת ברווז ב־Poselska 22, בין ואוול לכיכר. בדצמבר כדאי להזמין מקום. שעות חג לא אומתו.",
+            "query": "Black Duck, Poselska 22, Kraków",
+            "lat": 50.058212,
+            "lng": 19.939241
+          }
+        ]
+      },
+      {
+        "title": "Mr Jerry",
+        "day": "שלישי / רביעי",
+        "details": "סטייקים על אבן לבה ב־Jagiellońska 5, ליד הכיכר. לערב בשרי רציני. שעות חג לא אומתו.",
+        "query": "Mr Jerry, Jagiellońska 5, Kraków",
+        "places": [
+          {
+            "name": "Mr Jerry",
+            "category": "food",
+            "note": "סטייקים על אבן לבה ב־Jagiellońska 5, ליד הכיכר. לערב בשרי רציני. שעות חג לא אומתו.",
+            "query": "Mr Jerry, Jagiellońska 5, Kraków",
+            "lat": 50.062721,
+            "lng": 19.935018
+          }
+        ]
+      },
+      {
+        "title": "Andrus Maczanka",
+        "day": "רביעי",
+        "details": "הכריך הקרקובי המקורי: חזיר בבישול ארוך בלחמנייה, 34 זלוטי ומספיק לחלוק. Św. Wawrzyńca 16 בקז׳ימייז׳. שעות חג לא אומתו.",
+        "query": "Andrus Maczanka Po Krakowsku, Św. Wawrzyńca 16, Kraków",
+        "places": [
+          {
+            "name": "Andrus Maczanka",
+            "category": "food",
+            "note": "הכריך הקרקובי המקורי: חזיר בבישול ארוך בלחמנייה, 34 זלוטי ומספיק לחלוק. Św. Wawrzyńca 16 בקז׳ימייז׳. שעות חג לא אומתו.",
+            "query": "Andrus Maczanka Po Krakowsku, Św. Wawrzyńca 16, Kraków",
+            "lat": 50.050273,
+            "lng": 19.948119
+          }
+        ]
+      },
+      {
+        "title": "Bar Mleczny Południowy",
+        "day": "שלישי / רביעי",
+        "details": "בר חלב פולני אמיתי ב־Celna 4 בפודגוז׳ה: פירוגי מכ־12 זלוטי ואוכל ביתי בזול, בלי תיירים. שעות חג לא אומתו.",
+        "query": "Bar Mleczny Południowy, Celna 4, Kraków",
+        "places": [
+          {
+            "name": "Bar Mleczny Południowy",
+            "category": "food",
+            "note": "בר חלב פולני אמיתי ב־Celna 4 בפודגוז׳ה: פירוגי מכ־12 זלוטי ואוכל ביתי בזול, בלי תיירים. שעות חג לא אומתו.",
+            "query": "Bar Mleczny Południowy, Celna 4, Kraków",
+            "lat": 50.044616,
+            "lng": 19.947785
+          }
+        ]
+      },
+      {
+        "title": "Mythos",
+        "day": "שלישי / רביעי",
+        "details": "מסעדה תת־קרקעית לאור נרות ב־Czapskich 1, מהרילים הפופולריים (כ־118 אלף צפיות). אווירה מיוחדת לערב. שעות חג לא אומתו.",
+        "query": "Restauracja Mythos, Czapskich 1, Kraków",
+        "places": [
+          {
+            "name": "Mythos",
+            "category": "food",
+            "note": "מסעדה תת־קרקעית לאור נרות ב־Czapskich 1, מהרילים הפופולריים (כ־118 אלף צפיות). אווירה מיוחדת לערב. שעות חג לא אומתו.",
+            "query": "Restauracja Mythos, Czapskich 1, Kraków",
+            "lat": 50.060798,
+            "lng": 19.929914
+          }
+        ]
+      },
+      {
+        "title": "Chimera",
+        "day": "שלישי",
+        "details": "בופה סלטים ואוכל צמחוני זול ב־Św. Anny 3, כ־29 זלוטי. נחמד לצהריים קל ביום ואוול, לא יעד בפני עצמו. שעות חג לא אומתו.",
+        "query": "Chimera, Św. Anny 3, Kraków",
+        "places": [
+          {
+            "name": "Chimera",
+            "category": "food",
+            "note": "בופה סלטים ואוכל צמחוני זול ב־Św. Anny 3, כ־29 זלוטי. נחמד לצהריים קל ביום ואוול, לא יעד בפני עצמו. שעות חג לא אומתו.",
+            "query": "Chimera, Św. Anny 3, Kraków",
+            "lat": 50.061635,
+            "lng": 19.934784
+          }
+        ]
+      },
+      {
+        "title": "Blue Nysa · וואן הנקניקיות",
+        "day": "כל ערב",
+        "details": "וואן כחול לנקניקיות על אש עצים מאז 1991 ליד Hala Targowa — בתגובות קוראים לו מוסד לילי אגדי. 20 זלוטי, מזומן בלבד, 19:00–03:00, סגור בראשון.",
+        "query": "Blue Nysa, Hala Targowa, Kraków",
+        "places": [
+          {
+            "name": "Blue Nysa",
+            "category": "food",
+            "note": "וואן כחול לנקניקיות על אש עצים מאז 1991 ליד Hala Targowa — בתגובות קוראים לו מוסד לילי אגדי. 20 זלוטי, מזומן בלבד, 19:00–03:00, סגור בראשון.",
+            "query": "Blue Nysa, Hala Targowa, Kraków",
+            "lat": 50.058317,
+            "lng": 19.949135
+          }
+        ],
+        "url": "https://www.instagram.com/reel/DhGdH2YB04j/",
+        "linkLabel": "לריל על הוואן"
+      }
+    ]
+  },
+  {
+    "id": "sweets",
+    "title": "מתוקים וקפה",
+    "iconKey": "instagram",
+    "items": [
+      {
+        "title": "Charlotte",
+        "day": "שלישי בבוקר",
+        "details": "מאפייה־קפה צרפתית ב־plac Szczepański 2: סלסלת לחמים וממרחים בכ־26 זלוטי, פתוח מ־07:00. ארוחת בוקר יפה לפני ואוול.",
+        "query": "Charlotte, plac Szczepański 2, Kraków",
+        "places": [
+          {
+            "name": "Charlotte",
+            "category": "sweets",
+            "note": "מאפייה־קפה צרפתית ב־plac Szczepański 2: סלסלת לחמים וממרחים בכ־26 זלוטי, פתוח מ־07:00. ארוחת בוקר יפה לפני ואוול.",
+            "query": "Charlotte, plac Szczepański 2, Kraków",
+            "lat": 50.063471,
+            "lng": 19.935097
+          }
+        ]
+      },
+      {
+        "title": "Poranki",
+        "day": "שלישי / רביעי",
+        "details": "ארוחת בוקר בקז׳ימייז׳ ב־Plac Bawół 4, ליד Szeroka. שעות חג לא אומתו.",
+        "query": "Poranki, Plac Bawół 4, Kraków",
+        "places": [
+          {
+            "name": "Poranki",
+            "category": "sweets",
+            "note": "ארוחת בוקר בקז׳ימייז׳ ב־Plac Bawół 4, ליד Szeroka. שעות חג לא אומתו.",
+            "query": "Poranki, Plac Bawół 4, Kraków",
+            "lat": 50.050757,
+            "lng": 19.948978
+          }
+        ]
+      },
+      {
+        "title": "Kolanko No 6",
+        "day": "רביעי",
+        "details": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב הוינטג׳. שעות חג לא אומתו.",
+        "query": "Kolanko No 6, Józefa 17, Kraków",
+        "places": [
+          {
+            "name": "Kolanko No 6",
+            "category": "sweets",
+            "note": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב הוינטג׳. שעות חג לא אומתו.",
+            "query": "Kolanko No 6, Józefa 17, Kraków",
+            "lat": 50.050961,
+            "lng": 19.946143
+          }
+        ]
+      },
+      {
+        "title": "Cytat Cafe",
+        "day": "רביעי",
+        "details": "קפה־ספרייה ב־Miodowa 23 בקז׳ימייז׳: ארוחת בוקר ועוגה בכ־65–70 זלוטי בין מדפי ספרים. שעות חג לא אומתו.",
+        "query": "Cytat Cafe, Miodowa 23, Kraków",
+        "places": [
+          {
+            "name": "Cytat Cafe",
+            "category": "sweets",
+            "note": "קפה־ספרייה ב־Miodowa 23 בקז׳ימייז׳: ארוחת בוקר ועוגה בכ־65–70 זלוטי בין מדפי ספרים. שעות חג לא אומתו.",
+            "query": "Cytat Cafe, Miodowa 23, Kraków",
+            "lat": 50.052749,
+            "lng": 19.944982
+          }
+        ]
+      },
+      {
+        "title": "Pączkarnia Manufaktura",
+        "day": "רביעי",
+        "details": "פונצ׳קי טריים ב־Floriańska 6, מהסבב המתוק בעברית באינסטגרם. לעצור בדרך ביום הקניות האחרון.",
+        "query": "Pączkarnia Manufaktura, Floriańska 6, Kraków",
+        "places": [
+          {
+            "name": "Pączkarnia Manufaktura",
+            "category": "sweets",
+            "note": "פונצ׳קי טריים ב־Floriańska 6, מהסבב המתוק בעברית באינסטגרם. לעצור בדרך ביום הקניות האחרון.",
+            "query": "Pączkarnia Manufaktura, Floriańska 6, Kraków",
+            "lat": 50.062598,
+            "lng": 19.939521
+          }
+        ]
+      },
+      {
+        "title": "Hevre",
+        "day": "רביעי",
+        "details": "בר־קפה בבית תפילה לשעבר ב־Beera Meiselsa 18 בקז׳ימייז׳, מפורסם בנפוליאונקה. שעות חג לא אומתו.",
+        "query": "Hevre, Beera Meiselsa 18, Kraków",
+        "places": [
+          {
+            "name": "Hevre",
+            "category": "sweets",
+            "note": "בר־קפה בבית תפילה לשעבר ב־Beera Meiselsa 18 בקז׳ימייז׳, מפורסם בנפוליאונקה. שעות חג לא אומתו.",
+            "query": "Hevre, Beera Meiselsa 18, Kraków",
+            "lat": 50.051173,
+            "lng": 19.943447
+          }
+        ]
+      },
+      {
+        "title": "Piekarnia Mojego Taty",
+        "day": "רביעי",
+        "details": "מאפייה יהודית ב־Meiselsa 6 בקז׳ימייז׳, פונצ׳קי ב־5–6 זלוטי. שעות חג לא אומתו.",
+        "query": "Piekarnia Mojego Taty, Meiselsa 6, Kraków",
+        "places": [
+          {
+            "name": "Piekarnia Mojego Taty",
+            "category": "sweets",
+            "note": "מאפייה יהודית ב־Meiselsa 6 בקז׳ימייז׳, פונצ׳קי ב־5–6 זלוטי. שעות חג לא אומתו.",
+            "query": "Piekarnia Mojego Taty, Meiselsa 6, Kraków",
+            "lat": 50.050527,
+            "lng": 19.94167
+          }
+        ]
+      },
+      {
+        "title": "Góralskie Praliny",
+        "day": "שלישי / רביעי",
+        "details": "שוקולד חם ופרלינים ב־Grodzka 6, עצירת חימום בדרך מהכיכר למלון.",
+        "query": "Góralskie Praliny, Grodzka 6, Kraków",
+        "places": [
+          {
+            "name": "Góralskie Praliny",
+            "category": "sweets",
+            "note": "שוקולד חם ופרלינים ב־Grodzka 6, עצירת חימום בדרך מהכיכר למלון.",
+            "query": "Góralskie Praliny, Grodzka 6, Kraków",
+            "lat": 50.059826,
+            "lng": 19.937808
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "title": "קניות",
+    "iconKey": "shopping",
+    "items": [
+      {
+        "title": "Bonarka City Center",
+        "day": "שני–רביעי",
+        "details": "קניון גדול ורגוע יותר מ־Galeria Krakowska הצפופה, מומלץ שוב ושוב בקבוצה: Primark, Reserved, Zara, C&A, Auchan ענק וקולנוע. Kamieńskiego 11, מונית/חשמלית. 10:00–21:00, סגור 24.12. בלוק קניות מקורה ליום גשום.",
+        "query": "Bonarka City Center, Kamieńskiego 11, Kraków",
+        "places": [
+          {
+            "name": "Bonarka City Center",
+            "category": "shopping",
+            "note": "קניון גדול ורגוע יותר מ־Galeria Krakowska הצפופה, מומלץ שוב ושוב בקבוצה: Primark, Reserved, Zara, C&A, Auchan ענק וקולנוע. Kamieńskiego 11, מונית/חשמלית. 10:00–21:00, סגור 24.12. בלוק קניות מקורה ליום גשום.",
+            "query": "Bonarka City Center, Kamieńskiego 11, Kraków",
+            "lat": 50.026844,
+            "lng": 19.950119
+          }
+        ]
+      },
+      {
+        "title": "Bunkier Sztuki · חנות העיצוב",
+        "day": "שלישי",
+        "details": "חנות מוזיאון לאמנות עכשווית ב־plac Szczepański 3a: עיצוב פולני, ספרים ומזכרות איכותיות. שעות חג לא אומתו.",
+        "query": "Bunkier Sztuki, plac Szczepański 3a, Kraków",
+        "places": [
+          {
+            "name": "Bunkier Sztuki",
+            "category": "shopping",
+            "note": "חנות מוזיאון לאמנות עכשווית ב־plac Szczepański 3a: עיצוב פולני, ספרים ומזכרות איכותיות. שעות חג לא אומתו.",
+            "query": "Bunkier Sztuki, plac Szczepański 3a, Kraków",
+            "lat": 50.063482,
+            "lng": 19.934203
+          }
+        ]
+      },
+      {
+        "title": "Likus Concept Store",
+        "day": "שלישי / רביעי",
+        "details": "קונספט סטור ב־Rynek Główny 13 עם מותגים ועיצוב, בתוך Pasaż 13. עד 23.12 בלבד.",
+        "query": "Likus Concept Store, Rynek Główny 13, Kraków",
+        "places": [
+          {
+            "name": "Likus Concept Store",
+            "category": "shopping",
+            "note": "קונספט סטור ב־Rynek Główny 13 עם מותגים ועיצוב, בתוך Pasaż 13. עד 23.12 בלבד.",
+            "query": "Likus Concept Store, Rynek Główny 13, Kraków",
+            "lat": 50.060297,
+            "lng": 19.937963
+          }
+        ]
+      },
+      {
+        "title": "Pijana Wiśnia · ליקר דובדבנים",
+        "day": "שלישי / רביעי",
+        "details": "בר קטן ב־Floriańska 36 שמגיש רק וישניובקה — ליקר דובדבנים חם או קר. עצירת חימום כיפית בסיבוב Floriańska.",
+        "query": "Pijana Wiśnia, Floriańska 36, Kraków",
+        "places": [
+          {
+            "name": "Pijana Wiśnia",
+            "category": "shopping",
+            "note": "בר קטן ב־Floriańska 36 שמגיש רק וישניובקה — ליקר דובדבנים חם או קר. עצירת חימום כיפית בסיבוב Floriańska.",
+            "query": "Pijana Wiśnia, Floriańska 36, Kraków",
+            "lat": 50.064331,
+            "lng": 19.940852
+          }
+        ],
+        "url": "https://pianavyshnia.com/",
+        "linkLabel": "לאתר"
+      },
+      {
+        "title": "Thrifty · וינטג׳",
+        "day": "רביעי",
+        "details": "חנות יד שנייה ב־Kalwaryjska 40 בפודגוז׳ה, פתוחה עד 20:00. להמשיך את סיבוב הוינטג׳ מעבר לגשר. עד 23.12.",
+        "query": "Thrifty Second Hand, Kalwaryjska 40, Kraków",
+        "places": [
+          {
+            "name": "Thrifty",
+            "category": "shopping",
+            "note": "חנות יד שנייה ב־Kalwaryjska 40 בפודגוז׳ה, פתוחה עד 20:00. להמשיך את סיבוב הוינטג׳ מעבר לגשר. עד 23.12.",
+            "query": "Thrifty Second Hand, Kalwaryjska 40, Kraków",
+            "lat": 50.041961,
+            "lng": 19.943033
+          }
+        ]
+      },
+      {
+        "title": "Hala Lipowa וגרפיטי זבלוצ׳ה",
+        "day": "רביעי",
+        "details": "אולם אוכל ותרבות ב־Lipowa 4D וסביבו גרפיטי של זבלוצ׳ה/פודגוז׳ה — שוטטות אחרונה אם נשאר כוח. שעות חג לא אומתו.",
+        "query": "Hala Lipowa, Lipowa 4D, Kraków",
+        "places": [
+          {
+            "name": "Hala Lipowa וגרפיטי זבלוצ׳ה",
+            "category": "shopping",
+            "note": "אולם אוכל ותרבות ב־Lipowa 4D וסביבו גרפיטי של זבלוצ׳ה/פודגוז׳ה — שוטטות אחרונה אם נשאר כוח. שעות חג לא אומתו.",
+            "query": "Hala Lipowa, Lipowa 4D, Kraków",
+            "lat": 50.047768,
+            "lng": 19.960571
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bars",
+    "title": "ברים וחיי לילה",
+    "iconKey": "show",
+    "items": [
+      {
+        "title": "William Rabbit & Co",
+        "day": "שלישי / רביעי בערב",
+        "details": "בר סודי בקז׳ימייז׳, Bożego Ciała 12: דלת ״12½״, מצלצלים בפעמון כובע ונכנסים לחדר נסתר מאחורי ארון בקבוקים. שעות חג לא אומתו.",
+        "query": "William Rabbit & Co, Bożego Ciała 12, Kraków",
+        "places": [
+          {
+            "name": "William Rabbit & Co",
+            "category": "bars",
+            "note": "בר סודי בקז׳ימייז׳, Bożego Ciała 12: דלת ״12½״, מצלצלים בפעמון כובע ונכנסים לחדר נסתר מאחורי ארון בקבוקים. שעות חג לא אומתו.",
+            "query": "William Rabbit & Co, Bożego Ciała 12, Kraków",
+            "lat": 50.051573,
+            "lng": 19.943518
+          }
+        ]
+      },
+      {
+        "title": "Mercy Brown",
+        "day": "שלישי בערב",
+        "details": "בר קוקטיילים נסתר ב־Straszewskiego 28, קוקטיילים מכ־40 זלוטי. סגור ביום שני — מתאים אחרי קונצרט Queen בשלישי.",
+        "query": "Mercy Brown, Straszewskiego 28, Kraków",
+        "places": [
+          {
+            "name": "Mercy Brown",
+            "category": "bars",
+            "note": "בר קוקטיילים נסתר ב־Straszewskiego 28, קוקטיילים מכ־40 זלוטי. סגור ביום שני — מתאים אחרי קונצרט Queen בשלישי.",
+            "query": "Mercy Brown, Straszewskiego 28, Kraków",
+            "lat": 50.061514,
+            "lng": 19.931766
+          }
+        ]
+      },
+      {
+        "title": "Pergamin 2.0 Skybar",
+        "day": "שני בערב",
+        "details": "טרסת חורף מחוממת בקומה 7 של Jubilat, al. Krasińskiego 1 — נוף על הוויסלה וקרוב יחסית למלון. פורסם ב־20.12, עדכני לשבוע הזה.",
+        "query": "Pergamin 2.0 Skybar, al. Krasińskiego 1, Kraków",
+        "places": [
+          {
+            "name": "Pergamin 2.0 Skybar",
+            "category": "bars",
+            "note": "טרסת חורף מחוממת בקומה 7 של Jubilat, al. Krasińskiego 1 — נוף על הוויסלה וקרוב יחסית למלון. פורסם ב־20.12, עדכני לשבוע הזה.",
+            "query": "Pergamin 2.0 Skybar, al. Krasińskiego 1, Kraków",
+            "lat": 50.055745,
+            "lng": 19.927889
+          }
+        ]
+      },
+      {
+        "title": "Harris Piano Jazz Bar",
+        "day": "שני בערב",
+        "details": "ג׳אז חי במרתף ב־Rynek Główny 28, בדרך כלל סביב 21:00, כיסוי 30–50 זלוטי. שעות חג לא אומתו.",
+        "query": "Harris Piano Jazz Bar, Rynek Główny 28, Kraków",
+        "places": [
+          {
+            "name": "Harris Piano Jazz Bar",
+            "category": "bars",
+            "note": "ג׳אז חי במרתף ב־Rynek Główny 28, בדרך כלל סביב 21:00, כיסוי 30–50 זלוטי. שעות חג לא אומתו.",
+            "query": "Harris Piano Jazz Bar, Rynek Główny 28, Kraków",
+            "lat": 50.061669,
+            "lng": 19.935727
+          }
+        ]
+      },
+      {
+        "title": "Alchemia",
+        "day": "רביעי בערב",
+        "details": "בר ותיק ואהוב ב־Estery 5 בקז׳ימייז׳, לערב אחרון אחרי Morskie Oko. שעות חג לא אומתו.",
+        "query": "Alchemia, Estery 5, Kraków",
+        "places": [
+          {
+            "name": "Alchemia",
+            "category": "bars",
+            "note": "בר ותיק ואהוב ב־Estery 5 בקז׳ימייז׳, לערב אחרון אחרי Morskie Oko. שעות חג לא אומתו.",
+            "query": "Alchemia, Estery 5, Kraków",
+            "lat": 50.05226,
+            "lng": 19.945013
+          }
+        ]
+      },
+      {
+        "title": "Sababa",
+        "day": "רביעי בערב",
+        "details": "בר־מסעדה ב־Szeroka 2 בקז׳ימייז׳. לאמת פתיחה בחג לפני שמתכננים עליו.",
+        "query": "Sababa, Szeroka 2, Kraków",
+        "places": [
+          {
+            "name": "Sababa",
+            "category": "bars",
+            "note": "בר־מסעדה ב־Szeroka 2 בקז׳ימייז׳. לאמת פתיחה בחג לפני שמתכננים עליו.",
+            "query": "Sababa, Szeroka 2, Kraków",
+            "lat": 50.053145,
+            "lng": 19.947662
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "backup",
+    "title": "גיבוי לחמישי",
+    "iconKey": "discoveries",
+    "items": [
+      {
+        "title": "Gościnna Chata",
+        "day": "חמישי · אם נשארים",
+        "details": "הגיבוי הטוב לערב חג בקרקוב: Sławkowska 10, פתוח 12:00–23:00 בלי הזמנות. רוב העיר סגורה — לא לשוטט בתקווה.",
+        "query": "Gościnna Chata, Sławkowska 10, Kraków",
+        "places": [
+          {
+            "name": "Gościnna Chata",
+            "category": "backup",
+            "note": "הגיבוי הטוב לערב חג בקרקוב: Sławkowska 10, פתוח 12:00–23:00 בלי הזמנות. רוב העיר סגורה — לא לשוטט בתקווה.",
+            "query": "Gościnna Chata, Sławkowska 10, Kraków",
+            "lat": 50.06369,
+            "lng": 19.937524
+          }
+        ]
+      },
+      {
+        "title": "Layla Resto Bar · מלא",
+        "day": "חמישי",
+        "details": "פתוח 24–26.12 עם תפריט חג ב־180 זלוטי ב־Dietla 91 — אבל האתר הרשמי אומר שב־24.12 מלא לגמרי. לא לבנות עליו, אולי רשימת המתנה.",
+        "query": "Layla Resto Bar, Dietla 91, Kraków",
+        "places": [
+          {
+            "name": "Layla Resto Bar",
+            "category": "backup",
+            "note": "פתוח 24–26.12 עם תפריט חג ב־180 זלוטי ב־Dietla 91 — אבל האתר הרשמי אומר שב־24.12 מלא לגמרי. לא לבנות עליו, אולי רשימת המתנה.",
+            "query": "Layla Resto Bar, Dietla 91, Kraków",
+            "lat": 50.056379,
+            "lng": 19.94595
+          }
+        ],
+        "url": "https://layla-restobar.pl/en/blog/things-to-do-in-krakow-at-christmas-2026/",
+        "linkLabel": "לאתר הרשמי"
+      },
+      {
+        "title": "MO-JA Café",
+        "day": "חמישי בבוקר",
+        "details": "קפה־ביסטרו ב־Starowiślna 14, פתוח בערב חג עד 14:00 לפי המחקר — עצירת בוקר לפני שמחליטים.",
+        "query": "Mo-ja Cafe, Starowiślna 14, Kraków",
+        "places": [
+          {
+            "name": "MO-JA Café",
+            "category": "backup",
+            "note": "קפה־ביסטרו ב־Starowiślna 14, פתוח בערב חג עד 14:00 לפי המחקר — עצירת בוקר לפני שמחליטים.",
+            "query": "Mo-ja Cafe, Starowiślna 14, Kraków",
+            "lat": 50.057773,
+            "lng": 19.944202
+          }
+        ]
+      },
+      {
+        "title": "⚠️ אופנועי שלג בזקופנה",
+        "day": "חמישי",
+        "details": "אזהרה עדכנית מהקבוצה (19–20.12): ביטולים בגלל חוסר שלג. לא לשלם מראש לא־מוחזר, לאמת בבוקר. גם מזחלות kulig לא רצות ב־24.12 אצל המפעילים שנבדקו.",
+        "query": "Zakopane",
+        "places": [
+          {
+            "name": "⚠️ אופנועי שלג בזקופנה",
+            "category": "backup",
+            "note": "אזהרה עדכנית מהקבוצה (19–20.12): ביטולים בגלל חוסר שלג. לא לשלם מראש לא־מוחזר, לאמת בבוקר. גם מזחלות kulig לא רצות ב־24.12 אצל המפעילים שנבדקו.",
+            "query": "Zakopane",
+            "lat": 49.29914,
+            "lng": 19.94893
+          }
+        ]
+      },
+      {
+        "title": "Chochołowskie Termy · מידע",
+        "day": "חמישי",
+        "details": "הריל הכי פופולרי (כ־651 אלף צפיות) אבל בחגים צפוף בטירוף, תור של שעה וחצי בלי כרטיס. אתם כנראה מוותרים — רק עם כרטיס מראש וציפייה לעומס.",
+        "query": "Chochołowskie Termy, Chochołów 400",
+        "places": [
+          {
+            "name": "Chochołowskie Termy",
+            "category": "backup",
+            "note": "הריל הכי פופולרי (כ־651 אלף צפיות) אבל בחגים צפוף בטירוף, תור של שעה וחצי בלי כרטיס. אתם כנראה מוותרים — רק עם כרטיס מראש וציפייה לעומס.",
+            "query": "Chochołowskie Termy, Chochołów 400",
+            "lat": 49.351768,
+            "lng": 19.822964
+          }
+        ]
+      }
+    ]
+  }
+],
   plans: [
     { id: 'restaurants', title: 'מסעדות שהוזמנו', icon: '♧', empty: 'טרם נוספו הזמנות למסעדות.', items: [] },
     { id: 'show', title: 'הופעה', icon: '♪', empty: 'טרם נוספו פרטי הופעה.', items: [] },

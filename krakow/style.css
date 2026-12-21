@@ -835,3 +835,18 @@ svg { max-width: 100%; }
 @media print {
   .install-card, .update-toast { display: none !important; }
 }
+
+/* categorized recommendations (2026-12-21) */
+.rec-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; }
+.day-badge { background: var(--accent-soft); color: var(--accent-bright); border: 1px solid rgba(232,179,75,.35); }
+.plan-links .google-button {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 10px 18px; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(180deg, var(--amber-300), var(--amber-400));
+  color: var(--on-accent) !important; font-weight: 800;
+  box-shadow: 0 8px 24px rgba(232,179,75,.28);
+}
+.plan-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.reel-places a { display: inline-flex; align-items: center; min-height: 44px; }
+.place-google { display: inline-flex; align-items: center; min-height: 44px; }
+.maps-link { min-height: 44px; }
