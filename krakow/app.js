@@ -6,7 +6,7 @@ const planGrid = document.querySelector('#plan-grid');
 /* Confirmed bookings, keyed by itinerary date. Used for card badges,
    timeline markers and the "next up" banner. */
 const BOOKINGS = {
-  '2026-12-22': [{ time: '19:00', label: 'הופעה מוזמנת', name: 'Queen Classic Concert By Candle Glow' }],
+  '2026-12-22': [{ time: '19:00', label: 'הופעה מוזמנת · 2 כרטיסים · Sector A', name: 'Queen Classic Concert By Candle Glow' }],
   '2026-12-23': [{ time: '18:00', label: 'ארוחה מוזמנת', name: 'Morskie Oko' }]
   /* 24.12: Zakopane day trip — Cyrano 19:30 is to be cancelled if
      they go, so it is deliberately not a confirmed booking here. */
