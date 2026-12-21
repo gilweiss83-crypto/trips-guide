@@ -4,7 +4,7 @@
    Map tiles are runtime-cached with a cap; they still need a connection
    the first time an area is viewed. */
 
-const VERSION = '20261221d';
+const VERSION = '20261221e';
 const SHELL_CACHE = 'krakow-shell-' + VERSION;
 const RUNTIME_CACHE = 'krakow-runtime-' + VERSION;
 const TILE_CACHE = 'krakow-tiles';

@@ -83,6 +83,62 @@ function externalLink(label, url, className = '') {
   return link;
 }
 
+
+/* ---------- hotel card (home + bookings) ---------- */
+
+/* Prominent, easy-to-find hotel card: full name, address, stay dates,
+   one-tap navigation and copy-address. No booking codes. */
+function hotelCard(headingTag) {
+  const card = node('article', 'hotel-card');
+  const icon = node('span', 'hotel-card-icon', '⌂');
+  icon.setAttribute('aria-hidden', 'true');
+  const copy = node('div', 'hotel-card-copy');
+  copy.append(node('p', 'eyebrow', 'המלון שלנו · נקודת היציאה'));
+  const name = node(headingTag, 'hotel-card-name', hotel.fullName || hotel.name);
+  name.dir = 'ltr'; name.lang = 'en';
+  const address = node('p', 'hotel-card-address', hotel.address);
+  address.dir = 'ltr'; address.lang = 'pl';
+  copy.append(name, address, node('p', 'hotel-card-stay', hotel.stay || ''));
+  const actions = node('div', 'hotel-card-actions');
+  const nav = externalLink('📍 ניווט למלון',
+    'https://www.google.com/maps/dir/?' +
+      new URLSearchParams({ api: '1', destination: hotel.query }),
+    'button primary hotel-nav');
+  const copyButton = node('button', 'button hotel-copy', 'העתקת כתובת');
+  copyButton.type = 'button';
+  const status = node('span', 'hotel-copy-status');
+  status.setAttribute('role', 'status');
+  copyButton.addEventListener('click', async () => {
+    const text = (hotel.fullName || hotel.name) + ', ' + hotel.address;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      field.remove();
+    }
+    copyButton.textContent = copied ? 'הועתק ✓' : 'העתקת כתובת';
+    status.textContent = copied ? 'הכתובת הועתקה' : 'לא הצלחנו להעתיק — אפשר לסמן את הכתובת בכרטיס';
+    if (copied) setTimeout(() => { copyButton.textContent = 'העתקת כתובת'; }, 2500);
+  });
+  actions.append(nav, copyButton, status);
+  card.append(icon, copy, actions);
+  return card;
+}
+
+function renderHotelCards() {
+  document.querySelector('#hotel-card-home')?.replaceChildren(hotelCard('h2'));
+  document.querySelector('#hotel-card-bookings')?.replaceChildren(hotelCard('h3'));
+}
+
 function googleRoute(stops, mode = 'walking') {
   const params = new URLSearchParams({
     api: '1',
@@ -221,6 +277,22 @@ function renderMap(element, day) {
 }
 
 
+function ticketLinks() {
+  const wrap = node('div', 'ticket-links');
+  (window.concertTickets || []).forEach((src, index) => {
+    const link = node('a', 'ticket-link');
+    link.href = src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = node('img');
+    image.src = src;
+    image.alt = 'כרטיס ' + (index + 1) + ' להופעה';
+    image.loading = 'lazy';
+    link.append(image, node('span', '', '🎟 כרטיס ' + (index + 1) + ' — הקש להגדלה'));
+    wrap.append(link);
+  });
+  return wrap;
+}
 
 function openDay(day, trigger) {
   showDetail(day.title, dateFormat.format(new Date(day.date)), trigger);
@@ -243,6 +315,7 @@ function openDay(day, trigger) {
     const link = externalLink('Google Maps ↗', mapsSearch(stop.query), 'maps-link');
     link.setAttribute('aria-label', 'מפת ' + stop.name + ' ב־Google Maps');
     item.append(head, node('p', '', stop.note), link);
+    if (stop.tickets) item.append(ticketLinks());
     stops.append(item);
   }
   detailBody.append(intro, mapElement, mapCaption, node('h3', 'timeline-title', 'לוח זמנים'),
@@ -299,6 +372,7 @@ function openPlan(plan, trigger) {
     if (item.walkUrl) links.append(externalLink('הליכה מהמלון', item.walkUrl));
     if (item.url) links.append(externalLink(item.linkLabel || 'פתיחת הקישור', item.url));
     article.append(links);
+    if (item.tickets) article.append(ticketLinks());
     detailBody.append(article);
   }
 }
@@ -443,6 +517,7 @@ function renderNextUp() {
   banner.hidden = false;
 }
 
+renderHotelCards();
 renderDays();
 renderNextUp();
 setInterval(renderNextUp, 60000);
@@ -895,7 +970,8 @@ dialog.addEventListener('close', () => {
     });
     card.append(dismiss);
 
-    const anchor = document.querySelector('#next-up');
+    const anchor = document.querySelector('#hotel-card-home') ||
+      document.querySelector('#next-up');
     if (anchor) anchor.after(card);
     else document.querySelector('main')?.prepend(card);
     return card;

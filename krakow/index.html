@@ -25,11 +25,11 @@ svg { max-width: 100%; }
 .bottom-nav-icon svg { width: 22px; height: 22px; }
 .pine-accent svg { width: 132px; height: auto; display: block; }
 </style>
-<link rel="stylesheet" href="style.css?v=20261221d">
+<link rel="stylesheet" href="style.css?v=20261221e">
 <script defer src="assets/leaflet.js"></script>
-<script defer src="trip.js?v=20261221d"></script>
-<script defer src="itinerary.js?v=20261221d"></script>
-<script defer src="app.js?v=20261221d"></script>
+<script defer src="trip.js?v=20261221e"></script>
+<script defer src="itinerary.js?v=20261221e"></script>
+<script defer src="app.js?v=20261221e"></script>
 </head>
 <body>
 <a class="skip" href="#days">דילוג למסלולים</a>
@@ -59,6 +59,8 @@ svg { max-width: 100%; }
 
   <section id="next-up" class="next-up" aria-live="polite" hidden></section>
 
+  <section id="hotel-card-home" aria-label="המלון שלנו"></section>
+
   <div class="ornament-divider" aria-hidden="true">
     <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#f0c46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v3"/><rect x="9.5" y="5" width="5" height="3" rx="1"/><circle cx="12" cy="15" r="6.5"/><path d="M8.5 12.5c2 1.6 5 1.6 7 0"/></svg>
   </div>
@@ -79,6 +81,7 @@ svg { max-width: 100%; }
   <section id="discover" class="section" aria-labelledby="discover-title">
     <span id="plans"></span>
     <div class="section-head"><div><p class="eyebrow">יומן הטיול</p><h2 id="discover-title">הזמנות והמלצות</h2></div></div>
+    <div id="hotel-card-bookings" aria-label="המלון שלנו"></div>
     <div id="plan-grid" class="plan-grid"></div>
     <details class="photo-galleries"><summary>גלריות תמונות נוספות</summary>
       <div class="gallery-links">

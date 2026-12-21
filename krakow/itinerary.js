@@ -2,8 +2,10 @@
 // do not include flight records, confirmations, or booking identifiers.
 window.hotel = {
   name: 'המלון · Hotel Indigo',
-  address: 'Stradomska 25, Kraków',
-  query: 'Hotel Indigo Krakow - Wawel Castle, Stradomska 25, Kraków',
+  fullName: 'Hotel Indigo Krakow - Wawel Castle',
+  address: 'Stradomska 25, 31-068 Kraków, Poland',
+  stay: '21–25 בדצמבר 2026 · 4 לילות',
+  query: 'Hotel Indigo Krakow - Wawel Castle, Stradomska 25, 31-068 Kraków',
   lat: 50.051948, lng: 19.940517
 };
 const hotelStop = (time, note) => ({
