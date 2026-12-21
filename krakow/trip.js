@@ -45,35 +45,10 @@ window.trip = {
   ],
   shopping: [
     {
-      id: 'vintage-kazimierz',
-      title: 'קז׳ימייז׳ · רחוב Józefa וכיכר Wolnica',
-      details: 'אזור נעים לשיטוט בין חנויות וינטג׳, גלריות קטנות ובתי קפה. התחילו ברחוב Józefa וסיימו בכיכר Wolnica. ב־Inspiro יש פריטי וינטג׳ מעובדים מחדש; ב־None Concept יש וינטג׳ צרפתי, כולל מעילי עור. שימו לב: החנויות סגורות ב־24–27.12, אז וינטג׳ רק עד 23.12.',
-      url: 'https://www.corner.inc/place/pBJLzUQRe11L',
-      linkLabel: 'לפרטי None Concept Store',
-      places: [
-        { name: 'Inspiro Vintage Shop', category: 'shop', note: 'וינטג׳ ופריטי לבוש שעברו עיבוד מחדש ברחוב Józefa.', query: 'Inspiro Vintage Shop, Józefa 12, Kraków', lat: 50.05068, lng: 19.94411 },
-        { name: 'None Concept Store', category: 'shop', note: 'וינטג׳ צרפתי נבחר, כולל מעילי עור, בכיכר Wolnica.', query: 'None Concept Store, plac Wolnica 14, Kraków', lat: 50.0482, lng: 19.9436 }
-      ]
-    },
-    {
-      id: 'vintage-podgorze',
-      title: 'פודגוז׳ה · Kalwaryjska ו־Józefińska',
-      details: 'חצו את גשר Bernatka והמשיכו דרך Rynek Podgórski. ב־Bohema יש וינטג׳ וקונספט עצמאי, וב־Obcy w mojej szafie יש מבחר וינטג׳ ופריטים שעברו עיבוד מחדש.',
-      url: 'https://bohemavintage.com/kontakt/',
-      linkLabel: 'לפרטי Bohema Vintage',
-      places: [
-        { name: 'Bohema Vintage', category: 'shop', note: 'חנות קונספט עצמאית עם בגדי וינטג׳ בפודגוז׳ה.', query: 'Bohema Vintage, Kalwaryjska 32, Kraków', lat: 50.04231, lng: 19.94395 },
-        { name: 'Obcy w mojej szafie', category: 'shop', note: 'בגדי וינטג׳ ופריטים שעברו עיבוד מחדש ברחוב Józefińska.', query: 'Obcy w mojej szafie, Józefińska 17, Kraków', lat: 50.0458, lng: 19.9527 }
-      ]
-    },
-    {
       id: 'fashion-old-town',
       title: 'העיר העתיקה · Grodzka, כיכר השוק ו־Floriańska',
-      details: 'התחילו ב־Flyin’ Vintage ליד ואוול, המשיכו צפונה לאורך Grodzka אל Pasaż 13 עם AllSaints ו־Diesel, ואם נשאר זמן המשיכו לאורך Floriańska עד השער הפלוריאני.',
-      url: 'https://www.flyinvintage.pl/',
-      linkLabel: 'לאתר Flyin’ Vintage',
+      details: 'שוטטות צפונה לאורך Grodzka עם חנויות קטנות ובתי קפה, אל Pasaż 13 עם AllSaints ו־Diesel, ואם נשאר זמן המשיכו לאורך Floriańska עד השער הפלוריאני. חנויות סגורות ב־24–27.12 — לקנות עד 23.12.',
       places: [
-        { name: 'Flyin’ Vintage · Grodzka', category: 'shop', note: 'חנות בגדי וינטג׳ ליד ואוול, ברחוב Grodzka.', query: 'Flyin Vintage, Grodzka 61, Kraków', lat: 50.05608, lng: 19.93811 },
         { name: 'Pasaż 13 · AllSaints ומעדניית Delikatesy 13', category: 'shop', note: 'פסאז׳ מקורה בכיכר השוק עם AllSaints, Diesel ומעדנייה לשימורים ונקניקים.', query: 'Pasaż 13, Rynek Główny, Kraków', lat: 50.060495, lng: 19.937836 },
         { name: 'רחוב Floriańska · השער הפלוריאני', category: 'attraction', note: 'רחוב קניות ושיטוט בעיר העתיקה, שמוביל מהכיכר אל שער העיר ההיסטורי.', query: 'St. Florian’s Gate, Kraków', lat: 50.06517, lng: 19.94148 }
       ]
@@ -84,13 +59,6 @@ window.trip = {
       url: 'https://www.vitkac.com/pl/butiki/krakow',
       linkLabel: 'לרשימת הבוטיקים של Vitkac',
       places: [{ name: 'Pasaż 13 · AllSaints ומעדניית Delikatesy 13', category: 'shop', note: 'פסאז׳ מקורה בכיכר השוק עם AllSaints, Diesel ומעדנייה לשימורים ונקניקים.', query: 'Pasaż 13, Rynek Główny, Kraków', lat: 50.060495, lng: 19.937836 }]
-    },
-    {
-      title: 'IDEA FIX / Pavilon Vintage Classics',
-      details: 'Stradomska 11, בחצר הפנימית · כ־3 דקות הליכה מהמלון (הערכה). חנות קונספט עם מעצבים פולנים עצמאיים, אופנה אורבנית ואביזרים, לצד וינטג׳ שנבחר בקפידה.',
-      url: 'https://www.inyourpocket.com/poland/krakow/venues/idea-fix-concept-store',
-      linkLabel: 'לפרטי החנות',
-      places: [{ name: 'IDEA FIX / Pavilon Vintage Classics', category: 'shop', note: 'חנות קונספט עם מעצבים פולנים עצמאיים ווינטג׳ בחצר סמוך למלון.', query: 'IDEA FIX, Stradomska 11, Kraków', lat: 50.053302, lng: 19.939770 }]
     },
     {
       title: 'Delikatesy 13 · שימורי דגים ומוצרים לקחת',
@@ -112,16 +80,6 @@ window.trip = {
       url: 'https://www.starykleparz.com/o-nas.html',
       linkLabel: 'לאתר השוק',
       places: [{ name: 'Stary Kleparz', category: 'shop', note: 'שוק אוכל מקומי עם דוכני נקניקים, גבינות ודגים.', query: 'Stary Kleparz, Kraków', lat: 50.068, lng: 19.9435 }]
-    },
-    {
-      title: 'עוד וינטג׳ · Turnusy ו־Second Hand Second Life',
-      details: 'Turnusy הוא בוטיק וינטג׳ ב־Krakowska 26 בקז׳ימייז׳ (יש גם סניף ב־Smoleńsk 15), ו־Second Hand Second Life ב־Karmelicka 43. שעות החג לא אומתו — לכוון ל־21–23.12, לפני סגירת החנויות ב־24–27.12.',
-      url: 'https://www.instagram.com/reel/DhDYNxho4Bs/',
-      linkLabel: 'לריל על Turnusy',
-      places: [
-        { name: 'Turnusy', category: 'shop', note: 'בוטיק וינטג׳ בקז׳ימייז׳, Krakowska 26.', query: 'Turnusy, Krakowska 26, Kraków', lat: 50.04977, lng: 19.94302 },
-        { name: 'Second Hand Second Life', category: 'shop', note: 'חנות יד שנייה ב־Karmelicka 43.', query: 'Second Hand Second Life, Karmelicka 43, Kraków', lat: 50.06764, lng: 19.92854 }
-      ]
     }
   ],
   recommendations: [{
@@ -158,7 +116,7 @@ window.trip = {
     ]
   }, {
     title: 'שוטטות בקז׳ימייז׳ ופודגוז׳ה',
-    details: 'המסלול האהוב עליכם: Józefa ו־Miodowa עם וינטג׳ ובתי קפה, Szeroka הרחבה, חצייה בגשר Bernatka לפודגוז׳ה, Rynek Podgórski וחנויות Kalwaryjska. בלי כרטיסים ובלי שעות — פשוט ללכת, לעצור לאוכל ולקניות עד 23.12.',
+    details: 'המסלול האהוב עליכם: Józefa ו־Miodowa עם גלריות קטנות ובתי קפה, Szeroka הרחבה, חצייה בגשר Bernatka לפודגוז׳ה, Rynek Podgórski וחנויות Kalwaryjska. בלי כרטיסים ובלי שעות — פשוט ללכת, לעצור לאוכל ולקניות עד 23.12.',
     places: [
       { name: 'רחוב Szeroka', category: 'attraction', note: 'הרחוב הרחב של קז׳ימייז׳, בתי קפה ומסעדות.', query: 'Szeroka, Kraków', lat: 50.05273, lng: 19.94823 },
       { name: 'גשר Bernatka', category: 'attraction', note: 'גשר הולכי רגל מעל הוויסלה לקז׳ימייז׳–פודגוז׳ה.', query: 'Father Bernatek Footbridge, Kraków', lat: 50.04681, lng: 19.94785 },
@@ -516,13 +474,13 @@ window.trip = {
       {
         "title": "Kolanko No 6",
         "day": "רביעי",
-        "details": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב הוינטג׳. שעות חג לא אומתו.",
+        "details": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב קז׳ימייז׳. שעות חג לא אומתו.",
         "query": "Kolanko No 6, Józefa 17, Kraków",
         "places": [
           {
             "name": "Kolanko No 6",
             "category": "sweets",
-            "note": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב הוינטג׳. שעות חג לא אומתו.",
+            "note": "ארוחת בוקר פופולרית ברחוב Józefa 17, באמצע סיבוב קז׳ימייז׳. שעות חג לא אומתו.",
             "query": "Kolanko No 6, Józefa 17, Kraków",
             "lat": 50.050961,
             "lng": 19.946143
@@ -683,22 +641,6 @@ window.trip = {
         "linkLabel": "לאתר"
       },
       {
-        "title": "Thrifty · וינטג׳",
-        "day": "רביעי",
-        "details": "חנות יד שנייה ב־Kalwaryjska 40 בפודגוז׳ה, פתוחה עד 20:00. להמשיך את סיבוב הוינטג׳ מעבר לגשר. עד 23.12.",
-        "query": "Thrifty Second Hand, Kalwaryjska 40, Kraków",
-        "places": [
-          {
-            "name": "Thrifty",
-            "category": "shopping",
-            "note": "חנות יד שנייה ב־Kalwaryjska 40 בפודגוז׳ה, פתוחה עד 20:00. להמשיך את סיבוב הוינטג׳ מעבר לגשר. עד 23.12.",
-            "query": "Thrifty Second Hand, Kalwaryjska 40, Kraków",
-            "lat": 50.041961,
-            "lng": 19.943033
-          }
-        ]
-      },
-      {
         "title": "Hala Lipowa וגרפיטי זבלוצ׳ה",
         "day": "רביעי",
         "details": "אולם אוכל ותרבות ב־Lipowa 4D וסביבו גרפיטי של זבלוצ׳ה/פודגוז׳ה — שוטטות אחרונה אם נשאר כוח. שעות חג לא אומתו.",
@@ -713,6 +655,184 @@ window.trip = {
             "lng": 19.960571
           }
         ]
+      },
+      {
+            "title": "Nōkna the Store · עיצוב פולני",
+            "day": "שלישי / רביעי",
+            "details": "קונספט סטור של מותגי עיצוב פולניים ואירופיים נבחרים, מתנות, תה/קפה ופריטים קטנים — בדיוק לשוטטות ולחיפוש מתנות, שתי דקות מהכיכר. ב׳–ד׳ 11:00–20:00; שעות 23.12 עשויות להשתנות לפני החג. Stolarska 6, Kraków · כ־15 דקות הליכה מהמלון (הערכה).",
+            "query": "Nōkna the Store, Stolarska 6, Kraków",
+            "places": [
+                  {
+                        "name": "Nōkna the Store",
+                        "category": "shopping",
+                        "note": "קונספט סטור של מותגי עיצוב פולניים ואירופיים נבחרים, מתנות, תה/קפה ופריטים קטנים — בדיוק לשוטטות ולחיפוש מתנות, שתי דקות מהכיכר. ב׳–ד׳ 11:00–20:00; שעות 23.12 עשויות להשתנות לפני החג. Stolarska 6, Kraków · כ־15 דקות הליכה מהמלון (הערכה).",
+                        "query": "Nōkna the Store, Stolarska 6, Kraków",
+                        "lat": 50.060537,
+                        "lng": 19.939487
+                  }
+            ],
+            "url": "https://www.instagram.com/nokna_the_store/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Hello Handmade · מלאכת יד פולנית",
+            "day": "שלישי / רביעי",
+            "details": "מתנות ומלאכת יד של יוצרים פולנים: ספלי קרמיקה, תכשיטים בעבודת יד, גלויות וסיכות. מזכרות איכותיות בלי תחושת חנות מגנטים, על מסלול Floriańska. ב׳–ד׳ 11:00–19:00. Floriańska 20, Kraków · כ־20 דקות הליכה מהמלון (הערכה).",
+            "query": "Hello Handmade, Floriańska 20, Kraków",
+            "places": [
+                  {
+                        "name": "Hello Handmade",
+                        "category": "shopping",
+                        "note": "מתנות ומלאכת יד של יוצרים פולנים: ספלי קרמיקה, תכשיטים בעבודת יד, גלויות וסיכות. מזכרות איכותיות בלי תחושת חנות מגנטים, על מסלול Floriańska. ב׳–ד׳ 11:00–19:00. Floriańska 20, Kraków · כ־20 דקות הליכה מהמלון (הערכה).",
+                        "query": "Hello Handmade, Floriańska 20, Kraków",
+                        "lat": 50.063304,
+                        "lng": 19.940132
+                  }
+            ],
+            "url": "http://hellohandmade.pl/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Cepelia · אמנות עממית ב־Sukiennice",
+            "day": "שלישי / רביעי",
+            "details": "רשת אמנות עממית פולנית ותיקה בתוך אולם הבדים: קופסאות עץ מצוירות, קרמיקה בסגנון בולסלביץ, רקמה, קישוטי חג מצוירים ותכשיטי ענבר וכסף, במחירים מסומנים. הדוכנים בקומת הקרקע בערך 10:00–18:00, לכל דוכן שעות משלו. Sukiennice, Rynek Główny 1-3, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+            "query": "Cepelia, Sukiennice, Rynek Główny 1-3, Kraków",
+            "places": [
+                  {
+                        "name": "Cepelia",
+                        "category": "shopping",
+                        "note": "רשת אמנות עממית פולנית ותיקה בתוך אולם הבדים: קופסאות עץ מצוירות, קרמיקה בסגנון בולסלביץ, רקמה, קישוטי חג מצוירים ותכשיטי ענבר וכסף, במחירים מסומנים. הדוכנים בקומת הקרקע בערך 10:00–18:00, לכל דוכן שעות משלו. Sukiennice, Rynek Główny 1-3, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+                        "query": "Cepelia, Sukiennice, Rynek Główny 1-3, Kraków",
+                        "lat": 50.061694,
+                        "lng": 19.937341
+                  }
+            ],
+            "url": "http://cepelia.pl/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Ceramika Bolesławiecka · קרמיקה ליד המלון",
+            "day": "שני–רביעי",
+            "details": "כלי חרס מצוירים בעבודת יד מבולסלביץ, ממנופקטורה משפחתית — וזה ברחוב Stradomska, כמה דלתות מהמלון, אז קל להניח קניות כבדות/שבירות. ב׳–ד׳ 11:00–20:00. Stradomska 15, Kraków · כ־2 דקות הליכה מהמלון (הערכה).",
+            "query": "Ceramika Bolesławiecka, Stradomska 15, Kraków",
+            "places": [
+                  {
+                        "name": "Ceramika Bolesławiecka",
+                        "category": "shopping",
+                        "note": "כלי חרס מצוירים בעבודת יד מבולסלביץ, ממנופקטורה משפחתית — וזה ברחוב Stradomska, כמה דלתות מהמלון, אז קל להניח קניות כבדות/שבירות. ב׳–ד׳ 11:00–20:00. Stradomska 15, Kraków · כ־2 דקות הליכה מהמלון (הערכה).",
+                        "query": "Ceramika Bolesławiecka, Stradomska 15, Kraków",
+                        "lat": 50.052784,
+                        "lng": 19.940014
+                  }
+            ],
+            "url": "https://www.andyceramika.pl/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Galeria Kazimierz · קניון בהליכה",
+            "day": "שני–רביעי",
+            "details": "קניון במרחק הליכה מקז׳ימייז׳: Zara, H&M, Reserved, Empik, Sephora ו־Carrefour Premium. בניגוד ל־Bonarka, לא צריך נסיעה מיוחדת — משתלב ביום שוטטות. ב׳–ד׳ 10:00–21:00, סגור 24.12. Podgórska 34, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+            "query": "Galeria Kazimierz, Podgórska 34, Kraków",
+            "places": [
+                  {
+                        "name": "Galeria Kazimierz",
+                        "category": "shopping",
+                        "note": "קניון במרחק הליכה מקז׳ימייז׳: Zara, H&M, Reserved, Empik, Sephora ו־Carrefour Premium. בניגוד ל־Bonarka, לא צריך נסיעה מיוחדת — משתלב ביום שוטטות. ב׳–ד׳ 10:00–21:00, סגור 24.12. Podgórska 34, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+                        "query": "Galeria Kazimierz, Podgórska 34, Kraków",
+                        "lat": 50.053414,
+                        "lng": 19.955718
+                  }
+            ],
+            "url": "https://www.galeriakazimierz.pl/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Unikke Design · תכשיטי מעצבים פולנים",
+            "day": "רביעי",
+            "details": "מותג קרקובי מקומי מאז 2011, מעוצב ומושלם בסדנה שלו, לצד מותגי תכשיטים פולניים מוזמנים מכל המדינה. עצירת מתנה מקורית ברחוב Józefa. ב׳–ד׳ 11:00–19:00; שעות חג לא אומתו. Józefa 6, Kraków · כ־4 דקות הליכה מהמלון (הערכה).",
+            "query": "Unikke Design, Józefa 6, Kraków",
+            "places": [
+                  {
+                        "name": "Unikke Design",
+                        "category": "shopping",
+                        "note": "מותג קרקובי מקומי מאז 2011, מעוצב ומושלם בסדנה שלו, לצד מותגי תכשיטים פולניים מוזמנים מכל המדינה. עצירת מתנה מקורית ברחוב Józefa. ב׳–ד׳ 11:00–19:00; שעות חג לא אומתו. Józefa 6, Kraków · כ־4 דקות הליכה מהמלון (הערכה).",
+                        "query": "Unikke Design, Józefa 6, Kraków",
+                        "lat": 50.050456,
+                        "lng": 19.943371
+                  }
+            ],
+            "url": "https://www.unikkedesign.com/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "AS Ćmielów · פורצלן פולני",
+            "day": "שלישי / רביעי",
+            "details": "פסלוני פורצלן וכוסות יוקרה בעבודת יד ממפעל Ćmielów — מתנה פולנית מובחנת ואיכותית בין העיר העתיקה לקז׳ימייז׳. ב׳–ד׳ 10:00–18:00. Morsztynowska 1, Kraków · כ־14 דקות הליכה מהמלון (הערכה).",
+            "query": "AS Ćmielów, Morsztynowska 1, Kraków",
+            "places": [
+                  {
+                        "name": "AS Ćmielów",
+                        "category": "shopping",
+                        "note": "פסלוני פורצלן וכוסות יוקרה בעבודת יד ממפעל Ćmielów — מתנה פולנית מובחנת ואיכותית בין העיר העתיקה לקז׳ימייז׳. ב׳–ד׳ 10:00–18:00. Morsztynowska 1, Kraków · כ־14 דקות הליכה מהמלון (הערכה).",
+                        "query": "AS Ćmielów, Morsztynowska 1, Kraków",
+                        "lat": 50.058791,
+                        "lng": 19.94738
+                  }
+            ],
+            "url": "https://www.facebook.com/cmielowsklepkrakow/",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "Empik Rynek · ספרים ומתנות",
+            "day": "שלישי / רביעי",
+            "details": "ספרים חדשים (בעיקר פולנית, עם מדור אנגלי קטן), מגזינים, מוזיקה ומתנות, באתר שבו פועלת חנות ספרים מאז 1610. פתוח מאוחר: ב׳–ד׳ 09:00–21:00. Rynek Główny 23, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+            "query": "Empik Rynek, Rynek Główny 23, Kraków",
+            "places": [
+                  {
+                        "name": "Empik Rynek",
+                        "category": "shopping",
+                        "note": "ספרים חדשים (בעיקר פולנית, עם מדור אנגלי קטן), מגזינים, מוזיקה ומתנות, באתר שבו פועלת חנות ספרים מאז 1610. פתוח מאוחר: ב׳–ד׳ 09:00–21:00. Rynek Główny 23, Kraków · כ־17 דקות הליכה מהמלון (הערכה).",
+                        "query": "Empik Rynek, Rynek Główny 23, Kraków",
+                        "lat": 50.061097,
+                        "lng": 19.936052
+                  }
+            ],
+            "url": "https://www.empik.com/salony-empik/krakow/krakow-rynek,12088,e",
+            "linkLabel": "לאתר / לעמוד"
+      },
+      {
+            "title": "E.Wedel · שוקולד פולני",
+            "day": "שלישי / רביעי",
+            "details": "בית השוקולד הקלאסי של פולין מאז 1851: טורצ׳יק מעוטר בעבודת יד, פרלינים וקופסאות מתנה, וגם שוקו חם בחצר מימי הביניים — קניות והפסקת אוכל יחד. ב׳–ד׳ 09:00–22:00. Rynek Główny 46, Kraków · כ־18 דקות הליכה מהמלון (הערכה).",
+            "query": "E.Wedel, Rynek Główny 46, Kraków",
+            "places": [
+                  {
+                        "name": "E.Wedel",
+                        "category": "shopping",
+                        "note": "בית השוקולד הקלאסי של פולין מאז 1851: טורצ׳יק מעוטר בעבודת יד, פרלינים וקופסאות מתנה, וגם שוקו חם בחצר מימי הביניים — קניות והפסקת אוכל יחד. ב׳–ד׳ 09:00–22:00. Rynek Główny 46, Kraków · כ־18 דקות הליכה מהמלון (הערכה).",
+                        "query": "E.Wedel, Rynek Główny 46, Kraków",
+                        "lat": 50.06224,
+                        "lng": 19.93884
+                  }
+            ]
+      },
+      {
+            "title": "Ziaja dla Ciebie · קוסמטיקה פולנית",
+            "day": "שלישי / רביעי",
+            "details": "חנות עצמאית של Ziaja, מותג הקוסמטיקה הפולני המוכר — להצטייד במתנות טיפוח פולניות בלי קניון. שימו לב לסגירה מוקדמת: ב׳–ד׳ 09:00–17:00. Lubicz 32, Kraków · כ־27 דקות הליכה מהמלון (הערכה).",
+            "query": "Ziaja dla Ciebie, Lubicz 32, Kraków",
+            "places": [
+                  {
+                        "name": "Ziaja dla Ciebie",
+                        "category": "shopping",
+                        "note": "חנות עצמאית של Ziaja, מותג הקוסמטיקה הפולני המוכר — להצטייד במתנות טיפוח פולניות בלי קניון. שימו לב לסגירה מוקדמת: ב׳–ד׳ 09:00–17:00. Lubicz 32, Kraków · כ־27 דקות הליכה מהמלון (הערכה).",
+                        "query": "Ziaja dla Ciebie, Lubicz 32, Kraków",
+                        "lat": 50.065298,
+                        "lng": 19.952634
+                  }
+            ],
+            "url": "http://www.ziaja.com/",
+            "linkLabel": "לאתר / לעמוד"
       }
     ]
   },
