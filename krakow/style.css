@@ -850,3 +850,8 @@ svg { max-width: 100%; }
 .reel-places a { display: inline-flex; align-items: center; min-height: 44px; }
 .place-google { display: inline-flex; align-items: center; min-height: 44px; }
 .maps-link { min-height: 44px; }
+
+.ticket-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ticket-link{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:12px;padding:8px;text-align:center;font-weight:700}
+.ticket-link img{width:100%;height:auto;display:block;border-radius:6px}
+.ticket-link span{display:block;padding:8px 4px 4px;color:#222}

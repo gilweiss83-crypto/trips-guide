@@ -220,6 +220,24 @@ function renderMap(element, day) {
     { padding: [27, 27], maxZoom: 16 });
 }
 
+
+function ticketLinks() {
+  const wrap = node('div', 'ticket-links');
+  (window.concertTickets || []).forEach((src, index) => {
+    const link = node('a', 'ticket-link');
+    link.href = src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = node('img');
+    image.src = src;
+    image.alt = 'כרטיס ' + (index + 1) + ' להופעה';
+    image.loading = 'lazy';
+    link.append(image, node('span', '', '🎟 כרטיס ' + (index + 1) + ' — הקש להגדלה'));
+    wrap.append(link);
+  });
+  return wrap;
+}
+
 function openDay(day, trigger) {
   showDetail(day.title, dateFormat.format(new Date(day.date)), trigger);
   const intro = node('p', 'detail-intro', day.subtitle);
@@ -241,6 +259,7 @@ function openDay(day, trigger) {
     const link = externalLink('Google Maps ↗', mapsSearch(stop.query), 'maps-link');
     link.setAttribute('aria-label', 'מפת ' + stop.name + ' ב־Google Maps');
     item.append(head, node('p', '', stop.note), link);
+    if (stop.tickets) item.append(ticketLinks());
     stops.append(item);
   }
   detailBody.append(intro, mapElement, mapCaption, node('h3', 'timeline-title', 'לוח זמנים'),
@@ -297,6 +316,7 @@ function openPlan(plan, trigger) {
     if (item.walkUrl) links.append(externalLink('הליכה מהמלון', item.walkUrl));
     if (item.url) links.append(externalLink(item.linkLabel || 'פתיחת הקישור', item.url));
     article.append(links);
+    if (item.tickets) article.append(ticketLinks());
     detailBody.append(article);
   }
 }
