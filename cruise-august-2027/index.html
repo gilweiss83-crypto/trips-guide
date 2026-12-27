@@ -35,10 +35,7 @@ td.ship{font-weight:700;white-space:nowrap}
 .yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.card.top{border:2px solid var(--accent)}
 .card h3{margin:0 0 2px;font-size:19px}
-.tag{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;
-  padding:1px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px}
 .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
 .route{margin:0 0 10px}
 .shipwords{margin:0 0 10px}
@@ -52,7 +49,6 @@ dt{color:var(--muted)}dd{margin:0;font-weight:600}
 .links a.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .detail{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px;scroll-margin-top:12px}
-.detail.top{border:2px solid var(--accent)}
 .detail summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
   gap:12px;min-height:56px;padding:14px 18px;font-weight:700;font-size:17px}
 .detail summary::-webkit-details-marker{display:none}
@@ -73,7 +69,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 .decide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
 .decide p{margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .decide p:last-child{border-bottom:0;padding-bottom:4px}
-.final{background:var(--surface2);border:2px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+.final{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
 .final p{margin:6px 0}
 .small{color:var(--muted);font-size:13.5px}
 @media (max-width:820px){ .tablewrap{display:none} h1{font-size:24px} }
@@ -106,8 +102,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 <h2>כל אפשרות בקצרה</h2>
 <div class="cards">
 
-<article class="card top">
-<span class="tag">הבחירה המועדפת</span>
+<article class="card">
 <h3 dir="ltr">Sun Princess · 2024</h3>
 <p class="meta">ראשון 15.8 – ראשון 22.8 · 7 לילות · ברצלונה ← רומא</p>
 <p class="route">ברצלונה ← יום ים ← מרסיי ← אז׳קסיו ← גנואה ← לה ספציה (לילה בנמל) ← רומא</p>
@@ -212,8 +207,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 <h2>פירוט מלא לכל אפשרות</h2>
 <p class="sub">לחצו על אפשרות כדי לפתוח: נתוני האנייה, מסלול יום־יום עם המלצה לכל נמל, מה יש על הסירה, מה כלול ומה לא, סרטון וקישורים רשמיים.</p>
 
-<details class="detail top" id="sun">
-<summary><span><span dir="ltr">1 · Sun Princess</span><span class="when">ראשון 15.8 – ראשון 22.8 · ברצלונה ← רומא · הבחירה המועדפת</span></span><span class="chev">▾</span></summary>
+<details class="detail" id="sun">
+<summary><span><span dir="ltr">1 · Sun Princess</span><span class="when">ראשון 15.8 – ראשון 22.8 · ברצלונה ← רומא</span></span><span class="chev">▾</span></summary>
 <div class="detail-body">
 <h4>נתוני האנייה</h4>
 <dl>
@@ -488,10 +483,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 <p>מסלול יווני־קרואטי חלומי ← <b dir="ltr">Norwegian Gem</b></p>
 </div>
 
-<h2>הבחירה המועדפת</h2>
+<h2>הצעד הבא</h2>
 <div class="final">
-<p><b>הבחירה המועדפת: <span dir="ltr">Sun Princess</span> ב־15.8</b> — זמן נמל ארוך ולא לחוץ, אנייה חדשה, בלי tender.</p>
-<p>אם אטרקציות לילדים חשובות יותר — <span dir="ltr">Mariner of the Seas</span> ב־6.8. אם רוגע לסבים ולילה בנאפולי — <span dir="ltr">Oosterdam</span> ב־14.8.</p>
+<p>אם זמן נמל ארוך ולא לחוץ ואנייה חדשה בלי tender חשובים יותר — <span dir="ltr">Sun Princess</span> ב־15.8. אם אטרקציות לילדים חשובות יותר — <span dir="ltr">Mariner of the Seas</span> ב־6.8. אם רוגע לסבים ולילה בנאפולי — <span dir="ltr">Oosterdam</span> ב־14.8.</p>
 <p>הצעד המעשי: הצעות כתובות מקבילות לשלוש — Sun Princess, Mariner ו־Oosterdam — ב־3 חדרים זוגיים וגם quad+double, ל־6 ול־7, כולל טיפים, טיסות, מלון והעברות. ושאלה אחת פתוחה: היחיד מצטרף?</p>
 </div>
 
