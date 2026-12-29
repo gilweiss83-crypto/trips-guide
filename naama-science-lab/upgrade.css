@@ -1,0 +1,43 @@
+.quick{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--aqua);font-weight:700;font-size:17px;text-decoration:none;min-height:44px;width:fit-content;margin:9px auto 0;padding:4px 12px;border-radius:14px}
+.quick:hover,.quick:focus-visible{background:#272d56;text-decoration:underline}.quick svg{color:#ffce45;width:20px}
+.shortcuts{margin-top:0}
+.notecard{padding:8px 13px 0;margin:12px 6px 0;border-color:#6976a0;font-size:16px;direction:rtl}
+.notecard summary{min-height:44px;color:#a3faf7;text-align:center}.notecard p{padding:4px 1px 10px}
+.round,.labAction{min-height:44px}
+.panel article{min-width:0}
+body[data-mode=day]{--soft:var(--slate-11);color-scheme:light;background-color:var(--slate-2);color:var(--slate-12)}
+[data-mode=day].game{background:linear-gradient(140deg,var(--iris-3),var(--slate-2))}
+[data-mode=day] :is(.splash,header,aside,.reply){color:#fff;--soft:#e3e8ff}
+[data-mode=day] .game header,[data-mode=day].game header{background:#10153e}
+[data-mode=day] .scene:after{background:linear-gradient(transparent 86%,var(--slate-2))}
+[data-mode=day] .map{padding-top:23px}
+[data-mode=day] .room{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 15%,white),white);border-color:color-mix(in srgb,var(--c) 45%,#444b70);box-shadow:0 4px 0 var(--slate-5)}
+[data-mode=day] :is(.room small,.foot,.foot .link,.roomtitle,.panel>.row b){color:var(--slate-12)}
+[data-mode=day] .foot .ico{color:var(--iris-11)}
+[data-mode=day] :is(.panel,dialog){background:white;color:var(--slate-12);box-shadow:0 10px 38px #19294a15;border:1px solid var(--slate-6)}
+[data-mode=day] :is(.opt,.piece,.field,input,.minor,dialog .round){color:var(--slate-12);background:var(--slate-2);border-color:var(--slate-7);box-shadow:none}
+[data-mode=day] :is(.piece.chosen,.opt.yes){background:var(--teal-3);border-color:var(--teal-11)}
+[data-mode=day] .opt.no{background:var(--amber-3);border-color:var(--amber-11)}
+[data-mode=day] :is(.opt,.piece):enabled:hover{border-color:var(--iris-9)}
+[data-mode=day] :is(.guide,.tip,.tip svg,dialog h2,dialog a,.finish h1,#feedback .link,#feedback .link svg){color:var(--iris-11)}
+[data-mode=day] .tip{background:var(--iris-3)}
+[data-mode=day] .term{color:white}
+[data-mode=day] .finish .right{color:var(--teal-11)}
+[data-mode=day] :is(#validation,.finish .wrong){color:#934417}
+[data-mode=day] .track i{background:var(--slate-5)}[data-mode=day] .track .won{background:var(--teal-10)}[data-mode=day] .track .lost{background:#ce5027}[data-mode=day] .track .here{background:var(--iris-9)}
+[data-mode=day] .panel :focus-visible:not(#prompt){outline-color:var(--iris-10)}
+@media(max-width:700px){
+.title{padding-bottom:12px}.quick{margin-top:3px;font-size:16px}.shortcuts{gap:3vw}
+[data-mode=day] .scene:after{background:linear-gradient(transparent 53%,#040627 90%)}
+[data-mode=day] .splash{border-radius:0 0 25px 25px}
+aside{flex-wrap:wrap;gap:4px 12px}.notecard{width:100%;margin:0 8px;padding:0;border:0}.notecard summary{padding:8px}
+aside:has(.avatar) .notecard{width:auto;margin-inline-start:auto}
+aside:has(.avatar) .notecard[open]{width:100%}
+[data-mode=day] aside:has(.avatar){background:var(--iris-3);padding:6px}
+[data-mode=day] aside:has(.avatar) :is(.meta,.notecard,.notecard summary){color:var(--iris-12)}
+.tools{gap:6px}.game .brand svg{display:none}.game .brand{font-size:18px}
+.game .round{width:40px}.tools .xp{font-size:14px;padding-inline:6px}
+.game header{padding-inline:3%}.round svg{flex:none}.game .tools{gap:5px}.game .xp .ico{width:17px}
+}
+@media(max-width:375px){.game .tools{gap:4px}.game .round{width:37px}.game .brand{font-size:16px}.game .xp{font-size:13px}.meta small{display:none}.notecard summary{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.task article{animation:inquestion .22s ease-out}@keyframes inquestion{from{opacity:.65;transform:translateY(7px)}}}

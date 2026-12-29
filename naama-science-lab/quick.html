@@ -1,0 +1,156 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>מעבדת בזק | שלוש שאלות במדעים</title><link rel="stylesheet" href="ui.css"><style>
+
+*{box-sizing:border-box}
+body{font:18px/1.5 Arial,sans-serif;margin:0;background:var(--slate-2);color:var(--slate-12);min-height:100svh}
+main.container{max-width:1060px;padding:0 22px 40px}
+header,.line,.logo,button,.answer,.points{display:flex;align-items:center;gap:10px}
+header,.line{justify-content:space-between;flex-wrap:wrap}
+header{padding-block:26px 34px}.logo{font-size:23px;font-weight:900;letter-spacing:-.7px}.logo b{display:grid;place-items:center;width:44px;height:44px;background:#4535c8;color:white;border-radius:13px;transform:rotate(6deg)}
+button{font:inherit;font-weight:700;cursor:pointer;background:var(--slate-1);color:inherit;border:1px solid var(--slate-7);min-height:48px;border-radius:14px;padding:10px 15px;justify-content:center}
+button:focus-visible{outline:3px solid var(--iris-11);outline-offset:4px}
+button:disabled{cursor:default}
+svg{flex:none}svg path{stroke-width:2}
+#theme{font-size:16px}.light .day,.dark .night{display:none}
+.cover{background:#02052b;border-radius:28px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;min-height:265px;padding:30px 5%}
+.cover:before{content:'';position:absolute;inset:0;background:url(lab.webp) no-repeat left 43% / 79% auto}
+.cover div{position:relative;width:52%}.cover span{color:#c8ff4a;font-weight:bold;display:flex;gap:6px}
+h1{margin:4px 0 6px;font-size:clamp(36px,5vw,58px);letter-spacing:-1.6px;line-height:1.1}
+p{margin:0}.cover p{color:#eeedff}.row{margin-top:6px}
+.panel{height:100%;border-radius:24px;border:1px solid var(--slate-6);padding:clamp(17px,3.4vw,32px);background:var(--slate-1)}
+h2{font-size:clamp(22px,3vw,27px);line-height:1.36;margin:16px 0 20px;outline:none}
+.line{font-weight:700;color:var(--iris-11);font-size:16px}
+.points{gap:4px}
+.steps{display:flex;gap:6px}.steps i{height:10px;width:22px;border-radius:6px;background:var(--slate-6)}.steps .active{background:var(--iris-9)}.steps .yes{background:var(--teal-9)}.steps .miss{background:var(--amber-9)}
+.answer{width:100%;text-align:start;justify-content:start;margin-top:10px;background:var(--slate-2);padding:10px 13px;gap:14px}
+.answer b{color:var(--iris-11);background:var(--iris-3);min-width:32px;border-radius:9px;text-align:center;padding-block:3px}
+.answer.correct{border-color:var(--teal-9);background:var(--teal-3)}.answer.bad{border-color:var(--amber-9);background:var(--amber-3)}
+#feedback:not(:empty){margin-top:16px}#next{background:#493bd4;color:#fff;width:100%;margin-top:18px;border-color:transparent}
+[hidden]{display:none!important}.tips{background:var(--iris-3);border-color:transparent;color:var(--iris-12)}.tips h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:22px}.tips p{margin-bottom:18px}
+details{padding-block:15px;border-top:1px solid var(--iris-7)}summary{font-weight:bold;cursor:pointer;padding-block:9px}details p{margin:12px 0 0}
+footer{color:var(--slate-11);font-size:15px;margin-top:22px}
+@media(hover:hover){button:enabled:hover{border-color:var(--iris-9);background:var(--iris-3)}#next:enabled:hover{background:#3627bb}}
+@media(max-width:767px){main.container{padding-inline:14px}header{padding:14px 2px 18px}.cover{padding:21px 5%;min-height:202px}.cover div{width:57%}.cover:before{background-size:auto 103%;background-position:left 39%;mask-image:linear-gradient(to right,#000 30%,transparent 52%)}.cover p{font-size:16px}.cover span{font-size:15px}h1{font-size:33px}.logo{font-size:19px}.row{margin-top:0}.answer{font-size:17px}#theme{padding-inline:10px}}
+@media(max-width:420px){.cover:before{background-size:92% auto;background-position:left 38%}.cover{min-height:170px}.cover p{font-size:15px}.logo{gap:6px}.cover div{width:56%}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="light"><main class="container"><header><a class="logo" style="color:inherit;text-decoration:none" href="./" aria-label="חזרה למשחק המלא"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg></b>מעבדת בזק</a><button id="theme"><span class="night"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg></span><span class="day"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg></span><span id="themeLabel">מצב כהה</span></button></header>
+<section class="cover"><div><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg> מדעים לכיתה ז׳</span><h1>אתגר מיאו</h1><p>שלוש שאלות קצרות על נפח, מסה ואוויר. כמה תצליחו לפתור?</p></div></section>
+<div class="row g-3"><div class="col-12 col-md-8"><section class="panel"><div class="line"><span id="stage"></span><div class="steps" aria-hidden="true"></div><span class="points"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg> <span id="pts"></span></span></div>
+<h2 id="question" tabindex="-1"></h2><div id="choices"></div><div role="status" id="feedback"></div><button id="next" hidden>המשך</button></section></div>
+<div class="col-12 col-md-4"><aside class="panel tips"><h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg> פנקס המעבדה</h2><p>צריכים רמז? פתחו את הכלל המתאים לשאלה.</p>
+<details><summary>מדידת נפח</summary><p>כשמשקיעים אבן במשורה, ההפרש בין הקריאה הסופית להתחלתית שווה לנפח האבן. מ״ל אחד שווה לסמ״ק אחד.</p></details>
+<details><summary>המרת מסה</summary><p>קילוגרם אחד שווה לאלף גרם. במעבר מקילוגרמים לגרמים מכפילים באלף.</p></details>
+<details><summary>הרכב האוויר</summary><p>באוויר יבש יש כ־78% חנקן, כ־21% חמצן וכ־1% גזים אחרים.</p></details></aside></div></div>
+<footer><a style="color:var(--iris-11);font-weight:bold;display:inline-flex;padding:10px" href="./">חזרה למשחק המלא</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const qs=[['אבן שקעה כולה במשורה. המפלס עלה מ־40 ל־75 מ״ל. מה נפח האבן?',['75 סמ״ק','35 סמ״ק','115 סמ״ק'],1,'מחסרים 40 מ־75 ומקבלים 35 מ״ל, שהם 35 סמ״ק.'],['מסת הרובוט היא 0.35 ק״ג. כמה גרם הם?',['350 גרם','35 גרם','3,500 גרם'],0,'מכפילים 0.35 באלף ומקבלים 350 גרם.'],['מהו הגז הנפוץ ביותר באוויר היבש?',['חמצן','פחמן דו־חמצני','חנקן'],2,'חנקן מהווה כ־78% מנפח האוויר היבש.']];
+const results=[];
+el('theme').onclick=()=>{let dark=document.body.classList.toggle('dark');document.body.classList.toggle('light',!dark);el('themeLabel').textContent=dark?'מצב בהיר':'מצב כהה'};
+function restoreMode(){try{if(localStorage.getItem('lab7-mode')==='dark')el('theme').click()}catch{}}
+restoreMode();el('theme').addEventListener('click',()=>{try{localStorage.setItem('lab7-mode',document.body.className)}catch{}})
+function statusLine(){el('pts').textContent=results.filter(Boolean).length+' מתוך 3';document.querySelector('.steps').innerHTML=qs.map((q,i)=>'<i class="'+(results[i]===true?'yes':results[i]===false?'miss':i===results.length?'active':'')+'"></i>').join('')}
+function render(focus=true){
+ let i=results.length,done=i===3;statusLine();el('feedback').textContent='';el('stage').textContent=done?'סיכום האתגר':'שאלה '+(i+1)+' מתוך 3';el('choices').replaceChildren();el('next').hidden=!done;
+ el('question').textContent=done?(results.every(Boolean)?'כל התשובות נכונות!':'סיימתם! הנה הכללים לחזרה'):qs[i][0];
+ if(focus)el('question').focus();
+ if(done){el('next').textContent='לסיבוב נוסף';el('feedback').textContent=qs.filter((q,i)=>!results[i]).map(q=>q[3]).join(' ');return}
+ let [q,options,ok,why]=qs[i];options.forEach((opt,j)=>{
+ let b=document.createElement('button');b.className='answer';b.innerHTML='<b>'+'אבג'[j]+'</b>'+opt;
+ b.onclick=()=>{results.push(j===ok);statusLine();for(let x of el('choices').children)x.disabled=true;el('choices').children[ok].classList.add('correct');if(j!==ok)b.classList.add('bad');el('feedback').innerHTML='<div class="animate__animated animate__fadeInUp" style="--animate-duration:.25s"><strong>'+(j===ok?'נכון! ':'כדאי לזכור. ')+'</strong>'+why+'</div>';el('next').hidden=false;el('next').textContent=i===2?'לסיכום':'לשאלה הבאה';el('next').focus()};el('choices').append(b)})
+}
+el('next').onclick=()=>{if(el('next').textContent==='לסיבוב נוסף')results.length=0;render()};render(false)
+</script><template id="licenses">animate.css
+The MIT License (MIT)
+
+Copyright (c) 2020 Daniel Eden
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+bootstrap
+The MIT License (MIT)
+
+Copyright (c) 2011-2026 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+@radix-ui-colors
+MIT License
+
+Copyright (c) 2021 Radix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+heroicons
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</template></body></html>
