@@ -1,0 +1,38 @@
+.intro header{display:none}
+.intro main.wrap{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:26px 0}
+.welcome{direction:ltr;display:grid;grid-template-columns:1.15fr 1fr;width:min(100%,998px);border:var(--edge);box-shadow:var(--lift);border-radius:26px;background:var(--paper);overflow:hidden}
+.welcomeArt{background:#062576 url(run.webp?v=5) left center/auto 100% no-repeat;border-right:var(--edge);min-height:420px}
+.welcomeContent{padding:clamp(26px,3.3vw,54px);direction:rtl;min-width:0}
+.welcome .brand{display:flex;align-items:center;justify-content:flex-start;margin-bottom:26px}
+.welcome h1{font-size:clamp(32px,3.2vw,43px);line-height:1.14}
+.welcome p{line-height:1.5;margin:10px 0 22px;color:var(--sub);font-size:17px}
+.profileForm,.accounts{display:grid;gap:12px;min-width:0}
+.profileForm label{font-weight:800;margin:0}
+.profileForm input,#shareURL{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:0 0 4px;color:var(--ink);background:white;font-size:18px;min-width:0;width:100%}
+.profileForm small{color:var(--sub);text-align:center;font-size:14px;line-height:1.45;margin-top:4px}
+.welcome .accounts{margin:22px 0;max-height:260px;overflow:auto;padding:2px 3px 6px}
+.profileRow{display:flex;align-items:center;text-align:start;gap:15px;padding:10px 12px;font-size:20px;font-weight:800;background:var(--bg);border:var(--edge);border-radius:16px}
+.profileRow:hover{background:var(--yellow)}
+.profileRow .avatar{display:grid;place-items:center;margin:0;font-weight:800}
+.profileRow svg{margin-inline-start:auto}
+.heading h1,.dhead h2,.profileRow bdi{overflow-wrap:anywhere;min-width:0}
+.heading h1{flex-shrink:1}
+@media(min-width:761px) and (max-width:1040px){.tools #saved{display:none}}
+@media(max-width:900px){
+ .welcome{grid-template-columns:1fr;max-width:470px}
+ .welcomeArt{min-height:0;aspect-ratio:1.64;border:0;border-bottom:var(--edge)}
+ .welcomeContent{padding:26px}
+ .welcome .brand{margin-bottom:16px;font-size:24px}
+ .welcome .brand img{width:35px}
+ .welcome p{font-size:16px;margin:9px 0 19px}
+}
+@media(max-width:390px),(max-height:700px) and (max-width:900px){
+ .intro main.wrap{padding:14px 0 22px}
+ .welcomeContent{padding:18px}
+ .welcome .brand{margin-bottom:13px}
+ .welcomeArt{aspect-ratio:1.86}
+ .profileForm{gap:9px}
+}
+@media(max-width:360px){.tools #saved{display:none}}
+
+.brand img{border-radius:50%;border:2px solid var(--ink);background:#ffd336;aspect-ratio:1;object-fit:cover;box-shadow:1px 1px 0 var(--ink);margin-inline-end:3px}
